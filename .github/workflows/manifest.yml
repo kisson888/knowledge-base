@@ -1,0 +1,40 @@
+name: build-manifest
+
+# kb/ 或 PLAN.md 有变动时重建索引。
+# manifest.json 不在触发路径里，所以这次提交不会再次触发自己。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'kb/**'
+      - 'PLAN.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Generate manifest
+        run: python3 tools/generate-manifest.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- manifest.json; then
+            echo "manifest.json 无变化，跳过提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore(kb): 重建索引"
+          git push
