@@ -214,6 +214,14 @@
     v.setAttribute("data-home-watch", "1");
     var mo = new MutationObserver(function () { brand(); layout(); });
     mo.observe(v, { childList: true });
+    /* 标题可能晚于内容赋值，单独盯 head，不依赖执行顺序 */
+    try {
+      new MutationObserver(function () { brand(); })
+        .observe(document.head, { childList: true, subtree: true, characterData: true });
+    } catch (e) {}
+    window.addEventListener("hashchange", function () {
+      brand(); setTimeout(brand, 60); setTimeout(brand, 400);
+    });
     brand();
     layout();
   }
