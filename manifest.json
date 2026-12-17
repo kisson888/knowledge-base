@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17 14:46",
+  "generated": "2026-12-17 14:47",
   "stats": {
     "domains": 2,
     "chapters": 2,
@@ -53,7 +53,7 @@
                 "静态站"
               ],
               "updated": "2026-12-17",
-              "summary": "一个仓库同时发布到 GitHub Pages 和 Cloudflare Pages，两套网址互为备份。全流程只需浏览器，不碰命令行；唯一容易翻车的是路径前缀和“用 Worker 托管静态文件”这两个坑。",
+              "summary": "一个仓库同时发布到 GitHub Pages 和 Cloudflare Pages，两套网址互为备份。全流程只需浏览器，不碰命令行；唯一容易翻车的是路径前缀和「用 Worker 托管静态文件」这两个坑。",
               "order": 999
             }
           ]
