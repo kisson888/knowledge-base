@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="520" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="496" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">云南海拔—物产—做法：四个垂直带</text>
+
+  <line x1="82" y1="66" x2="82" y2="446" stroke="#9a938a" stroke-width="1.2"/>
+  <g font-size="11.5" fill="#6b6660" text-anchor="end">
+    <text x="74" y="76">6740 m</text>
+    <text x="74" y="176">2500 m</text>
+    <text x="74" y="276">1500 m</text>
+    <text x="74" y="376">500 m</text>
+    <text x="74" y="452">76.4 m</text>
+  </g>
+  <g stroke="#cfc8bd" stroke-width="1">
+    <line x1="82" y1="70" x2="140" y2="70"/>
+    <line x1="82" y1="170" x2="140" y2="170"/>
+    <line x1="82" y1="270" x2="140" y2="270"/>
+    <line x1="82" y1="370" x2="140" y2="370"/>
+  </g>
+
+  <rect x="140" y="70" width="600" height="100" fill="#e9eef3"/>
+  <text x="156" y="96" font-size="13.5" font-weight="600" fill="#1c2126">滇西北高山 2500–6740 m</text>
+  <text x="156" y="120" font-size="12.5" fill="#1c2126">物产：牦牛 · 青稞 · 松茸 · 高山药材 · 苦荞</text>
+  <text x="156" y="142" font-size="12.5" fill="#6b6660">做法：清炖、酥油茶、土锅慢煨（尼西）｜味型：本味</text>
+
+  <rect x="140" y="170" width="600" height="100" fill="#f4efe7"/>
+  <text x="156" y="196" font-size="13.5" font-weight="600" fill="#1c2126">滇西高原 1500–2500 m</text>
+  <text x="156" y="220" font-size="12.5" fill="#1c2126">物产：乳扇乳饼 · 火腿（诺邓、鹤庆）· 酸木瓜 · 洱海鱼</text>
+  <text x="156" y="242" font-size="12.5" fill="#6b6660">做法：乳制品发酵、酸辣煮鱼、腊排骨｜味型：酸辣带乳香</text>
+
+  <rect x="140" y="270" width="600" height="100" fill="#f4efe7"/>
+  <text x="156" y="296" font-size="13.5" font-weight="600" fill="#1c2126">滇中坝区 500–1500 m</text>
+  <text x="156" y="320" font-size="12.5" fill="#1c2126">物产：稻米 · 雨季菌（见手青、鸡枞）· 时蔬 · 食用花</text>
+  <text x="156" y="342" font-size="12.5" fill="#6b6660">做法：米线饵块、汽锅鸡、蘸水｜味型：清鲜平和</text>
+
+  <rect x="140" y="370" width="600" height="76" fill="#eef3ea"/>
+  <text x="156" y="396" font-size="13.5" font-weight="600" fill="#1c2126">滇南河谷 76–500 m</text>
+  <text x="156" y="418" font-size="12.5" fill="#1c2126">物产：香茅 · 大芫荽 · 树番茄 · 酸笋 · 热带果 · 河鱼</text>
+  <text x="156" y="436" font-size="12.5" fill="#6b6660">做法：包烧、舂制、喃咪蘸水、凉拌｜味型：酸辣鲜香</text>
+
+  <text x="140" y="472" font-size="12.5" fill="#6b6660">落差 6663.6 米，山地 94%，1 km² 以上坝子 1699 个——食材带宽宽到无法用一种味型覆盖。</text>
+  <text x="140" y="494" font-size="11.5" fill="#9a938a">数据来源：云南省国土空间规划（2021—2035 年）；海拔段为示意划分，非行政界线</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="440" viewBox="0 0 780 440" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="440" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="416" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">中国菜系：名单 · 地理 · 滇菜</text>
+
+  <text x="24" y="98" font-size="12" fill="#6b6660">通行名单</text>
+  <g font-size="13" fill="#1c2126" text-anchor="middle">
+    <rect x="108" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="142" y="98">鲁</text>
+    <rect x="182" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="216" y="98">川</text>
+    <rect x="256" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="290" y="98">粤</text>
+    <rect x="330" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="364" y="98">苏</text>
+    <rect x="404" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="438" y="98">闽</text>
+    <rect x="478" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="512" y="98">浙</text>
+    <rect x="552" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="586" y="98">湘</text>
+    <rect x="626" y="70" width="68" height="44" fill="#f4efe7" rx="6"/><text x="660" y="98">徽</text>
+  </g>
+  <text x="704" y="98" font-size="11" fill="#9a938a">行业叙事</text>
+
+  <line x1="400" y1="122" x2="400" y2="162" stroke="#b4471f" stroke-width="1.5"/>
+  <polygon points="400,170 395,160 405,160" fill="#b4471f"/>
+
+  <text x="24" y="198" font-size="12" fill="#6b6660">地理带</text>
+  <g font-size="12.5" fill="#1c2126" text-anchor="middle">
+    <rect x="108" y="170" width="96" height="48" fill="#f4efe7" rx="6"/><text x="156" y="199">黄河下游</text>
+    <rect x="212" y="170" width="96" height="48" fill="#f4efe7" rx="6"/><text x="260" y="199">长江下游</text>
+    <rect x="316" y="170" width="96" height="48" fill="#f4efe7" rx="6"/><text x="364" y="199">岭南</text>
+    <rect x="420" y="170" width="96" height="48" fill="#fdf0ea" stroke="#b4471f" rx="6"/><text x="468" y="199" font-weight="600">西南山地</text>
+    <rect x="524" y="170" width="96" height="48" fill="#f4efe7" rx="6"/><text x="572" y="199">西北</text>
+    <rect x="628" y="170" width="96" height="48" fill="#f4efe7" rx="6"/><text x="676" y="199">东北</text>
+  </g>
+  <text x="704" y="238" font-size="11" fill="#9a938a">食材与做法的成因</text>
+
+  <line x1="468" y1="222" x2="468" y2="262" stroke="#b4471f" stroke-width="1.5"/>
+  <polygon points="468,270 463,260 473,260" fill="#b4471f"/>
+
+  <text x="24" y="298" font-size="12" fill="#6b6660">滇菜所在</text>
+  <rect x="108" y="268" width="616" height="76" fill="#fdf0ea" stroke="#b4471f" rx="8"/>
+  <text x="126" y="296" font-size="14" font-weight="600" fill="#b4471f">西南山地多民族带</text>
+  <text x="126" y="318" font-size="12.5" fill="#1c2126">云南 25 个世居少数民族 · 76.4–6740 米垂直气候 · 与缅老越共享香料带</text>
+  <text x="126" y="336" font-size="12.5" fill="#6b6660">技术落点：发酵（火腿、腌菜、酸笋、乳扇）＋ 蘸水（糊辣子、喃咪、柠檬小米辣）</text>
+
+  <text x="108" y="382" font-size="12.5" fill="#6b6660">名单是叙事，地理是原因。滇菜不在名单里，却完整地长在地理与物产里。</text>
+  <text x="108" y="406" font-size="11.5" fill="#9a938a">依据：云南省国土空间规划（2021—2035 年）；中国非物质文化遗产网；云南省商务厅 2026-08-10</text>
+</svg>
