@@ -1,6 +1,6 @@
 name: build-manifest
 
-# kb/ 或 PLAN.md 有变动时重建索引。
+# kb/、PLAN.md 或索引脚本有变动时重建索引。
 # manifest.json 不在触发路径里，所以这次提交不会再次触发自己。
 
 on:
@@ -9,6 +9,7 @@ on:
     paths:
       - 'kb/**'
       - 'PLAN.md'
+      - 'tools/**'
   workflow_dispatch:
 
 permissions:
