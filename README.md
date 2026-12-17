@@ -1,6 +1,7 @@
-# 知识库
+# 深流
 
-按专题攒的结构化知识库：每个领域拆成若干章，每章若干篇，一篇讲透一件事。
+私人专题知识库。按领域分章，一个主题写透一篇，写完一章再进下一章。
+找东西靠两个入口：标签、日期。
 
 - 主线（Cloudflare Pages）：https://knowledge-base-19l.pages.dev/
 - 备用（GitHub Pages）：https://kisson888.github.io/knowledge-base/
@@ -10,11 +11,16 @@
 ## 结构
 
 ```
-index.html    站点（路由/检索/markdown 渲染，单文件）
-manifest.json 索引，脚本生成，勿手改
-PLAN.md       知识树与进度
-kb/           正文，按 领域/章/篇 三层，目录不带序号
- tools/       索引脚本
+index.html        站点外壳（顶栏、搜索框、页脚）
+assets/site.css   基础样式
+assets/site.js    路由、渲染、检索、目录
+assets/site-ui.js 品牌文案与首页版式
+assets/home.css   首页头图与双栏
+assets/reader.js  听读（浏览器语音合成，无后端）
+manifest.json     索引，脚本生成，勿手改
+PLAN.md           知识树与进度
+kb/               正文，按 领域/章/篇 三层，目录不带序号
+tools/            索引脚本
 ```
 
 ## 日常
@@ -24,3 +30,4 @@ python3 tools/generate-manifest.py     # 重建索引，和正文一起提交
 ```
 
 目录顺序由各层 `_index.md` 的 `order` 字段控制，不靠目录名。
+改样式后记得把 `index.html` 里的 `?v=N` 加一，否则会被 Cloudflare 边缘缓存挡住。
