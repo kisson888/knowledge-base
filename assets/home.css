@@ -1,0 +1,95 @@
+/* 首页版式：头图 + 双栏（编辑式，参照 Starlight 的层级与 Gwern 的排版纪律） */
+
+/* 头图：全宽色带（100vw 边缘，不靠 box-shadow 溢出） */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"l r" "s s";
+  gap:40px 52px;align-items:end;padding:60px 0 46px;border-bottom:1px solid var(--line);margin-top:-8px;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  padding-left:calc(50vw - 50%);padding-right:calc(50vw - 50%);
+  background:linear-gradient(180deg,#f7f2e7 0%,#fbfaf8 96%)}
+html[data-theme="dark"] .hero{background:linear-gradient(180deg,#1a1d22 0%,#14161a 96%)}
+.hero-l{grid-area:l;min-width:0}
+.hero-r{grid-area:r;min-width:0}
+.eyebrow{margin:0 0 14px;font-size:10.5px;letter-spacing:3px;color:var(--accent);font-weight:600}
+.hero h1{font-family:Georgia,"Songti SC","Noto Serif SC",serif;font-size:54px;line-height:1.08;
+  letter-spacing:2px;margin:0 0 16px;font-weight:600}
+.hero .lede{font-size:15.5px;line-height:1.9;color:var(--sub);max-width:460px;margin:0}
+.hero-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.btn-main{display:inline-block;background:var(--accent);color:#fff;font-size:13.5px;line-height:1;
+  padding:12px 18px;border-radius:8px;letter-spacing:.3px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-main:hover{color:#fff;filter:brightness(1.08)}
+.btn-ghost{display:inline-block;font-size:13.5px;line-height:1;color:var(--sub);
+  padding:11px 16px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 统计细线 + 本期重点 */
+.statline{grid-area:s;display:flex;flex-wrap:wrap;align-items:baseline;gap:26px;
+  padding-top:16px;border-top:1px solid var(--line)}
+.statline .stat{display:flex;align-items:baseline;gap:6px;padding:0;background:none}
+.statline .stat b{font-family:Georgia,"Songti SC",serif;font-size:17px;font-weight:600;line-height:1}
+.statline .stat span{font-size:11px;letter-spacing:1.5px;color:var(--faint)}
+
+.feat{padding-left:18px;border-left:2px solid var(--accent)}
+.feat-eye{margin:0 0 10px;font-size:10.5px;letter-spacing:2px;color:var(--accent);font-weight:600}
+.feat-t{display:block;font-family:Georgia,"Songti SC",serif;font-size:21px;line-height:1.4;
+  font-weight:600;color:var(--ink);margin-bottom:10px}
+.feat-t:hover{color:var(--accent)}
+.feat-s{margin:0 0 12px;font-size:13.5px;line-height:1.75;color:var(--sub);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.feat-m{margin:0 0 10px;font-size:11.5px;letter-spacing:.3px;color:var(--faint)}
+.feat-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* 双栏 */
+.home{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:56px;align-items:start;padding:38px 0 0}
+.hmain,.hside{min-width:0}
+.hmain>.sechead:first-child{margin-top:0}
+.hside .sechead{margin:30px 0 2px}
+.hside .sechead:first-child{margin-top:0}
+.hside .sechead h2{font-size:11.5px;letter-spacing:2px}
+
+/* 领域条目：编号 + 衬线名 + 细进度 */
+.cards{border-bottom:0;counter-reset:dom}
+.dcard{counter-increment:dom;display:block;position:relative;padding:19px 34px 17px 0;border-top:1px solid var(--line)}
+.dcard:first-child{border-top:0;padding-top:6px}
+.dname{display:flex;align-items:baseline;gap:11px;font-size:21px;margin:0 0 6px}
+.dname::before{content:counter(dom,decimal-leading-zero);font-family:Georgia,serif;font-size:11px;
+  color:var(--faint);letter-spacing:1px;font-weight:400;flex:none;transform:translateY(-2px)}
+.dmeta{font-size:12.5px;margin-bottom:11px}
+.bar{max-width:220px;margin-bottom:11px}
+.chs{font-size:13px;color:var(--sub);line-height:1.65}
+.dcard::after{top:22px}
+.dcard:first-child::after{top:8px}
+
+/* 侧栏紧凑 */
+.hside .rows{border:0;border-radius:0;gap:0;background:none;overflow:visible}
+.hside .row{padding:9px 0;border-top:1px solid var(--line2);display:block}
+.hside .rows a.row:first-child{border-top:0}
+.hside .row .rt{display:block;font-size:13.5px;line-height:1.5}
+.hside .row .rm{display:block;font-size:11.5px;color:var(--faint);text-align:left;margin-top:3px}
+.hside .cloud{gap:6px;margin-top:12px}
+.hside .cloud .t{font-size:12px;padding:2px 9px}
+.hside .archlist{margin-top:12px;border-bottom:0}
+.hside .arow{padding:9px 0;font-size:13px;border-top:1px solid var(--line2)}
+.hside .archlist a.arow:first-child{border-top:0}
+
+/* 手机 */
+@media(max-width:900px){
+.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "r" "s";gap:26px;
+  align-items:start;margin-top:0;padding-top:34px;padding-bottom:30px}
+.eyebrow{margin-bottom:10px;letter-spacing:2px}
+.hero h1{font-size:34px;letter-spacing:1px;margin-bottom:12px}
+.hero .lede{font-size:14.5px;line-height:1.85}
+.hero-ctl{margin-top:20px;gap:10px}
+.btn-main{padding:11px 15px;font-size:13px}
+.btn-ghost{padding:10px 14px;font-size:13px}
+.statline{gap:18px;padding-top:13px}
+.statline .stat b{font-size:15px}
+.feat{border-left-width:2px;padding-left:14px}
+.home{grid-template-columns:minmax(0,1fr);gap:0;padding:26px 0 0}
+.hside{margin-top:36px}
+.hside .sechead{margin-top:26px}
+.dcard{padding:16px 26px 15px 0}
+.dname{font-size:18.5px}
+.dcard::after{top:18px}
+.dcard:first-child{padding-top:4px}
+.dcard:first-child::after{top:6px}
+}
