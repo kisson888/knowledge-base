@@ -4,3 +4,20 @@
 .row{background:none;border-top:1px solid var(--line2);padding:12px 2px}
 .rows .row:first-child{border-top:0}
 @media(max-width:900px){.wrap{padding-bottom:92px}}
+
+/* 手机端收紧行距与节间距，一屏多看一些 */
+@media(max-width:640px){
+.hero h1{font-size:27px}
+.lede{font-size:14px;line-height:1.8}
+.stats{margin-top:18px;padding:11px 0;gap:16px}
+.stat b{font-size:19px}
+.sechead{margin:26px 0 2px}
+.dcard{padding:13px 22px 12px 0}
+.dcard:first-child{padding-top:12px}
+.dcard::after{top:14px}
+.dname{font-size:17.5px}
+.dmeta{font-size:12px;margin-bottom:8px}
+.chs{font-size:13px}
+.cloud{margin-top:11px}
+.wrap{padding:14px 14px 92px}
+}
