@@ -13,12 +13,13 @@
     });
   }
   function enc(s) { return encodeURIComponent(String(s)); }
+  function up(v) { return String(v == null ? "" : v); }
   function byDate(a, b) {
     var x = a.doc ? a.doc.updated : a.updated, y = b.doc ? b.doc.updated : b.updated;
-    return String(y).localeCompare(String(x));
+    return up(y).localeCompare(up(x));
   }
   function meta(p) { for (var i = 0; i < FLAT.length; i++) if (FLAT[i].doc.path === p) return FLAT[i]; return null; }
-  function monthOf(d) { return /^\d{4}-\d{2}/.test(d || "") ? String(d).slice(0, 7) : "未标注"; }
+  function monthOf(d) { return /^\d{4}-\d{2}/.test(d || "") ? up(d).slice(0, 7) : "未标注"; }
   function monthLabel(m) {
     if (/^\d{4}-\d{2}$/.test(m)) return m.slice(0, 4) + " 年 " + parseInt(m.slice(5, 7), 10) + " 月";
     return "未标注日期";
@@ -59,6 +60,13 @@
     return '<div class="rows">' + list.map(function (f) {
       return '<a class="row" href="#/p/' + enc(f.doc.path) + '"><span class="rt">' + esc(f.doc.title) +
         '</span><span class="rm">' + esc(f.domain.name) + ' · ' + esc(f.doc.updated || "") + '</span></a>';
+    }).join("") + '</div>';
+  }
+  function dateRows(list) {
+    if (!list.length) return '<div class="empty">还没有内容</div>';
+    return '<div class="rows">' + list.map(function (f) {
+      return '<a class="row" href="#/p/' + enc(f.doc.path) + '"><span class="rt">' + esc(f.doc.title) +
+        '</span><span class="rm">' + esc(f.doc.updated || "未标日期") + ' · ' + esc(f.domain.name) + (f.chapter.dir ? ' / ' + esc(f.chapter.name) : '') + '</span></a>';
     }).join("") + '</div>';
   }
 
@@ -166,7 +174,7 @@
             l.classList.toggle("active", l.getAttribute("data-id") === e.target.id);
           });
         });
-      }, { rootMargin: "-92px 0px -62% 0px", threshold: 0 });
+      }, { rootMargin: "-120px 0px -62% 0px", threshold: 0 });
       for (i = 0; i < hs.length; i++) io.observe(hs[i]);
     }
   }
@@ -182,12 +190,22 @@
       var body = text.replace(/^---[\s\S]*?\n---[ \t]*\n?/, "");
       var html = (window.marked && typeof marked.parse === "function") ? marked.parse(body) : "<pre>" + esc(body) + "</pre>";
       var d = m.domain, c = m.chapter, x = m.doc;
+      var sibs = (c.docs || []), idx = -1, i;
+      for (i = 0; i < sibs.length; i++) if (sibs[i].path === x.path) idx = i;
+      var prev = idx > 0 ? sibs[idx - 1] : null;
+      var next = idx >= 0 && idx < sibs.length - 1 ? sibs[idx + 1] : null;
+
       var h = crumb([["知识库", "#/"], [d.name, "#/d/" + enc(d.dir)], [c.name, "#/d/" + enc(d.dir) + "/" + enc(c.dir)], [x.title, null]]);
       h += '<div class="docgrid"><aside class="tocwrap" id="tocwrap"></aside><article class="art" id="art">';
       h += '<div class="artmeta">' + pill(x.status) + '<a class="date" href="#/a/' + enc(monthOf(x.updated)) + '">' + esc(x.updated || "未标日期") + '</a>' + chips(x.tags, 6) + '</div>';
       h += '<div class="md">' + html + '</div>';
+      h += '<div class="pager">';
+      h += prev ? '<a class="pg" href="#/p/' + enc(prev.path) + '"><span>← 上一篇</span>' + esc(prev.title) + '</a>' : '<span class="pg" style="visibility:hidden"></span>';
+      h += next ? '<a class="pg next" href="#/p/' + enc(next.path) + '"><span>下一篇 →</span>' + esc(next.title) + '</a>' : '<span class="pg" style="visibility:hidden"></span>';
+      h += '</div>';
       h += '<div class="artend"><a class="btn" href="#/d/' + enc(d.dir) + "/" + enc(c.dir) + '">↑ 回本章</a>';
       h += '<a class="btn" href="#/d/' + enc(d.dir) + '">回' + esc(d.name) + '</a>';
+      h += '<a class="btn" href="#/t">按标签找</a>';
       h += '<a class="btn" href="#/">回首页</a></div>';
       h += '</article></div>';
       view.innerHTML = h;
@@ -213,7 +231,7 @@
     res.sort(byDate);
     var h = crumb([["知识库", "#/"], [isTag ? "标签检索" : "搜索结果", null]]);
     h += '<section class="pagehead"><h1>' + (isTag ? "标签：" + esc(tv) : "搜索：" + esc(q)) + '</h1><p class="lede">' + res.length + ' 条结果</p></section>';
-    h += res.length ? docRows(res) : '<div class="empty">没有匹配，换个词试试；查标签可以输 #标签</div>';
+    h += res.length ? dateRows(res) : '<div class="empty">没有匹配，换个词试试；查标签可以输 #标签</div>';
     view.innerHTML = h;
     document.title = (isTag ? tv : q) + " · 搜索";
     window.scrollTo(0, 0);
@@ -252,8 +270,8 @@
     h += '<section class="pagehead"><h1>标签：' + esc(name) + '</h1><p class="lede">' + list.length + ' 篇 · 按更新日期倒序</p></section>';
     h += '<div class="rows">' + list.map(function (f) {
       return '<a class="row" href="#/p/' + enc(f.doc.path) + '"><span class="rt">' + esc(f.doc.title) +
-        chipsFlat((f.doc.tags || []).filter(function (x) { return x !== name; }), 4) +
-        '</span><span class="rm">' + esc(f.domain.name) + ' / ' + esc(f.chapter.name) + '<br>' + esc(f.doc.updated || "") + '</span></a>';
+        chipsFlat((f.doc.tags || []).filter(function (y) { return y !== name; }), 4) +
+        '</span><span class="rm">' + esc(f.domain.name) + (f.chapter.dir ? ' / ' + esc(f.chapter.name) : '') + '<br>' + esc(f.doc.updated || "") + '</span></a>';
     }).join("") + '</div>';
     view.innerHTML = h;
     document.title = "标签：" + name;
@@ -264,7 +282,7 @@
     var ar = (MAN.archive || []).slice(), total = 0;
     ar.forEach(function (m) { total += m.count; });
     var h = crumb([["知识库", "#/"], ["归档", null]]);
-    h += '<section class="pagehead"><h1>归档</h1><p class="lede">按更新日期归档，' + ar.length + ' 个月 · ' + total + ' 篇</p></section>';
+    h += '<section class="pagehead"><h1>归档</h1><p class="lede">按更新日期归档，' + ar.length + ' 个月 · ' + total + ' 篇。月份可点进去看当月全部文档。</p></section>';
     var years = {}, order = [];
     ar.forEach(function (m) {
       var y = /^\d{4}/.test(m.month) ? m.month.slice(0, 4) : "未标注";
@@ -281,6 +299,9 @@
       h += '</div>';
     });
     if (!ar.length) h += '<div class="empty">还没有可归档的文档</div>';
+    var all = FLAT.slice().sort(byDate);
+    h += '<div class="sechead"><h2>全部文档</h2><span>' + all.length + ' 篇 · 按日期倒序</span></div>';
+    h += dateRows(all);
     view.innerHTML = h;
     document.title = "归档 · 知识库";
     window.scrollTo(0, 0);
@@ -294,14 +315,23 @@
     h += '<section class="pagehead"><h1>' + monthLabel(m) + '</h1><p class="lede">' + list.length + ' 篇</p></section>';
     h += list.length ? '<div class="rows">' + list.map(function (f) {
       return '<a class="row" href="#/p/' + enc(f.doc.path) + '"><span class="rt">' + esc(f.doc.title) + chipsFlat(f.doc.tags, 4) +
-        '</span><span class="rm">' + esc(f.domain.name) + ' / ' + esc(f.chapter.name) + '<br>' + esc(f.doc.updated || "") + '</span></a>';
+        '</span><span class="rm">' + esc(f.domain.name) + (f.chapter.dir ? ' / ' + esc(f.chapter.name) : '') + '<br>' + esc(f.doc.updated || "") + '</span></a>';
     }).join("") + '</div>' : '<div class="empty">这个月没有文档</div>';
     view.innerHTML = h;
     document.title = monthLabel(m) + " · 归档";
     window.scrollTo(0, 0);
   }
 
+  function markNav() {
+    var h = location.hash.replace(/^#/, "") || "/";
+    var k = (h === "/t" || h.indexOf("/t/") === 0) ? "t" : ((h === "/a" || h.indexOf("/a/") === 0) ? "a" : "home");
+    $$(".subnav a").forEach(function (a) {
+      a.classList.toggle("on", a.getAttribute("data-k") === k);
+    });
+  }
+
   function render() {
+    markNav();
     var h = location.hash.replace(/^#/, "");
     if (!h || h === "/") return home();
     if (h.indexOf("/d/") === 0) {
@@ -319,6 +349,13 @@
   function boot() {
     view = $("#view");
     qInput = $("#q");
+    var top = $(".top");
+    if (top && !$(".subnav")) {
+      var sub = document.createElement("nav");
+      sub.className = "subnav";
+      sub.innerHTML = '<div class="in"><a href="#/" data-k="home">首页</a><a href="#/t" data-k="t">标签</a><a href="#/a" data-k="a">归档</a></div>';
+      top.parentNode.insertBefore(sub, top.nextSibling);
+    }
     try {
       var th = localStorage.getItem("kb-theme");
       if (th) document.documentElement.setAttribute("data-theme", th);
