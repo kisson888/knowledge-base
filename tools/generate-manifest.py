@@ -55,6 +55,29 @@ def subdirs(path):
     return out
 
 
+def doc_entry(folder, fn):
+    fm = front_matter(os.path.join(folder, fn))
+    rel = os.path.relpath(os.path.join(folder, fn), ROOT).replace(os.sep, "/")
+    return {
+        "title": fm.get("title") or fn[:-3],
+        "path": rel,
+        "file": fn,
+        "status": fm.get("status") or "todo",
+        "tags": fm.get("tags") or [],
+        "updated": fm.get("updated") or "",
+        "summary": fm.get("summary") or "",
+        "order": order_of(fm),
+    }
+
+
+def md_files(folder):
+    if not os.path.isdir(folder):
+        return []
+    return sorted(fn for fn in os.listdir(folder)
+                  if fn.endswith(".md") and not fn.startswith("_")
+                  and os.path.isfile(os.path.join(folder, fn)))
+
+
 def build():
     if not os.path.isdir(KB):
         print("kb/ 不存在，无法生成索引", file=sys.stderr)
@@ -65,25 +88,17 @@ def build():
         dpath = os.path.join(KB, dname)
         didx = front_matter(os.path.join(dpath, "_index.md"))
         chapters = []
+
+        # 领域根目录下的文档，归入「总览」章（dir 为空）
+        root_docs = [doc_entry(dpath, fn) for fn in md_files(dpath)]
+        if root_docs:
+            root_docs.sort(key=lambda x: (x["order"], x["title"]))
+            chapters.append({"name": "总览", "dir": "", "order": 0, "docs": root_docs})
+
         for cname in subdirs(dpath):
             cpath = os.path.join(dpath, cname)
             cidx = front_matter(os.path.join(cpath, "_index.md"))
-            docs = []
-            for fn in sorted(os.listdir(cpath)):
-                if not fn.endswith(".md") or fn.startswith("_"):
-                    continue
-                fm = front_matter(os.path.join(cpath, fn))
-                rel = os.path.relpath(os.path.join(cpath, fn), ROOT).replace(os.sep, "/")
-                docs.append({
-                    "title": fm.get("title") or fn[:-3],
-                    "path": rel,
-                    "file": fn,
-                    "status": fm.get("status") or "todo",
-                    "tags": fm.get("tags") or [],
-                    "updated": fm.get("updated") or "",
-                    "summary": fm.get("summary") or "",
-                    "order": order_of(fm),
-                })
+            docs = [doc_entry(cpath, fn) for fn in md_files(cpath)]
             docs.sort(key=lambda x: (x["order"], x["title"]))
             chapters.append({
                 "name": cidx.get("title") or cname,
