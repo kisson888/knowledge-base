@@ -1,170 +1,150 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""扫描 kb/ 目录生成 manifest.json（知识库索引）。
-
-用法：
-    python3 tools/generate-manifest.py            # 写入 manifest.json
-    python3 tools/generate-manifest.py --check     # 只打印统计，不写文件
-
-排序规则：领域和章节的顺序取各自 _index.md frontmatter 的 order 字段，
-没有该字段时按目录名排。目录名带不带序号都能用（向后兼容）。
-"""
-import datetime
+"""扫描 kb/ 生成 manifest.json：领域 / 章节 / 文档 / 标签 / 归档。"""
 import json
 import os
 import re
 import sys
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-KB = os.path.join(ROOT, 'kb')
-OUT = os.path.join(ROOT, 'manifest.json')
-SKIP_DIRS = {'.git', '.github', 'node_modules', '__pycache__', 'tools', 'assets'}
+KB = os.path.join(ROOT, "kb")
+OUT = os.path.join(ROOT, "manifest.json")
+SKIP = {".git", ".github", "assets", "tools", "node_modules"}
 
 
-def strip_num(name):
-    """容错：若目录名仍带 01- 这类前缀，显示时去掉。"""
-    return re.sub(r'^\d+[-_.\s]*', '', name).strip()
-
-
-def parse_front(text):
-    if not text.startswith('---'):
-        return {}, text
-    end = text.find('\n---', 3)
-    if end == -1:
-        return {}, text
-    head, body = text[3:end], text[end + 4:].lstrip('\n')
-    meta = {}
-    for line in head.splitlines():
-        if ':' not in line:
-            continue
-        k, v = line.split(':', 1)
-        k, v = k.strip(), v.strip().strip('"').strip("'")
-        if k == 'tags':
-            v = [t.strip().strip('"').strip("'") for t in re.split(r'[,，]', v.strip('[]')) if t.strip()]
-        elif k == 'order':
-            try:
-                v = int(v)
-            except ValueError:
-                continue
-        if v != '':
-            meta[k] = v
-    return meta, body
-
-
-def index_meta(path):
-    """读 _index.md 的 frontmatter，取 order / title。"""
-    idx = os.path.join(path, '_index.md')
-    if not os.path.isfile(idx):
-        return {}
+def front_matter(path):
+    data = {}
+    if not os.path.isfile(path):
+        return data
     try:
-        with open(idx, encoding='utf-8') as fh:
-            meta, _ = parse_front(fh.read())
-        return meta
-    except OSError:
-        return {}
-
-
-def first_h1(body):
-    m = re.search(r'^#\s+(.+)$', body, re.M)
-    return m.group(1).strip() if m else ''
-
-
-def read_docs(path):
-    docs = []
-    for f in sorted(os.listdir(path)):
-        if not f.endswith('.md') or f.startswith(('_', '.')):
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except Exception:
+        return data
+    m = re.match(r"^---[ \t]*\n(.*?)\n---[ \t]*(\n|$)", text, re.S)
+    if not m:
+        return data
+    for line in m.group(1).split("\n"):
+        if ":" not in line or line.strip().startswith("#"):
             continue
-        fp = os.path.join(path, f)
-        if os.path.isdir(fp):
-            continue
-        try:
-            with open(fp, encoding='utf-8') as fh:
-                text = fh.read()
-        except OSError:
-            continue
-        meta, body = parse_front(text)
-        docs.append({
-            'title': meta.get('title') or first_h1(body) or f[:-3],
-            'path': os.path.relpath(fp, ROOT).replace(os.sep, '/'),
-            'file': f,
-            'status': meta.get('status', 'draft'),
-            'tags': meta.get('tags', []),
-            'updated': meta.get('updated', ''),
-            'summary': meta.get('summary', ''),
-            'order': meta.get('order', 999),
-        })
-    docs.sort(key=lambda x: (x['order'], x['title']))
-    return docs
+        k, v = line.split(":", 1)
+        k, v = k.strip(), v.strip()
+        if v.startswith("[") and v.endswith("]"):
+            v = [x.strip().strip("\"'") for x in v[1:-1].split(",") if x.strip()]
+        else:
+            v = v.strip("\"'")
+        data[k] = v
+    return data
 
 
-def collect():
-    domains = []
+def order_of(data):
+    try:
+        return float(data.get("order") or 9999)
+    except (TypeError, ValueError):
+        return 9999.0
+
+
+def subdirs(path):
+    out = []
+    if not os.path.isdir(path):
+        return out
+    for name in sorted(os.listdir(path)):
+        full = os.path.join(path, name)
+        if os.path.isdir(full) and not name.startswith(".") and name not in SKIP:
+            out.append(name)
+    return out
+
+
+def build():
     if not os.path.isdir(KB):
-        return domains
-    for d in sorted(os.listdir(KB)):
-        dpath = os.path.join(KB, d)
-        if not os.path.isdir(dpath) or d in SKIP_DIRS or d.startswith(('.', '_')):
-            continue
-        ds = index_meta(dpath)
+        print("kb/ 不存在，无法生成索引", file=sys.stderr)
+        sys.exit(1)
+
+    domains = []
+    for dname in subdirs(KB):
+        dpath = os.path.join(KB, dname)
+        didx = front_matter(os.path.join(dpath, "_index.md"))
         chapters = []
-        for c in sorted(os.listdir(dpath)):
-            cpath = os.path.join(dpath, c)
-            if not os.path.isdir(cpath) or c.startswith(('.', '_')):
-                continue
-            docs = read_docs(cpath)
-            if not docs:
-                continue
-            cm = index_meta(cpath)
+        for cname in subdirs(dpath):
+            cpath = os.path.join(dpath, cname)
+            cidx = front_matter(os.path.join(cpath, "_index.md"))
+            docs = []
+            for fn in sorted(os.listdir(cpath)):
+                if not fn.endswith(".md") or fn.startswith("_"):
+                    continue
+                fm = front_matter(os.path.join(cpath, fn))
+                rel = os.path.relpath(os.path.join(cpath, fn), ROOT).replace(os.sep, "/")
+                docs.append({
+                    "title": fm.get("title") or fn[:-3],
+                    "path": rel,
+                    "file": fn,
+                    "status": fm.get("status") or "todo",
+                    "tags": fm.get("tags") or [],
+                    "updated": fm.get("updated") or "",
+                    "summary": fm.get("summary") or "",
+                    "order": order_of(fm),
+                })
+            docs.sort(key=lambda x: (x["order"], x["title"]))
             chapters.append({
-                'name': cm.get('title') or strip_num(c),
-                'dir': c,
-                'order': cm.get('order', 999),
-                'docs': docs,
+                "name": cidx.get("title") or cname,
+                "dir": cname,
+                "order": order_of(cidx),
+                "docs": docs,
             })
-        root_docs = read_docs(dpath)
-        if root_docs:
-            chapters.insert(0, {'name': '总览', 'dir': '', 'order': -1, 'docs': root_docs})
-        if not chapters:
-            continue
-        chapters.sort(key=lambda x: (x['order'], x['name']))
+        chapters.sort(key=lambda x: (x["order"], x["name"]))
         domains.append({
-            'name': ds.get('title') or strip_num(d),
-            'dir': d,
-            'order': ds.get('order', 999),
-            'chapters': chapters,
+            "name": didx.get("title") or dname,
+            "dir": dname,
+            "order": order_of(didx),
+            "chapters": chapters,
         })
-    domains.sort(key=lambda x: (x['order'], x['name']))
-    for dom in domains:
-        dom.pop('order')
-        for ch in dom['chapters']:
-            ch.pop('order')
-    return domains
+    domains.sort(key=lambda x: (x["order"], x["name"]))
 
+    tags = {}
+    months = {}
+    stats = {"domains": len(domains), "chapters": 0, "docs": 0, "done": 0, "draft": 0, "todo": 0}
+    for d in domains:
+        stats["chapters"] += len(d["chapters"])
+        for c in d["chapters"]:
+            for doc in c["docs"]:
+                stats["docs"] += 1
+                st = doc["status"]
+                if st in ("done", "draft", "todo"):
+                    stats[st] += 1
+                for t in doc["tags"]:
+                    if isinstance(t, str) and t:
+                        tags.setdefault(t, []).append(doc["path"])
+                upd = doc["updated"]
+                mo = upd[:7] if re.match(r"^\d{4}-\d{2}", upd or "") else "未标注"
+                months.setdefault(mo, []).append(doc["path"])
 
-def main():
-    domains = collect()
-    all_docs = [d for dom in domains for ch in dom['chapters'] for d in ch['docs']]
-    stats = {
-        'domains': len(domains),
-        'chapters': sum(len(x['chapters']) for x in domains),
-        'docs': len(all_docs),
-        'done': sum(1 for d in all_docs if d['status'] == 'done'),
-        'draft': sum(1 for d in all_docs if d['status'] == 'draft'),
-        'todo': sum(1 for d in all_docs if d['status'] == 'todo'),
-    }
+    tag_list = [{"name": k, "count": len(v), "docs": v} for k, v in tags.items()]
+    tag_list.sort(key=lambda x: (-x["count"], x["name"]))
+
+    arch = [{"month": k, "count": len(v), "docs": v} for k, v in months.items()]
+    real = sorted([m for m in arch if m["month"] != "未标注"], key=lambda x: x["month"], reverse=True)
+    unknown = [m for m in arch if m["month"] == "未标注"]
+    arch = real + unknown
+
+    stats["tags"] = len(tag_list)
+    stats["months"] = len(real)
+
     manifest = {
-        'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-        'stats': stats,
-        'domains': domains,
+        "generated": time.strftime("%Y-%m-%d %H:%M"),
+        "stats": stats,
+        "domains": domains,
+        "tags": tag_list,
+        "archive": arch,
     }
-    payload = json.dumps(manifest, ensure_ascii=False, indent=2)
-    if '--check' in sys.argv:
-        print(json.dumps(stats, ensure_ascii=False))
-        return
-    with open(OUT, 'w', encoding='utf-8') as fh:
-        fh.write(payload + '\n')
-    print('manifest.json ok:', json.dumps(stats, ensure_ascii=False))
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+
+    print("领域 %d / 章节 %d / 文档 %d（已定稿 %d，草稿 %d，待写 %d）/ 标签 %d / 月 %d" % (
+        stats["domains"], stats["chapters"], stats["docs"], stats["done"], stats["draft"], stats["todo"],
+        stats["tags"], stats["months"]))
+    print("已写入 %s" % os.path.relpath(OUT, ROOT))
 
 
-if __name__ == '__main__':
-    main()
+if __name__ == "__main__":
+    build()
