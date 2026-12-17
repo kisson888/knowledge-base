@@ -1,0 +1,6 @@
+/* 细调：进度条收窄、最近更新去卡片、手机端给听读器留位置 */
+.bar{max-width:180px}
+.rows{background:none;border:0;border-radius:0;border-bottom:1px solid var(--line)}
+.row{background:none;border-top:1px solid var(--line2);padding:12px 2px}
+.rows .row:first-child{border-top:0}
+@media(max-width:900px){.wrap{padding-bottom:92px}}
