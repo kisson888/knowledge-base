@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf8">
+<title>知识库</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#fbfaf8;--card:#fff;--line:#e8e3db;--ink:#1e2328;--sub:#6b6660;
+  --accent:#b4471f;--accent-soft:#fdf1ec;--ok:#2f7d4f;--warn:#a1731a;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,248,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:820px;margin:0 auto;padding:12px 18px;display:flex;align-items:baseline;gap:12px}
+.brand{font-weight:700;font-size:17px;letter-spacing:.5px}
+.brand i{display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--accent);margin-right:8px;vertical-align:1px}
+.stat{margin-left:auto;color:var(--sub);font-size:12.5px;text-align:right;line-height:1.4}
+.wrap{max-width:820px;margin:0 auto;padding:18px 18px 60px}
+.search{position:relative;margin:6px 0 20px}
+.search input{width:100%;padding:13px 40px 13px 16px;font-size:15px;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;outline:none}
+.search input:focus{border-color:#c9bfb1;box-shadow:0 0 0 3px #f2ece3}
+.search .x{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:26px;height:26px;border:0;background:transparent;color:var(--sub);font-size:18px;cursor:pointer;display:none}
+h2.sec{font-size:12.5px;letter-spacing:2px;color:var(--sub);font-weight:600;margin:26px 0 10px}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:15px 16px;margin-bottom:10px}
+.card .h{display:flex;align-items:baseline;gap:8px}
+.card .t{font-weight:600;font-size:16.5px}
+.card .n{color:var(--sub);font-size:12.5px;margin-left:auto;white-space:nowrap}
+.card p{margin:5px 0 0;color:var(--sub);font-size:13.5px;line-height:1.7}
+.bar{height:4px;background:#efeae2;border-radius:3px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font-size:12px;color:var(--sub);background:#f6f2ea;border-radius:20px;padding:2px 9px}
+.row{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .dot{width:6px;height:6px;border-radius:50%;margin-top:9px;flex:none;background:#cfc6b8}
+.dot.done{background:var(--ok)}.dot.draft{background:var(--warn)}.dot.todo{background:#cfc6b8}
+.row .m{min-width:0;flex:1}
+.row .t{font-size:15.5px;font-weight:500}
+.row .s{color:var(--sub);font-size:13px;margin-top:2px;line-height:1.65}
+.row .meta{color:#9a938a;font-size:12px;margin-top:4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.art{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 20px 28px}
+.art .k{font-size:12px;color:var(--sub);letter-spacing:.5px;margin-bottom:6px}
+.art h1{font-size:23px;line-height:1.45;margin:2px 0 6px;letter-spacing:-.2px}
+.art .sm{color:var(--sub);font-size:13.5px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:6px}
+.art h2{font-size:18px;margin:30px 0 10px;padding-top:6px;border-top:1px solid var(--line);line-height:1.5}
+.art h3{font-size:16px;margin:20px 0 8px}
+.art p{margin:10px 0}
+.art ul,.art ol{padding-left:22px;margin:10px 0}
+.art li{margin:5px 0}
+.art code{background:#f5f0e8;border-radius:4px;padding:1px 5px;font-size:13.5px}
+.art pre{background:#22201d;color:#eee8df;padding:14px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.6}
+.art pre code{background:none;color:inherit;padding:0}
+.art blockquote{margin:12px 0;padding:2px 14px;border-left:3px solid var(--accent);color:#4a453f}
+.art table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;display:block;overflow:auto}
+.art th,.art td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.art th{background:#f8f4ed;font-weight:600;white-space:nowrap}
+.art img{max-width:100%;border-radius:8px}
+.art hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+.pager{display:flex;gap:10px;margin-top:16px}
+.pager a,.pager span{flex:1;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;font-size:13.5px;color:var(--sub);min-height:52px}
+.pager b{display:block;color:var(--ink);font-size:14.5px;font-weight:500;margin-top:2px}
+.back{display:inline-block;color:var(--sub);font-size:13.5px;margin-bottom:12px}
+footer{max-width:820px;margin:0 auto;padding:0 18px 40px;color:#9a938a;font-size:12.5px;line-height:1.9}
+footer a{color:var(--sub);border-bottom:1px dotted #d5ccc0;word-break:break-all}
+.empty{color:var(--sub);font-size:14px;text-align:center;padding:40px 0}
+@media (max-width:520px){
+  .wrap{padding:14px 14px 50px}.art{padding:18px 15px 24px}.art h1{font-size:21px}
+  .top .in{padding:10px 14px}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <a class="brand" href="#/"><i></i>知识库</a>
+  <div class="stat" id="stat"></div>
+</div></header>
+
+<div class="wrap">
+  <div class="search" id="searchbar">
+    <input id="q" type="search" placeholder="搜标题、标签、摘要…" autocomplete="off">
+    <button class="x" id="clearq" aria-label="清空">×</button>
+  </div>
+  <main id="view"><div class="empty">加载中…</div></main>
+</div>
+
+<footer>
+  双线路访问 · <a id="fx-cf" href="#" target="_blank" rel="noopener">Cloudflare Pages</a> ·
+  <a id="fx-gh" href="https://kisson888.github.io/knowledge-base/" target="_blank" rel="noopener">GitHub Pages</a><br>
+  <span id="fgen"></span>
+</footer>
+
+<script src="https://fastly.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+(function(){
+  var BASE = location.pathname.replace(/[^\/]*$/, "");
+  var $ = function(s){ return document.querySelector(s); };
+  var MAN = {domains:[], stats:{}}, Q = "";
+
+  function esc(s){ return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;"}[c]; }); }
+  function route(){ var h = location.hash.replace(/^#/, ""); return h || "/"; }
+  function flat(){
+    var a = [];
+    (MAN.domains||[]).forEach(function(d){
+      (d.chapters||[]).forEach(function(c){
+        (c.docs||[]).forEach(function(x){
+          a.push({doc:x, domain:d, chapter:c});
+        });
+      });
+    });
+    return a;
+  }
+  function statLine(){
+    var s = MAN.stats || {};
+    $("#stat").innerHTML = (s.domains||0)+" 个领域 · "+(s.chapters||0)+" 章<br>"+
+      "<b style='color:#1e2328'>"+(s.done||0)+"</b> 篇已定稿 / "+(s.docs||0)+" 篇";
+  }
+
+  function viewHome(){
+    var s = MAN.stats || {}, html = "";
+    html += '<div class="box" style="margin-bottom:6px">'+
+      '<div style="font-weight:600;margin-bottom:6px">按专题攒，不按天攒</div>'+
+      '<div style="color:#6b6660;font-size:14px">每个领域拆成若干章，每章若干篇，一篇讲透一件事。'+
+      '点领域进章节，点篇名读正文。数字是进度：'+(s.done||0)+' 篇定稿、'+(s.draft||0)+' 篇在写、'+(s.todo||0)+' 篇待写。</div></div>';
+
+    var recent = flat().filter(function(x){ return x.doc.status !== "todo"; })
+      .sort(function(a,b){ return (b.doc.updated||"").localeCompare(a.doc.updated||""); }).slice(0,5);
+    if(recent.length){
+      html += '<h2 class="sec">最近更新</h2>';
+      recent.forEach(function(x){ html += docRow(x, true); });
+    }
+
+    html += '<h2 class="sec">领域</h2>';
+    if(!(MAN.domains||[]).length){
+      html += '<div class="empty">还没有内容，先写第一篇。</div>';
+    }
+    MAN.domains.forEach(function(d){
+      var tot = 0, done = 0, tags = [];
+      d.chapters.forEach(function(c){ c.docs.forEach(function(x){ tot++; if(x.status==="done") done++; (x.tags||[]).forEach(function(t){ if(tags.indexOf(t)<0) tags.push(t); }); }); });
+      var pct = tot ? Math.round(done*100/tot) : 0;
+      html += '<a class="card" href="#/d/'+encodeURIComponent(d.dir)+'">'+
+        '<div class="h"><span class="t">'+esc(d.name)+'</span>'+
+        '<span class="n">'+d.chapters.length+' 章 · '+done+'/'+tot+' 篇</span></div>'+
+        '<p>'+d.chapters.map(function(c){ return esc(c.name); }).join(" · ")+'</p>'+
+        '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
+        (tags.length?'<div class="chips">'+tags.slice(0,6).map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join("")+'</div>':'')+
+        '</a>';
+    });
+    $("#view").innerHTML = html;
+  }
+
+  function viewDomain(dir){
+    var d = null;
+    (MAN.domains||[]).forEach(function(x){ if(x.dir===dir) d = x; });
+    if(!d){ $("#view").innerHTML = '<div class="empty">没找到这个领域。<br><a class="back" href="#/">回首页</a></div>'; return; }
+    var tot=0, done=0;
+    d.chapters.forEach(function(c){ c.docs.forEach(function(x){ tot++; if(x.status==="done") done++; }); });
+    var html = '<a class="back" href="#/">← 全部领域</a>'+
+      '<div class="box" style="margin-bottom:14px"><div style="font-size:19px;font-weight:600">'+esc(d.name)+'</div>'+
+      '<div style="color:#6b6660;font-size:13.5px;margin-top:4px">'+d.chapters.length+' 章 · '+done+'/'+tot+' 篇已定稿</div>'+
+      '<div class="bar"><i style="width:'+(tot?Math.round(done*100/tot):0)+'%"></i></div></div>';
+    d.chapters.forEach(function(c){
+      var cd = c.docs.filter(function(x){return x.status==="done";}).length;
+      html += '<h2 class="sec">'+esc(c.name)+' <span style="color:#b9b1a5;letter-spacing:0">'+cd+'/'+c.docs.length+'</span></h2>';
+      html += '<div class="box" style="padding:2px 16px">';
+      c.docs.forEach(function(x){ html += docRow({doc:x, domain:d, chapter:c}); });
+      html += '</div>';
+    });
+    $("#view").innerHTML = html;
+  }
+
+  function docRow(x, showDomain){
+    var d = x.doc;
+    var href = "#/p/" + encodeURIComponent(d.path);
+    return '<a class="row" href="'+href+'">'+
+      '<span class="dot '+esc(d.status)+'"></span>'+
+      '<span class="m"><span class="t">'+esc(d.title)+'</span>'+
+      (d.summary?'<span class="s">'+esc(d.summary)+'</span>':'<span class="s" style="color:#b9b1a5">待写</span>')+
+      '<span class="meta">'+(showDomain?esc(x.domain.name)+' · ':'')+esc(d.updated||"")+
+        ((d.tags||[]).length?' · '+esc((d.tags||[]).join(" / ")):'')+'</span></span></a>';
+  }
+
+  function viewSearch(){
+    var q = Q.toLowerCase();
+    var hits = flat().filter(function(x){
+      var d = x.doc;
+      return (d.title+" "+(d.summary||"")+" "+(d.tags||[]).join(" ")+" "+x.domain.name+" "+x.chapter.name)
+        .toLowerCase().indexOf(q) >= 0;
+    });
+    var html = '<h2 class="sec">搜索 “'+esc(Q)+'” · '+hits.length+' 篇</h2>';
+    if(!hits.length){ html += '<div class="empty">没搜到。换个词，或者点上面的清空回首页。</div>'; }
+    else { html += '<div class="box" style="padding:2px 16px">'; hits.forEach(function(x){ html += docRow(x, true); }); html += '</div>'; }
+    $("#view").innerHTML = html;
+  }
+
+  function viewDoc(path){
+    $("#view").innerHTML = '<div class="empty">读取中…</div>';
+    var meta = null;
+    flat().forEach(function(x){ if(x.doc.path === path){ meta = x; } });
+    if(!meta){ $("#view").innerHTML = '<a class="back" href="#/">← 回首页</a><div class="empty">索引里没有这篇。</div>'; return; }
+
+    fetch(BASE + path, {cache:"no-cache"}).then(function(r){
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      return r.text();
+    }).then(function(text){
+      var body = text.replace(/^---[\s\S]*?\n---\s*\n?/, "");
+      var d = meta.doc;
+      var nav = siblings(meta);
+      var content;
+      if(window.marked && typeof window.marked.parse === "function"){
+        try { content = window.marked.parse(body); } catch(e){ content = "<pre>"+esc(body)+"</pre>"; }
+      } else { content = "<pre>"+esc(body)+"</pre>"; }
+
+      var html = '<a class="back" href="#/d/'+encodeURIComponent(meta.domain.dir)+'">← '+esc(meta.domain.name)+' · '+esc(meta.chapter.name)+'</a>'+
+        '<article class="art">'+
+        '<div class="k">'+esc(meta.domain.name)+' / '+esc(meta.chapter.name)+'</div>'+
+        '<h1>'+esc(d.title)+'</h1>'+
+        '<div class="sm">'+esc(d.summary||"")+'</div>'+
+        content + '</article>';
+
+      if(nav.prev || nav.next){
+        html += '<div class="pager">'+
+          (nav.prev?'<a href="#/p/'+encodeURIComponent(nav.prev.doc.path)+'">上一篇<b>'+esc(nav.prev.doc.title)+'</b></a>':'<span>已是第一篇</span>')+
+          (nav.next?'<a href="#/p/'+encodeURIComponent(nav.next.doc.path)+'">下一篇<b>'+esc(nav.next.doc.title)+'</b></a>':'<span>本章末篇</span>')+
+          '</div>';
+      }
+      $("#view").innerHTML = html;
+      window.scrollTo(0,0);
+    }).catch(function(e){
+      $("#view").innerHTML = '<a class="back" href="#/">← 回首页</a><div class="empty">正文读取失败：'+esc(e.message)+
+        '<br><br><a class="back" href="'+BASE+path+'">直接打开原文 →</a></div>';
+    });
+  }
+
+  function siblings(meta){
+    var list = [];
+    meta.domain.chapters.forEach(function(c){ c.docs.forEach(function(x){ list.push({doc:x, chapter:c, domain:meta.domain}); }); });
+    var i = -1;
+    list.forEach(function(x,k){ if(x.doc.path === meta.doc.path) i = k; });
+    return {prev: i>0 ? list[i-1] : null, next: i>=0 && i<list.length-1 ? list[i+1] : null};
+  }
+
+  function render(){
+    var r = route();
+    $("#searchbar").style.display = (r.indexOf("/p/")===0) ? "none" : "block";
+    if(Q){ viewSearch(); return; }
+    if(r.indexOf("/d/")===0){ viewDomain(decodeURIComponent(r.slice(3))); return; }
+    if(r.indexOf("/p/")===0){ viewDoc(decodeURIComponent(r.slice(3))); return; }
+    viewHome();
+  }
+
+  function boot(){
+    $("#q").addEventListener("input", function(){
+      Q = this.value.trim();
+      $("#clearq").style.display = Q ? "block" : "none";
+      render();
+    });
+    $("#clearq").addEventListener("click", function(){
+      $("#q").value = ""; Q = ""; this.style.display = "none"; render();
+    });
+    window.addEventListener("hashchange", function(){ Q=""; $("#q").value=""; $("#clearq").style.display="none"; render(); });
+
+    fetch(BASE + "manifest.json", {cache:"no-cache"}).then(function(r){
+      if(!r.ok) throw new Error("manifest "+r.status);
+      return r.json();
+    }).then(function(j){
+      MAN = j; statLine(); render();
+      $("#fgen").textContent = "索引生成于 " + (j.generated || "—") + " · 内容存于 GitHub 仓库，可整体迁移";
+    }).catch(function(e){
+      $("#view").innerHTML = '<div class="empty">索引没读到（'+esc(e.message)+'）。<br><br>'+
+        '通常是 manifest.json 还没生成，或页面和仓库不在同一路径。<br>'+
+        '<a class="back" href="'+BASE+'manifest.json">直接打开 manifest.json →</a></div>';
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", boot);
+})();
+</script>
+</body>
+</html>
