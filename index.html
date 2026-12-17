@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 :root{
   --bg:#fbfaf8;--card:#fff;--line:#e8e3db;--ink:#1e2328;--sub:#6b6660;
-  --accent:#b4471f;--accent-soft:#fdf1ec;--ok:#2f7d4f;--warn:#a1731a;
+  --accent:#b4471f;--ok:#2f7d4f;--warn:#a1731a;
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -96,8 +96,8 @@ footer a{color:var(--sub);border-bottom:1px dotted #d5ccc0;word-break:break-all}
 </div>
 
 <footer>
-  双线路访问 · <a id="fx-cf" href="#" target="_blank" rel="noopener">Cloudflare Pages</a> ·
-  <a id="fx-gh" href="https://kisson888.github.io/knowledge-base/" target="_blank" rel="noopener">GitHub Pages</a><br>
+  双线路访问 · <a href="https://knowledge-base-19l.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages（knowledge-base-19l.pages.dev）</a><br>
+  <a href="https://kisson888.github.io/knowledge-base/" target="_blank" rel="noopener">GitHub Pages（kisson888.github.io/knowledge-base）</a><br>
   <span id="fgen"></span>
 </footer>
 
@@ -108,8 +108,8 @@ footer a{color:var(--sub);border-bottom:1px dotted #d5ccc0;word-break:break-all}
   var $ = function(s){ return document.querySelector(s); };
   var MAN = {domains:[], stats:{}}, Q = "";
 
-  function esc(s){ return String(s==null?"":s).replace(/[&<>\"]/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;"}[c]; }); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
   function route(){ var h = location.hash.replace(/^#/, ""); return h || "/"; }
   function flat(){
     var a = [];
