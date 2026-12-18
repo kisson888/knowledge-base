@@ -38,6 +38,12 @@
 .relblock .rmeta { color: #9a938a; font-size: 12px; }
 .relblock .rgo { display: inline-block; margin-top: 10px; font-size: 12.5px; color: #6b6660; }
 
+@media (max-width: 560px) {
+  .relblock { padding: 15px 16px; }
+  .relblock .rrow { display: block; margin-bottom: 6px; }
+  .relblock .rk { display: block; min-width: 0; margin-bottom: 1px; }
+}
+
 @media (max-width: 700px) {
   .gwrap { padding: 16px 14px 48px; }
   .ghead h1 { font-size: 23px; }
