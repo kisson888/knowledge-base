@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="400" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="376" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">340 道地域经典名菜的主料构成（2018）</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">单位：道。口径：中国烹饪协会 2018 年发布名单，按每道菜的主料归一类</text>
+
+  <!-- 轴线与刻度 -->
+  <line x1="190" y1="300" x2="700" y2="300" stroke="#9a938a" stroke-width="1"/>
+  <g stroke="#cfc8bd" stroke-width="1">
+    <line x1="190" y1="80" x2="190" y2="300"/><line x1="292" y1="86" x2="292" y2="300"/>
+    <line x1="394" y1="86" x2="394" y2="300"/><line x1="496" y1="86" x2="496" y2="300"/>
+    <line x1="598" y1="86" x2="598" y2="300"/><line x1="700" y1="86" x2="700" y2="300"/>
+  </g>
+  <g font-size="11" fill="#6b6660" text-anchor="middle">
+    <text x="190" y="318">0</text><text x="292" y="318">30</text><text x="394" y="318">60</text>
+    <text x="496" y="318">90</text><text x="598" y="318">120</text><text x="700" y="318">150</text>
+  </g>
+
+  <!-- 条形 -->
+  <g font-size="12.5" fill="#1c2126">
+    <text x="180" y="106" text-anchor="end">畜肉及相关</text>
+    <rect x="190" y="88" width="452" height="26" fill="#b06a3b" rx="3"/>
+    <text x="652" y="106" font-size="12.5" font-weight="600" fill="#8a4f2a">133（39.1%）</text>
+
+    <text x="180" y="152" text-anchor="end">河鲜</text>
+    <rect x="190" y="134" width="204" height="26" fill="#4a7c59" rx="3"/>
+    <text x="404" y="152" font-size="12.5" font-weight="600" fill="#3c6749">60（17.6%）</text>
+
+    <text x="180" y="198" text-anchor="end">禽类及蛋</text>
+    <rect x="190" y="180" width="190" height="26" fill="#4a7c59" rx="3"/>
+    <text x="390" y="198" font-size="12.5" font-weight="600" fill="#3c6749">56（16.5%）</text>
+
+    <text x="180" y="244" text-anchor="end">海产</text>
+    <rect x="190" y="226" width="160" height="26" fill="#4a7c59" rx="3"/>
+    <text x="360" y="244" font-size="12.5" font-weight="600" fill="#3c6749">47（13.8%）</text>
+
+    <text x="180" y="290" text-anchor="end">蔬菜及其他</text>
+    <rect x="190" y="272" width="150" height="26" fill="#8f9c8a" rx="3"/>
+    <text x="350" y="290" font-size="12.5" font-weight="600" fill="#5d6a58">44（12.9%）</text>
+  </g>
+
+  <text x="24" y="348" font-size="12" fill="#1c2126">这数怎么读：340 道里 133 道以畜肉为主料，占 39.1%；海产只有 47 道。名单是内陆为主的物产结构写出来的，不是口味偏好投票出来的。</text>
+  <text x="24" y="370" font-size="11.5" fill="#9a938a">来源：中国新闻网 2018-09-11 转述中国烹饪协会发布数据；百分比按 340 为分母计算。</text>
+</svg>
