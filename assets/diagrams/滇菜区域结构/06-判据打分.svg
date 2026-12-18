@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="330" viewBox="0 0 780 330" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="330" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="306" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">四判据打分与三档归类</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">四项相加满分 100；条长按权重等比，不是得分。70 分以上按体系看，50–69 按云南风味看，50 以下不算</text>
+
+  <!-- 四项分值条 -->
+  <g font-size="12" fill="#1c2126">
+    <text x="24" y="96">物产 30</text>
+    <rect x="110" y="84" width="180" height="14" fill="#4a7c59"/>
+    <text x="300" y="96" font-size="11.5" fill="#6b6660">菌、花、虫、野菜、乳、腌腊</text>
+
+    <text x="24" y="136">技术 25</text>
+    <rect x="110" y="124" width="150" height="14" fill="#4a7c59"/>
+    <text x="300" y="136" font-size="11.5" fill="#6b6660">发酵或蘸水，且自制</text>
+
+    <text x="24" y="176">味型 25</text>
+    <rect x="110" y="164" width="150" height="14" fill="#4a7c59"/>
+    <text x="300" y="176" font-size="11.5" fill="#6b6660">鲜酸辣香草为本</text>
+
+    <text x="24" y="216">归属 20</text>
+    <rect x="110" y="204" width="120" height="14" fill="#4a7c59"/>
+    <text x="300" y="216" font-size="11.5" fill="#6b6660">落进五个风味区之一</text>
+  </g>
+
+  <!-- 合计 -->
+  <rect x="24" y="240" width="400" height="40" fill="#f6f1e8" rx="6"/>
+  <text x="38" y="265" font-size="12.5" fill="#1c2126">合计 100 分：分档看总分，不靠单项满分</text>
+
+  <!-- 三档 -->
+  <g>
+    <rect x="470" y="80" width="286" height="56" fill="#eef3ea" rx="6"/>
+    <text x="484" y="104" font-size="12.5" font-weight="600" fill="#1c2126">≥70：滇菜（按体系）</text>
+    <text x="484" y="124" font-size="11.5" fill="#6b6660">四判据基本齐，可谈结构</text>
+
+    <rect x="470" y="152" width="286" height="56" fill="#f6f1e8" rx="6"/>
+    <text x="484" y="176" font-size="12.5" font-weight="600" fill="#1c2126">50–69：云南风味</text>
+    <text x="484" y="196" font-size="11.5" fill="#6b6660">有一到两项缺位，按单品评价</text>
+
+    <rect x="470" y="224" width="286" height="56" fill="#f2ece6" rx="6"/>
+    <text x="484" y="248" font-size="12.5" font-weight="600" fill="#1c2126">&lt;50：不算</text>
+    <text x="484" y="268" font-size="11.5" fill="#6b6660">物产与技术都不在本地链上</text>
+  </g>
+
+  <g stroke="#9a938a" stroke-width="1.4" fill="none">
+    <path d="M424 260 L448 260 L448 108 L466 108"/>
+    <path d="M448 260 L448 180 L466 180"/>
+    <path d="M448 260 L448 252 L466 252"/>
+  </g>
+  <text x="24" y="304" font-size="11.5" fill="#9a938a">判据是筛子不是裁判：同一家店换季换菜单，分数会动，别把一次打分当结论。</text>
+</svg>
