@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 780 320" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="320" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="296" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">宣威火腿的产业链：从 240 日龄到 120 亿元</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">上排是工序，下排是可核对的量与值；2025 年数据取自宣威市政府部门决算与新华社报道</text>
+
+  <!-- 链条 -->
+  <g>
+    <rect x="24" y="82" width="112" height="62" fill="#eef3ea" rx="6"/>
+    <text x="36" y="104" font-size="12" font-weight="600" fill="#1c2126">养殖</text>
+    <text x="36" y="122" font-size="11" fill="#6b6660">饲养 ≥240 日龄</text>
+    <text x="36" y="138" font-size="11" fill="#6b6660">乌金猪血统</text>
+
+    <rect x="150" y="82" width="112" height="62" fill="#eef3ea" rx="6"/>
+    <text x="162" y="104" font-size="12" font-weight="600" fill="#1c2126">鲜腿</text>
+    <text x="162" y="122" font-size="11" fill="#6b6660">7–18 kg</text>
+    <text x="162" y="138" font-size="11" fill="#6b6660">冷凉 10–12 h</text>
+
+    <rect x="276" y="82" width="112" height="62" fill="#eef3ea" rx="6"/>
+    <text x="288" y="104" font-size="12" font-weight="600" fill="#1c2126">上盐堆码</text>
+    <text x="288" y="122" font-size="11" fill="#6b6660">盐 5.5%–6.5%</text>
+    <text x="288" y="138" font-size="11" fill="#6b6660">7–10 ℃ / 62%–82%</text>
+
+    <rect x="402" y="82" width="112" height="62" fill="#eef3ea" rx="6"/>
+    <text x="414" y="104" font-size="12" font-weight="600" fill="#1c2126">发酵成熟</text>
+    <text x="414" y="122" font-size="11" fill="#6b6660">腌制→成熟 ≥10 月</text>
+    <text x="414" y="138" font-size="11" fill="#6b6660">生食 18–36 月</text>
+
+    <rect x="528" y="82" width="112" height="62" fill="#eef3ea" rx="6"/>
+    <text x="540" y="104" font-size="12" font-weight="600" fill="#1c2126">精腿与生食</text>
+    <text x="540" y="122" font-size="11" fill="#6b6660">盐 ≤11%</text>
+    <text x="540" y="138" font-size="11" fill="#6b6660">水分 ≤52%</text>
+
+    <rect x="654" y="82" width="102" height="62" fill="#f6f1e8" rx="6"/>
+    <text x="666" y="104" font-size="12" font-weight="600" fill="#1c2126">餐桌</text>
+    <text x="666" y="122" font-size="11" fill="#6b6660">蒸、炒、月饼</text>
+    <text x="666" y="138" font-size="11" fill="#6b6660">与预制产品</text>
+  </g>
+
+  <g fill="#9a938a">
+    <polygon points="138,113 132,109.5 132,116.5"/>
+    <polygon points="264,113 258,109.5 258,116.5"/>
+    <polygon points="390,113 384,109.5 384,116.5"/>
+    <polygon points="516,113 510,109.5 510,116.5"/>
+    <polygon points="642,113 636,109.5 636,116.5"/>
+  </g>
+  <g stroke="#9a938a" stroke-width="1.2">
+    <line x1="136" y1="113" x2="148" y2="113"/>
+    <line x1="262" y1="113" x2="274" y2="113"/>
+    <line x1="388" y1="113" x2="400" y2="113"/>
+    <line x1="514" y1="113" x2="526" y2="113"/>
+    <line x1="640" y1="113" x2="652" y2="113"/>
+  </g>
+
+  <!-- 数据带 -->
+  <rect x="24" y="168" width="732" height="86" fill="#fbf7f1" rx="6"/>
+  <text x="38" y="190" font-size="12" font-weight="600" fill="#1c2126">2025 年产业侧</text>
+  <text x="38" y="212" font-size="11.5" fill="#1c2126">产量 7.1 万吨</text>
+  <text x="150" y="212" font-size="11.5" fill="#1c2126">精深加工 4.4 万吨</text>
+  <text x="288" y="212" font-size="11.5" fill="#1c2126">产值 120 亿元</text>
+  <text x="38" y="236" font-size="11.5" fill="#6b6660">全国份额 37%（市政府决算）/ 35%（财经媒体），口径未说明，本文记 35%–37%。</text>
+  <text x="38" y="252" font-size="11" fill="#9a938a">生食门槛另有企业口径“24 个月起步”，与团标 18–36 个月并存，不作互相替代。</text>
+
+  <text x="24" y="288" font-size="12" fill="#1c2126">链条越长，可测点越多：每一个环节都能被一个数值判定，才谈得上标准化。</text>
+</svg>
