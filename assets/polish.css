@@ -31,3 +31,19 @@
 .md h2.sec-h[aria-expanded="false"]::after{content:"▸"}
 .md h2.sec-h:focus-visible{outline:2px solid #4a7c59;outline-offset:4px;border-radius:4px}
 @media print{.md h2.sec-h::after{content:""}}
+
+/* 头部标识：图标块取代原来的菱形色块 */
+.brand i.mk{width:18px;height:18px;border-radius:5px;transform:none;background:url(icon.svg) center/contain no-repeat;background-size:18px 18px}
+
+/* 返回顶部：桌面挂在目录栏底部；手机端收进顶部那条目录，不压正文 */
+.backtop{display:none;align-items:center;gap:6px;margin:10px 0 0;padding:6px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:12.5px;cursor:pointer}
+.backtop em{font-style:normal}
+.backtop:hover{color:var(--accent)}
+@media(min-width:901px){.backtop{display:flex}}
+@media(max-width:900px){
+.tocwrap{display:flex;align-items:center;gap:8px}
+.toc{flex:1;min-width:0}
+.backtop{display:flex;position:static;flex:none;margin:0;padding:0;border:0;width:30px;height:30px;border-radius:8px;background:var(--card);border:1px solid var(--line);color:var(--accent);justify-content:center}
+.backtop em{display:none}
+.backtop span{font-size:14px;line-height:1;font-weight:600}
+}
