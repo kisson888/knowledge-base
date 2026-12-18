@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="320" viewBox="0 0 780 320" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="320" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="296" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">三次上盐：时间间隔与累计盐量（按 6.5% 上限）</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">纵轴为累计用盐占鲜腿重的百分比，横轴为上盐后的天数；三次分别为 2.5%、3%、1%</text>
+
+  <g stroke="#ece7df" stroke-width="1">
+    <line x1="120" y1="92" x2="700" y2="92"/>
+    <line x1="120" y1="116" x2="700" y2="116"/>
+    <line x1="120" y1="189" x2="700" y2="189"/>
+    <line x1="120" y1="250" x2="700" y2="250"/>
+  </g>
+  <g font-size="10.5" fill="#9a938a" text-anchor="end">
+    <text x="112" y="96">6.5%</text>
+    <text x="112" y="120">5.5%</text>
+    <text x="112" y="193">2.5%</text>
+    <text x="112" y="254">0</text>
+  </g>
+  <g font-size="10.5" fill="#9a938a" text-anchor="middle">
+    <text x="120" y="272">第 0 天</text>
+    <text x="313" y="272">第 10 天</text>
+    <text x="506" y="272">第 20 天</text>
+    <text x="699" y="272">第 30 天</text>
+  </g>
+
+  <path d="M120 250 L120 189 L120 189 L178 189 L178 116 L236 116 L236 92 L700 92" fill="none" stroke="#4a7c59" stroke-width="2.5"/>
+  <path d="M120 250 L120 189 L120 189 L178 189 L178 116 L236 116 L236 92 L700 92 L700 250 Z" fill="#4a7c59" fill-opacity=".08"/>
+
+  <circle cx="120" cy="189" r="4" fill="#4a7c59"/>
+  <circle cx="178" cy="116" r="4" fill="#4a7c59"/>
+  <circle cx="236" cy="92" r="4" fill="#4a7c59"/>
+
+  <rect x="120" y="120" width="120" height="34" fill="#ffffff" fill-opacity=".85" rx="4"/>
+  <text x="130" y="134" font-size="11" fill="#1c2126">第 1 次 2.5%</text>
+  <text x="130" y="148" font-size="10.5" fill="#6b6660">第 0 天，全腿搓盐</text>
+
+  <rect x="196" y="150" width="120" height="34" fill="#ffffff" fill-opacity=".85" rx="4"/>
+  <text x="206" y="164" font-size="11" fill="#1c2126">第 2 次 3%</text>
+  <text x="206" y="178" font-size="10.5" fill="#6b6660">第 3 天，重点加压</text>
+
+  <rect x="300" y="96" width="132" height="34" fill="#ffffff" fill-opacity=".85" rx="4"/>
+  <text x="310" y="110" font-size="11" fill="#1c2126">第 3 次 1%</text>
+  <text x="310" y="124" font-size="10.5" fill="#6b6660">第 6 天，补缝隙处</text>
+
+  <rect x="452" y="132" width="236" height="76" fill="#fbf7f1" rx="6"/>
+  <text x="464" y="154" font-size="11.5" fill="#1c2126">为什么分三次</text>
+  <text x="464" y="174" font-size="11" fill="#6b6660">一次下足，表面结硬壳，中心不透</text>
+  <text x="464" y="192" font-size="11" fill="#6b6660">间隔 2 至 3 天，等前一遍渗进去再补</text>
+
+  <text x="24" y="296" font-size="11.5" fill="#9a938a">上限 6.5%、下限 5.5% 是同一条工艺的两个边界；夏天做腿往上限靠，冬天可走下限。</text>
+</svg>

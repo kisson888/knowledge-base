@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="352" viewBox="0 0 780 352" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="352" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="328" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">五项理化上限：各盯一条失败路径</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">任一越界即不合格，不看外观；量纲不同，不做条长比较，只看有没有压在上限以内</text>
+
+  <g font-size="11" fill="#9a938a">
+    <text x="32" y="86">指标</text>
+    <text x="206" y="86">上限</text>
+    <text x="330" y="86">盯住的失败路径</text>
+    <text x="600" y="86">越界后的表现</text>
+  </g>
+  <line x1="24" y1="94" x2="756" y2="94" stroke="#e2dcd2"/>
+
+  <g>
+    <text x="32" y="120" font-size="12.5" fill="#1c2126">瘦肉水分</text>
+    <text x="206" y="120" font-size="12.5" fill="#b06a3b">≤52%</text>
+    <text x="330" y="120" font-size="11.5" fill="#6b6660">没腌透，易长霉与腐败</text>
+    <text x="600" y="120" font-size="11.5" fill="#6b6660">切面发亮出水</text>
+  </g>
+  <line x1="24" y1="132" x2="756" y2="132" stroke="#f0ebe3"/>
+
+  <g>
+    <text x="32" y="158" font-size="12.5" fill="#1c2126">盐分 NaCl</text>
+    <text x="206" y="158" font-size="12.5" fill="#b06a3b">≤12.5%</text>
+    <text x="330" y="158" font-size="11.5" fill="#6b6660">过咸，口感与钠摄入</text>
+    <text x="600" y="158" font-size="11.5" fill="#6b6660">咸味压住香气</text>
+  </g>
+  <line x1="24" y1="170" x2="756" y2="170" stroke="#f0ebe3"/>
+
+  <g>
+    <text x="32" y="196" font-size="12.5" fill="#1c2126">过氧化值</text>
+    <text x="206" y="196" font-size="12.5" fill="#b06a3b">≤0.25 g/100 g</text>
+    <text x="330" y="196" font-size="11.5" fill="#6b6660">脂肪氧化过度，哈败</text>
+    <text x="600" y="196" font-size="11.5" fill="#6b6660">哈喇味、油漆味</text>
+  </g>
+  <line x1="24" y1="208" x2="756" y2="208" stroke="#f0ebe3"/>
+
+  <g>
+    <text x="32" y="234" font-size="12.5" fill="#1c2126">三甲胺氮</text>
+    <text x="206" y="234" font-size="12.5" fill="#b06a3b">≤1.3 mg/100 g</text>
+    <text x="330" y="234" font-size="11.5" fill="#6b6660">蛋白腐败产生的胺类</text>
+    <text x="600" y="234" font-size="11.5" fill="#6b6660">氨味、刺鼻</text>
+  </g>
+  <line x1="24" y1="246" x2="756" y2="246" stroke="#f0ebe3"/>
+
+  <g>
+    <text x="32" y="272" font-size="12.5" fill="#1c2126">亚硝酸盐残留</text>
+    <text x="206" y="272" font-size="12.5" fill="#b06a3b">≤4 mg/kg</text>
+    <text x="330" y="272" font-size="11.5" fill="#6b6660">发色剂残留</text>
+    <text x="600" y="272" font-size="11.5" fill="#6b6660">发色过深、超标</text>
+  </g>
+  <line x1="24" y1="284" x2="756" y2="284" stroke="#e2dcd2"/>
+
+  <rect x="24" y="296" width="732" height="32" fill="#eef3ea" rx="6"/>
+  <text x="36" y="317" font-size="11.5" fill="#4a4a44">判定口径：五项全过才算合格；三项以上不合格，整批降级，不按单只挑捡。依据 GB/T 18357—2008。</text>
+</svg>
