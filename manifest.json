@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-18 04:28",
+ "generated": "2026-12-18 04:46",
  "stats": {
-  "domains": 3,
-  "chapters": 3,
+  "domains": 4,
+  "chapters": 7,
   "docs": 7,
   "done": 7,
   "draft": 0,
@@ -156,6 +156,37 @@
        "order": 5.0
       }
      ]
+    }
+   ]
+  },
+  {
+   "name": "时空与力",
+   "dir": "时空与力",
+   "order": 4.0,
+   "chapters": [
+    {
+     "name": "力学的边界",
+     "dir": "力学的边界",
+     "order": 1.0,
+     "docs": []
+    },
+    {
+     "name": "量子的规则",
+     "dir": "量子的规则",
+     "order": 2.0,
+     "docs": []
+    },
+    {
+     "name": "时空的结构",
+     "dir": "时空的结构",
+     "order": 3.0,
+     "docs": []
+    },
+    {
+     "name": "未合的缝",
+     "dir": "未合的缝",
+     "order": 4.0,
+     "docs": []
     }
    ]
   }
