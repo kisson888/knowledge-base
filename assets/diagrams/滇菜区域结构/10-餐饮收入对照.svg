@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="366" viewBox="0 0 780 366" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="366" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="342" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">云南餐饮收入：2025 年目标与实际（亿元）</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">目标来自 2022 年三年行动计划，实际来自省统计局；差额 48.13 亿元，约 2.5%</text>
+
+  <!-- y 轴 -->
+  <g stroke="#ece7df" stroke-width="1">
+    <line x1="90" y1="96" x2="470" y2="96"/>
+    <line x1="90" y1="140" x2="470" y2="140"/>
+    <line x1="90" y1="184" x2="470" y2="184"/>
+    <line x1="90" y1="228" x2="470" y2="228"/>
+  </g>
+  <line x1="90" y1="272" x2="470" y2="272" stroke="#cfc8bd" stroke-width="1"/>
+  <g font-size="10.5" fill="#9a938a" text-anchor="end">
+    <text x="84" y="100">2000</text>
+    <text x="84" y="144">1500</text>
+    <text x="84" y="188">1000</text>
+    <text x="84" y="232">500</text>
+    <text x="84" y="276">0</text>
+  </g>
+
+  <!-- 目标 1925：高度 = 1925/2000 * 176 ≈ 169 -->
+  <rect x="150" y="103" width="88" height="169" fill="#dbe6dc" rx="3"/>
+  <text x="194" y="96" font-size="12.5" fill="#1c2126" text-anchor="middle">1925</text>
+  <text x="194" y="298" font-size="11.5" fill="#6b6660" text-anchor="middle">2025 年目标</text>
+  <text x="194" y="314" font-size="10.5" fill="#9a938a" text-anchor="middle">云政办发〔2022〕97 号</text>
+
+  <!-- 实际 1876.87：高度 ≈ 165 -->
+  <rect x="300" y="107" width="88" height="165" fill="#4a7c59" rx="3"/>
+  <text x="344" y="100" font-size="12.5" fill="#1c2126" text-anchor="middle">1876.87</text>
+  <text x="344" y="298" font-size="11.5" fill="#6b6660" text-anchor="middle">2025 年实际</text>
+  <text x="344" y="314" font-size="10.5" fill="#9a938a" text-anchor="middle">云南省统计局</text>
+
+  <!-- 差额标注 -->
+  <g stroke="#b06a3b" stroke-width="1" stroke-dasharray="3 3">
+    <line x1="238" y1="103" x2="300" y2="103"/>
+    <line x1="238" y1="107" x2="300" y2="107"/>
+  </g>
+  <text x="250" y="136" font-size="11" fill="#b06a3b">差 48.13</text>
+
+  <!-- 右侧要点 -->
+  <rect x="490" y="96" width="266" height="92" fill="#fbf7f1" rx="6"/>
+  <text x="504" y="120" font-size="12" fill="#1c2126">差在哪</text>
+  <text x="504" y="142" font-size="11.5" fill="#6b6660">2.5% 的缺口不是塌方，是目标偏乐观</text>
+  <text x="504" y="162" font-size="11.5" fill="#6b6660">2025 年同比 +4.2%，仍在增长</text>
+  <text x="504" y="180" font-size="11" fill="#9a938a">口径：限额以上与全口径不同，取全口径</text>
+
+  <rect x="490" y="200" width="266" height="72" fill="#eef3ea" rx="6"/>
+  <text x="504" y="224" font-size="12" fill="#1c2126">别混用的三个数</text>
+  <text x="504" y="244" font-size="11.5" fill="#6b6660">餐饮收入 1876.87 亿元（全行业）</text>
+  <text x="504" y="262" font-size="11.5" fill="#6b6660">食用菌农业产值 496.05 亿元（生产环节）</text>
+
+  <text x="24" y="342" font-size="11.5" fill="#9a938a">目标与实际要放在同一张图上比，才看得出是缺口还是口径差。</text>
+</svg>
