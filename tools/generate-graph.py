@@ -6,8 +6,8 @@
     python3 tools/generate-graph.py
 
 连线规则（六类，权重见 WEIGHTS）：
-    series  同章相邻篇目（阅读主线）
-    cite    正文里显式引用另一篇（.md 链接）
+    series  同章相邻篇目（阅读主线，无向）
+    cite    正文里显式引用另一篇（.md 链接，有向）
     tag     共享标签（余弦相似度 × 系数）
     term    概念词共现（TF-IDF 余弦 × 系数）
     chapter 同章不同篇且不相邻
@@ -65,6 +65,8 @@ def load_meta(path):
         k, v = k.strip(), v.strip().strip('"').strip("'")
         if k == 'tags':
             v = [t.strip().strip('"').strip("'") for t in re.split(r'[,，]', v.strip('[]')) if t.strip()]
+        elif k == 'order' and v.isdigit():
+            v = int(v)
         if v != '':
             meta[k] = v
     return meta, body
@@ -87,6 +89,14 @@ def rel_targets(body, doc_path):
             p = os.path.normpath(os.path.join(base, tgt)).replace(os.sep, '/')
             out[p] = max(out.get(p, 0), weight)
     return out
+
+
+def norm_order(v):
+    """order 可能是数字也可能是字符串，统一成整数再排，避免 10 排到 2 前面。"""
+    try:
+        return int(str(v).strip())
+    except ValueError:
+        return 9999
 
 
 def cosine(a, b):
@@ -152,7 +162,7 @@ def main():
         chapters.setdefault((doc['domain'], doc['chapter']), []).append(doc)
 
     for key, group in chapters.items():
-        group.sort(key=lambda x: (x['order'], x['title']))
+        group.sort(key=lambda x: (norm_order(x['order']), x['title']))
         for i, a in enumerate(group):
             for j, b in enumerate(group):
                 if i == j:
