@@ -35,7 +35,7 @@
 /* 头部标识：图标块取代原来的菱形色块 */
 .brand i.mk{width:18px;height:18px;border-radius:5px;transform:none;background:url(icon.svg) center/contain no-repeat;background-size:18px 18px}
 
-/* 返回顶部：桌面挂在目录栏底部；手机端收进顶部那条目录，不压正文 */
+/* 返回顶部：桌面挂在目录栅底部；手机端收进顶部那条目录，不压正文 */
 .backtop{display:none;align-items:center;gap:6px;margin:10px 0 0;padding:6px 0 0;border:0;border-top:1px solid var(--line);background:none;color:var(--sub);font:inherit;font-size:12.5px;cursor:pointer}
 .backtop em{font-style:normal}
 .backtop:hover{color:var(--accent)}
@@ -47,3 +47,9 @@
 .backtop em{display:none}
 .backtop span{font-size:14px;line-height:1;font-weight:600}
 }
+
+/* 头部导航：关系图入口 */
+.top .gnavlink { font-size: 13px; color: #5d574f; text-decoration: none; padding: 5px 2px;
+  border-bottom: 1px solid transparent; white-space: nowrap; }
+.top .gnavlink:hover { color: #b4471f; border-bottom-color: #e8c6b6; }
+@media (max-width: 560px) { .top .gnavlink { font-size: 12px; } }
