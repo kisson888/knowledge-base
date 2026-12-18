@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="500" viewBox="0 0 780 500" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="500" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="476" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">宣威火腿：输入—工序—判定输出</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">参数取自 GB/T 18357—2008 与 DB53/T 1078—2021；生食门槛取自 T/XWHTHYXH 001—2023</text>
+
+  <!-- 左列：输入 -->
+  <text x="24" y="92" font-size="12" font-weight="600" fill="#6b6660">输入</text>
+  <rect x="24" y="100" width="196" height="72" fill="#eef3ea" rx="6"/>
+  <text x="38" y="122" font-size="12.5" font-weight="600" fill="#1c2126">盐</text>
+  <text x="38" y="142" font-size="12" fill="#1c2126">5.5%–6.5%（鲜腿重）</text>
+  <text x="38" y="160" font-size="11.5" fill="#6b6660">3 次：2.5% / 3% / 1%</text>
+
+  <rect x="24" y="184" width="196" height="72" fill="#eef3ea" rx="6"/>
+  <text x="38" y="206" font-size="12.5" font-weight="600" fill="#1c2126">温湿度</text>
+  <text x="38" y="226" font-size="12" fill="#1c2126">7–10 ℃</text>
+  <text x="38" y="244" font-size="11.5" fill="#6b6660">相对湿度 62%–82%</text>
+
+  <rect x="24" y="268" width="196" height="72" fill="#eef3ea" rx="6"/>
+  <text x="38" y="290" font-size="12.5" font-weight="600" fill="#1c2126">时间</text>
+  <text x="38" y="310" font-size="12" fill="#1c2126">腌制→成熟 ≥10 个月</text>
+  <text x="38" y="328" font-size="11.5" fill="#6b6660">生食优级 18–36 个月</text>
+
+  <rect x="24" y="352" width="196" height="52" fill="#f6f1e8" rx="6"/>
+  <text x="38" y="374" font-size="12.5" font-weight="600" fill="#1c2126">原料</text>
+  <text x="38" y="392" font-size="11.5" fill="#6b6660">鲜腿 7–18 kg，饲养 ≥240 日龄</text>
+
+  <!-- 中列：工序 -->
+  <text x="252" y="92" font-size="12" font-weight="600" fill="#6b6660">工序</text>
+  <g font-size="12.5" fill="#1c2126">
+    <rect x="252" y="100" width="248" height="52" fill="#f4efe7" rx="6"/>
+    <text x="266" y="122" font-weight="600">① 修割定形、冷凉</text>
+    <text x="266" y="140" font-size="11.5" fill="#6b6660">10–12 小时，通风清洁</text>
+
+    <rect x="252" y="162" width="248" height="52" fill="#f4efe7" rx="6"/>
+    <text x="266" y="184" font-weight="600">② 上盐揉搓、堆码</text>
+    <text x="266" y="202" font-size="11.5" fill="#6b6660">间隔 2–3 天，翻压排气</text>
+
+    <rect x="252" y="224" width="248" height="52" fill="#f4efe7" rx="6"/>
+    <text x="266" y="246" font-weight="600">③ 晾挂发酵</text>
+    <text x="266" y="264" font-size="11.5" fill="#6b6660">标准感官描述允许肉面呈绿霉色</text>
+
+    <rect x="252" y="286" width="248" height="52" fill="#f4efe7" rx="6"/>
+    <text x="266" y="308" font-weight="600">④ 成熟、修整成精腿</text>
+    <text x="266" y="326" font-size="11.5" fill="#6b6660">三签清香为感官判据</text>
+
+    <rect x="252" y="348" width="248" height="52" fill="#eef3ea" rx="6"/>
+    <text x="266" y="370" font-weight="600">⑤ 生食切片（可选）</text>
+    <text x="266" y="388" font-size="11.5" fill="#6b6660">需 18–36 个月发酵，盐 ≤11%</text>
+  </g>
+
+  <!-- 右列：输出 -->
+  <text x="536" y="92" font-size="12" font-weight="600" fill="#6b6660">判定输出</text>
+  <rect x="536" y="100" width="220" height="300" fill="#fbf7f1" rx="6"/>
+  <g font-size="12">
+    <text x="550" y="126" fill="#1c2126">瘦肉水分 ≤52%</text>
+    <text x="550" y="146" font-size="11.5" fill="#6b6660">没腌透会霉、会腐</text>
+
+    <text x="550" y="180" fill="#1c2126">盐分 ≤12.5%</text>
+    <text x="550" y="200" font-size="11.5" fill="#6b6660">过咸，也压住发酵节奏</text>
+
+    <text x="550" y="234" fill="#1c2126">过氧化值 ≤0.25 g/100 g</text>
+    <text x="550" y="254" font-size="11.5" fill="#6b6660">脂肪氧化过度即哈败</text>
+
+    <text x="550" y="288" fill="#1c2126">三甲胺氮 ≤1.3 mg/100 g</text>
+    <text x="550" y="308" font-size="11.5" fill="#6b6660">胺类上升＝蛋白腐败</text>
+
+    <text x="550" y="342" fill="#1c2126">亚硝酸盐残留 ≤4 mg/kg</text>
+    <text x="550" y="362" font-size="11.5" fill="#6b6660">发色剂残留的红线</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#9a938a" stroke-width="1.2" fill="none">
+    <line x1="220" y1="136" x2="248" y2="126"/>
+    <line x1="220" y1="220" x2="248" y2="188"/>
+    <line x1="220" y1="304" x2="248" y2="250"/>
+    <line x1="500" y1="126" x2="532" y2="140"/>
+    <line x1="500" y1="250" x2="532" y2="240"/>
+    <line x1="500" y1="374" x2="532" y2="330"/>
+  </g>
+
+  <text x="24" y="444" font-size="12" fill="#1c2126">时间与温湿度错了，五项指标会同时崩；指标是结果，盐、温度、湿度、时长才是可调的输入。</text>
+  <text x="24" y="466" font-size="11.5" fill="#9a938a">本图为示意：工序顺序固定，时间刻度按工艺区间压缩绘制，非等比时间轴。</text>
+</svg>
