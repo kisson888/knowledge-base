@@ -6,7 +6,7 @@
    检查目标文件是否真的在仓库里存在。站内用哈希路由，路径由 site.js 拼，
    所以只有对仓库文件系统校验才靠得住。
 2) 外链层（--external）：对 http(s) 链接发 GET，看状态码。
-   403 / 405 / 429 视为“活着但拒绝脚本”，不算死链，单独列出。
+   403 / 405 / 429 视为“活着但拒绍脚本”，不算死链，单独列出。
 
 用法：
   python3 tools/linkcheck.py                 # 内链全量
@@ -14,7 +14,7 @@
   python3 tools/linkcheck.py --external --only kb/时空与力   # 只查某个目录（含外链）
   python3 tools/linkcheck.py --md linkreport.md              # 另存报告
 
-退出码：发现死内链 → 1；只有外链异常 → 2；全绿 → 0。
+退出码：发现死内链 → 1；只有外链问题 → 2；全绿 → 0。5xx 与超时记「不稳定」，不当死链。
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ import argparse
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -103,6 +104,10 @@ def fetch(url: str, timeout: float, _retry: bool = True):
             r.read(2048)
             return r.status, ""
     except urllib.error.HTTPError as e:
+        # 5xx 多为服务器瞬时忙，隔 3 秒再给一次；仍失败记「不稳定」，不当死链
+        if e.code >= 500 and _retry:
+            time.sleep(3)
+            return fetch(url, timeout, False)
         return e.code, str(e.reason)
     except Exception as e:  # 网络层失败：慢站给一次加时重试
         if _retry:
@@ -154,19 +159,24 @@ def main() -> int:
     rc = 1 if dead else 0
     if a.external:
         ext = check_external(items, a.timeout)
-        bad = {u: s for u, s in ext.items() if isinstance(s, tuple) and s[0] == 0 or (isinstance(s, tuple) and 400 <= s[0] < 600 and s[0] not in SOFT_STATUS)}
+        deadx = {u: s for u, s in ext.items() if isinstance(s, tuple) and 400 <= s[0] < 500 and s[0] not in SOFT_STATUS}
+        flaky = {u: s for u, s in ext.items() if isinstance(s, tuple) and (s[0] == 0 or s[0] >= 500)}
         soft = {u: s for u, s in ext.items() if isinstance(s, tuple) and s[0] in SOFT_STATUS}
-        lines += ["", f"- 外链：{len(ext)} 条，异常 {len(bad)}，拒绝脚本 {len(soft)}"]
-        if bad:
-            lines += ["", "## 异常外链", ""]
-            for u in sorted(bad):
-                st = bad[u]
+        lines += ["", f"- 外链：{len(ext)} 条，死链 {len(deadx)}，不稳定 {len(flaky)}，拒绍脚本 {len(soft)}"]
+        if deadx:
+            lines += ["", "## 死外链", ""]
+            for u in sorted(deadx):
+                lines.append(f"- {u} — HTTP {deadx[u][0]}")
+        if flaky:
+            lines += ["", "## 不稳定（超时或服务器 5xx，重试仍失败；不算死链，下次再验）", ""]
+            for u in sorted(flaky):
+                st = flaky[u]
                 lines.append(f"- {u} — {'超时/网络失败: ' + st[1] if st[0] == 0 else 'HTTP ' + str(st[0])}")
         if soft:
-            lines += ["", "## 拒绝脚本（浏览器能开，不算死链）", ""]
+            lines += ["", "## 拒绍脚本（浏览器能开，不算死链）", ""]
             for u in sorted(soft):
                 lines.append(f"- {u} — HTTP {soft[u][0]}")
-        if bad and rc == 0:
+        if (deadx or flaky) and rc == 0:
             rc = 2
 
     text = "\n".join(lines) + "\n"
