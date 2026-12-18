@@ -98,11 +98,11 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var art = document.getElementById('art');
-    if (art) {
-      new MutationObserver(schedule).observe(art, { childList: true });
-    }
+    // 观察 #view 而非 #art：站点切换文章时可能整个重写 #view
+    var view = document.getElementById('view') || document.body;
+    new MutationObserver(schedule).observe(view, { childList: true, subtree: true });
     window.addEventListener('hashchange', function () { lastPath = null; schedule(); });
     schedule();
+    setTimeout(schedule, 1200);
   });
 })();
