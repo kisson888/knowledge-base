@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#2f5540"/>
-  <path d="M7 10.5c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" opacity=".95"/>
-  <path d="M7 16.5c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" opacity=".72"/>
-  <path d="M7 22.5c3-2 6-2 9 0s6 2 9 0" fill="none" stroke="#f4f1ea" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="深流">
+  <rect width="32" height="32" rx="8" fill="#2f5540"/>
+  <path d="M7 11.2c3.1-2.3 5.4-2.3 8.4-.2 3 2.1 5.4 2.1 9.6-.9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity=".95"/>
+  <path d="M7 17.1c3.1-2.3 5.4-2.3 8.4-.2 3 2.1 5.4 2.1 9.6-.9" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity=".72"/>
+  <path d="M9.4 23c2.6-1.9 4.5-1.9 7 0 2.5 1.9 4.5 1.9 7.2-.2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-opacity=".5"/>
 </svg>
