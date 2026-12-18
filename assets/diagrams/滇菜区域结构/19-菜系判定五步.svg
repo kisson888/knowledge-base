@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="420" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="396" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">判定一个区域够不够成菜系：五步与四个出口</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">每一步都有输入与输出；达不到门槛就当场降级，不硬凑进菜系名单</text>
+
+  <g>
+    <rect x="24" y="96" width="128" height="84" fill="#eef3ea" rx="6"/>
+    <text x="88" y="118" font-size="12.5" font-weight="600" fill="#1c2126" text-anchor="middle">① 定范围</text>
+    <text x="88" y="140" font-size="11.5" fill="#4a4a44" text-anchor="middle">按流域与海拔切</text>
+    <text x="88" y="160" font-size="11.5" fill="#6b6660" text-anchor="middle">输出：候选区域</text>
+
+    <rect x="176" y="96" width="128" height="84" fill="#eef3ea" rx="6"/>
+    <text x="240" y="118" font-size="12.5" font-weight="600" fill="#1c2126" text-anchor="middle">② 列物产</text>
+    <text x="240" y="140" font-size="11.5" fill="#4a4a44" text-anchor="middle">本地稳供、外地难复制</text>
+    <text x="240" y="160" font-size="11.5" fill="#6b6660" text-anchor="middle">门槛：≥3 类</text>
+
+    <rect x="328" y="96" width="128" height="84" fill="#eef3ea" rx="6"/>
+    <text x="392" y="118" font-size="12.5" font-weight="600" fill="#1c2126" text-anchor="middle">③ 拆技法</text>
+    <text x="392" y="140" font-size="11.5" fill="#4a4a44" text-anchor="middle">数技法与传承载体</text>
+    <text x="392" y="160" font-size="11.5" fill="#6b6660" text-anchor="middle">门槛：≥5 种</text>
+
+    <rect x="480" y="96" width="128" height="84" fill="#eef3ea" rx="6"/>
+    <text x="544" y="118" font-size="12.5" font-weight="600" fill="#1c2126" text-anchor="middle">④ 找坐标</text>
+    <text x="544" y="140" font-size="11.5" fill="#4a4a44" text-anchor="middle">酸辣咸鲜的主次</text>
+    <text x="544" y="160" font-size="11.5" fill="#6b6660" text-anchor="middle">输出：一句话味型</text>
+
+    <rect x="632" y="96" width="124" height="84" fill="#f4efe7" rx="6"/>
+    <text x="694" y="118" font-size="12.5" font-weight="600" fill="#1c2126" text-anchor="middle">⑤ 查承认</text>
+    <text x="694" y="140" font-size="11.5" fill="#4a4a44" text-anchor="middle">外埠有无同名招牌</text>
+    <text x="694" y="160" font-size="11.5" fill="#6b6660" text-anchor="middle">输出：成系／名菜区</text>
+  </g>
+
+  <g stroke="#9a938a" stroke-width="1.2" fill="#9a938a">
+    <line x1="152" y1="138" x2="170" y2="138"/><polygon points="176,138 168,134 168,142"/>
+    <line x1="304" y1="138" x2="322" y2="138"/><polygon points="328,138 320,134 320,142"/>
+    <line x1="456" y1="138" x2="474" y2="138"/><polygon points="480,138 472,134 472,142"/>
+    <line x1="608" y1="138" x2="626" y2="138"/><polygon points="632,138 624,134 624,142"/>
+  </g>
+
+  <g stroke="#b06a3b" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+    <line x1="240" y1="180" x2="240" y2="214"/>
+    <line x1="392" y1="180" x2="392" y2="214"/>
+    <line x1="544" y1="180" x2="544" y2="214"/>
+    <line x1="694" y1="180" x2="694" y2="214"/>
+  </g>
+  <g stroke="#b06a3b" stroke-width="1.2" fill="#b06a3b">
+    <polygon points="240,220 236,212 244,212"/>
+    <polygon points="392,220 388,212 396,212"/>
+    <polygon points="544,220 540,212 548,212"/>
+    <polygon points="694,220 690,212 698,212"/>
+  </g>
+
+  <g font-size="11.5" fill="#8a4f2a" text-anchor="middle">
+    <text x="240" y="240">物产不足 → 判「风味区」</text>
+    <text x="392" y="240">技法不足 → 判「地方菜」</text>
+    <text x="544" y="240">说不清 → 回第②步补物产</text>
+    <text x="694" y="240">无招牌 → 判「名菜区」</text>
+  </g>
+
+  <rect x="24" y="272" width="732" height="72" fill="#fbf7f1" rx="6"/>
+  <text x="40" y="298" font-size="12.5" font-weight="600" fill="#1c2126">五步全过才叫「成系」；四步过、第五步不过，是「名菜区」——菜好、无体系。</text>
+  <text x="40" y="322" font-size="12" fill="#4a4a44">出口只有四个：成系 · 名菜区 · 地方菜 · 风味区。没有「准菜系」这一档，含混的判定没法复用。</text>
+
+  <text x="24" y="376" font-size="11.5" fill="#9a938a">门槛取值理由：≥3 类物产对应可撑起日常三餐与腌腊储备；≥5 种技法对应能覆盖冷热、干湿、腌鲜的完整菜单。</text>
+</svg>
