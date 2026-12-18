@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf8">
+<title>关系图 · 深流</title>
+<meta name="description" content="深流的关系图：六类连线规则把文档连成网络，看出主线、引用与概念之间怎么互相支撑。">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css?v=12">
+<link rel="stylesheet" href="assets/polish.css?v=16">
+<link rel="stylesheet" href="assets/graph.css?v=2">
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><i class="mk"></i>深流</a>
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="回到首页搜标题、标签" autocomplete="off">
+  </div>
+  <a class="gnavlink" href="index.html">← 回首页</a>
+</div></header>
+
+<div class="wrap">
+<main class="gwrap">
+  <div class="ghead">
+    <h1>关系图</h1>
+    <p>每篇文档是一个点，连线由六类规则自动算出，不手写。点越大表示连的篇数越多，线越粗表示两篇关系越强。点一个节点可以进文章；鼠标停在上面只留它和它的邻居。</p>
+  </div>
+
+  <div class="gbar" id="gfilter"></div>
+  <div class="glegend">
+    <span><i style="border-color:#b4471f"></i>同章相邻</span>
+    <span><i style="border-color:#4a7c59"></i>明确引用</span>
+    <span><i style="border-color:#9a938a;border-top-style:dashed"></i>共享标签</span>
+    <span><i style="border-color:#c9a227;border-top-style:dotted"></i>概念共现</span>
+    <span><i style="border-color:#cfc8bd"></i>同章他篇</span>
+    <span><i style="border-color:#e2ded6"></i>同领域跨章</span>
+  </div>
+
+  <div class="gcanvas" id="gcanvas"><div class="gtip"></div></div>
+
+  <details class="grules">
+    <summary>连线是怎么算出来的</summary>
+    <table>
+      <tr><th>规则</th><th>判据</th><th>权重</th></tr>
+      <tr><td>同章相邻</td><td>同一章里 <code>order</code> 相差 1 的两篇，构成阅读主线</td><td>2.0</td></tr>
+      <tr><td>明确引用</td><td>正文「八、关联文档」里链到另一篇；正文顺带提到的按 1.2 计</td><td>3.0</td></tr>
+      <tr><td>共享标签</td><td>两篇标签集合的余弦相似度，≥0.2 才留</td><td>1.4 × 相似度</td></tr>
+      <tr><td>概念共现</td><td>正文里 34 个受控概念词的 TF-IDF 余弦，≥0.10 才留</td><td>1.6 × 相似度</td></tr>
+      <tr><td>同章他篇</td><td>同章但不相邻的篇目，弱连接</td><td>0.4</td></tr>
+      <tr><td>同领域跨章</td><td>同一领域不同章之间，弱连接</td><td>0.2</td></tr>
+    </table>
+    <p>一对文档的总强度是各规则权重之和，封顶 6.0，再折算成 0–100 的显示值。总强度低于 1.0 的边剪掉；每个节点最多留 5 条，同章相邻与明确引用必留。这样可以避免「所有篇都连所有篇」的糊成一团。</p>
+    <p>标签来自 frontmatter，概念词表在 <code>tools/generate-graph.py</code> 顶部，加词就加连线，不用改前端。关系变化时重跑脚本即可，工作流会在每次推文后自动重建。</p>
+  </details>
+</main>
+</div>
+
+<footer><div class="fin">
+  <div class="fl">
+    <a href="https://knowledge-base-19l.pages.dev/">主线 pages.dev</a>
+    <a href="https://github.com/kisson888/knowledge-base" target="_blank" rel="noopener">仓库</a>
+  </div>
+  <div id="fgen"></div>
+</div></footer>
+
+<script src="assets/graph.js?v=2"></script>
+<script>
+(function () {
+  var host = document.getElementById('gcanvas');
+  var bar = document.getElementById('gfilter');
+  var focus = new URLSearchParams(location.search).get('focus') || null;
+  var state = { domain: '全部' };
+
+  KBGraph.load(function (g) {
+    if (!g) { host.insertAdjacentHTML('beforeend', '<p style="padding:24px;color:#8a847c">关系数据还没生成。</p>'); return; }
+    var domains = ['全部'];
+    g.nodes.forEach(function (n) { if (domains.indexOf(n.domain) < 0) domains.push(n.domain); });
+    domains.forEach(function (d) {
+      var b = document.createElement('button');
+      b.className = 'gchip'; b.textContent = d + '（' + (d === '全部' ? g.nodes.length : g.nodes.filter(function (n) { return n.domain === d; }).length) + '）';
+      b.setAttribute('aria-pressed', d === '全部' ? 'true' : 'false');
+      b.onclick = function () {
+        state.domain = d;
+        Array.prototype.forEach.call(bar.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        draw();
+      };
+      bar.appendChild(b);
+    });
+
+    function draw() {
+      host.querySelectorAll('svg').forEach(function (s) { s.remove(); });
+      var sub = state.domain === '全部' ? g : {
+        nodes: g.nodes.filter(function (n) { return n.domain === state.domain; }),
+        edges: []
+      };
+      if (state.domain !== '全部') {
+        var ids = {};
+        sub.nodes.forEach(function (n) { ids[n.id] = 1; });
+        sub.edges = g.edges.filter(function (e) { return ids[e.source] && ids[e.target]; });
+      }
+      KBGraph.render(host, sub, { focus: focus });
+      var svg = host.querySelector('svg');
+      if (svg && window.innerWidth <= 700) {
+        host.scrollLeft = Math.max(0, (svg.getBoundingClientRect().width - host.clientWidth) / 2);
+      }
+    }
+    draw();
+  });
+})();
+</script>
+</body>
+</html>
