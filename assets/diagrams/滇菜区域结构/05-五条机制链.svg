@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="310" viewBox="0 0 780 310" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="310" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="286" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">五条机制：从带宽到味道的一条链</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">前两条给出食材带宽，中间两条把带宽锁成可储存的味道，最后一条在桌面收口</text>
+
+  <!-- 五个环节 -->
+  <g>
+    <rect x="24" y="86" width="132" height="96" fill="#eef3ea" rx="6"/>
+    <text x="36" y="108" font-size="12.5" font-weight="600" fill="#1c2126">① 垂直气候</text>
+    <text x="36" y="128" font-size="11.5" fill="#1c2126">6740–76.4 m</text>
+    <text x="36" y="146" font-size="11.5" fill="#6b6660">四个植被带</text>
+    <text x="36" y="166" font-size="11" fill="#6b6660">菌根共生，菌带不走</text>
+
+    <rect x="172" y="86" width="132" height="96" fill="#f6f1e8" rx="6"/>
+    <text x="184" y="108" font-size="12.5" font-weight="600" fill="#1c2126">② 坝子</text>
+    <text x="184" y="128" font-size="11.5" fill="#1c2126">1699 个，占 6%</text>
+    <text x="184" y="146" font-size="11.5" fill="#6b6660">单元是县</text>
+    <text x="184" y="166" font-size="11" fill="#b06a3b">已松动：冷链与包装</text>
+
+    <rect x="320" y="86" width="132" height="96" fill="#eef3ea" rx="6"/>
+    <text x="332" y="108" font-size="12.5" font-weight="600" fill="#1c2126">③ 盐与时间</text>
+    <text x="332" y="128" font-size="11.5" fill="#1c2126">盐 5.5%–6.5%</text>
+    <text x="332" y="146" font-size="11.5" fill="#6b6660">7–10 ℃，≥10 个月</text>
+    <text x="332" y="166" font-size="11" fill="#6b6660">鲜味来自蛋白降解</text>
+
+    <rect x="468" y="86" width="132" height="96" fill="#eef3ea" rx="6"/>
+    <text x="480" y="108" font-size="12.5" font-weight="600" fill="#1c2126">④ 乳酸</text>
+    <text x="480" y="128" font-size="11.5" fill="#1c2126">pH 3.84</text>
+    <text x="480" y="146" font-size="11.5" fill="#6b6660">总酸 28.35 g/kg</text>
+    <text x="480" y="166" font-size="11" fill="#6b6660">中段亚硝酸盐峰值</text>
+
+    <rect x="616" y="86" width="140" height="96" fill="#f6f1e8" rx="6"/>
+    <text x="628" y="108" font-size="12.5" font-weight="600" fill="#1c2126">⑤ 桌面</text>
+    <text x="628" y="128" font-size="11.5" fill="#1c2126">一菜一蘸</text>
+    <text x="628" y="146" font-size="11.5" fill="#6b6660">辣·酸·鲜·香草</text>
+    <text x="628" y="166" font-size="11" fill="#6b6660">差异化在最后一米</text>
+  </g>
+
+  <!-- 箭头 -->
+  <g stroke="#9a938a" stroke-width="1.4" fill="none">
+    <line x1="156" y1="134" x2="168" y2="134"/>
+    <line x1="304" y1="134" x2="316" y2="134"/>
+    <line x1="452" y1="134" x2="464" y2="134"/>
+    <line x1="600" y1="134" x2="612" y2="134"/>
+  </g>
+  <g fill="#9a938a">
+    <polygon points="168,134 162,130.5 162,137.5"/>
+    <polygon points="316,134 310,130.5 310,137.5"/>
+    <polygon points="464,134 458,130.5 458,137.5"/>
+    <polygon points="612,134 606,130.5 606,137.5"/>
+  </g>
+
+  <!-- 分段标签 -->
+  <g font-size="11.5" fill="#6b6660">
+    <text x="24" y="206">带宽</text>
+    <text x="320" y="206">锁味</text>
+    <text x="616" y="206">定味</text>
+  </g>
+  <g stroke="#cfc8bd" stroke-width="1">
+    <line x1="24" y1="212" x2="304" y2="212"/>
+    <line x1="320" y1="212" x2="600" y2="212"/>
+    <line x1="616" y1="212" x2="756" y2="212"/>
+  </g>
+
+  <text x="24" y="242" font-size="12" fill="#1c2126">链条的写法要带时间边界：②解释历史分化，已不作现行约束；①③④⑤今天仍在生效。</text>
+  <text x="24" y="264" font-size="11.5" fill="#9a938a">参数来源：GB/T 18357—2008、DB53/T 1078—2021、《食品工业科技》2024、《云南省国土空间规划（2021—2035 年）》。</text>
+</svg>
