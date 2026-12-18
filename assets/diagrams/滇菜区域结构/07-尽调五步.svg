@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="420" viewBox="0 0 780 420" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="420" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="396" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="38" font-size="15" font-weight="600" fill="#1c2126">判断一家店是不是真滇菜：五步与分支</text>
+  <text x="24" y="58" font-size="11.5" fill="#6b6660">左侧按顺序查，右侧是任一步不通过时的处置；连续两步不过，直接换店</text>
+
+  <g font-size="12">
+    <rect x="24" y="78" width="330" height="50" fill="#eef3ea" rx="6"/>
+    <text x="38" y="100" font-weight="600" fill="#1c2126">① 数蘸水</text>
+    <text x="38" y="118" font-size="11.5" fill="#6b6660">碗数 / 菜品数 ≥ 0.3，且现舂</text>
+
+    <rect x="24" y="140" width="330" height="50" fill="#eef3ea" rx="6"/>
+    <text x="38" y="162" font-weight="600" fill="#1c2126">② 验发酵品自制率</text>
+    <text x="38" y="180" font-size="11.5" fill="#6b6660">火腿切面致密、无哈败味</text>
+
+    <rect x="24" y="202" width="330" height="50" fill="#eef3ea" rx="6"/>
+    <text x="38" y="224" font-weight="600" fill="#1c2126">③ 看菌子处理</text>
+    <text x="38" y="242" font-size="11.5" fill="#6b6660">薄片、足油大火、单锅、够 20 分钟</text>
+
+    <rect x="24" y="264" width="330" height="50" fill="#eef3ea" rx="6"/>
+    <text x="38" y="286" font-weight="600" fill="#1c2126">④ 看乳制品来源</text>
+    <text x="38" y="304" font-size="11.5" fill="#6b6660">有包装与批号，冷链到位</text>
+
+    <rect x="24" y="326" width="330" height="50" fill="#f6f1e8" rx="6"/>
+    <text x="38" y="348" font-weight="600" fill="#1c2126">⑤ 看账单结构</text>
+    <text x="38" y="366" font-size="11.5" fill="#6b6660">发酵底与鲜各 ≥20% 菜金</text>
+  </g>
+
+  <g stroke="#4a7c59" stroke-width="1.3" fill="none">
+    <line x1="189" y1="130" x2="189" y2="135"/>
+    <line x1="189" y1="192" x2="189" y2="197"/>
+    <line x1="189" y1="254" x2="189" y2="259"/>
+    <line x1="189" y1="316" x2="189" y2="321"/>
+  </g>
+  <g fill="#4a7c59">
+    <polygon points="189,137 185.5,131 192.5,131"/>
+    <polygon points="189,199 185.5,193 192.5,193"/>
+    <polygon points="189,261 185.5,255 192.5,255"/>
+    <polygon points="189,323 185.5,317 192.5,317"/>
+  </g>
+
+  <g stroke="#b06a3b" stroke-width="1.2" stroke-dasharray="4 3" fill="none">
+    <line x1="354" y1="103" x2="426" y2="103"/>
+    <line x1="354" y1="165" x2="426" y2="165"/>
+    <line x1="354" y1="227" x2="426" y2="227"/>
+    <line x1="354" y1="289" x2="426" y2="289"/>
+    <line x1="354" y1="351" x2="426" y2="351"/>
+  </g>
+  <g fill="#b06a3b">
+    <polygon points="427,103 421,99.8 421,106.2"/>
+    <polygon points="427,165 421,161.8 421,168.2"/>
+    <polygon points="427,227 421,223.8 421,230.2"/>
+    <polygon points="427,289 421,285.8 421,292.2"/>
+    <polygon points="427,351 421,347.8 421,354.2"/>
+  </g>
+  <g font-size="10.5" fill="#b06a3b">
+    <text x="360" y="98">不过</text>
+    <text x="360" y="160">不过</text>
+    <text x="360" y="222">不过</text>
+    <text x="360" y="284">不过</text>
+    <text x="360" y="346">不过</text>
+  </g>
+
+  <g font-size="11.5">
+    <rect x="436" y="80" width="320" height="48" fill="#fbf7f1" rx="6"/>
+    <text x="450" y="100" fill="#b06a3b" font-weight="600">按“云南风味”看</text>
+    <text x="450" y="118" fill="#6b6660">只点菌与汤，不点依赖蘸水的菜</text>
+
+    <rect x="436" y="142" width="320" height="48" fill="#fbf7f1" rx="6"/>
+    <text x="450" y="162" fill="#b06a3b" font-weight="600">换腊肉或鲜肉</text>
+    <text x="450" y="180" fill="#6b6660">切面发黏、酸败味＝腌透与氧化都没管住</text>
+
+    <rect x="436" y="204" width="320" height="48" fill="#fbf7f1" rx="6"/>
+    <text x="450" y="224" fill="#b06a3b" font-weight="600">只点一种菌，要求单炒</text>
+    <text x="450" y="242" fill="#6b6660">混炒、短炒、久放，任一项即降级</text>
+
+    <rect x="436" y="266" width="320" height="48" fill="#fbf7f1" rx="6"/>
+    <text x="450" y="286" fill="#b06a3b" font-weight="600">改点乳饼蒸火腿</text>
+    <text x="450" y="304" fill="#6b6660">用加热补一道安全边界</text>
+
+    <rect x="436" y="328" width="320" height="48" fill="#fbf7f1" rx="6"/>
+    <text x="450" y="348" fill="#b06a3b" font-weight="600">按结构补点，不按名菜补</text>
+    <text x="450" y="366" fill="#6b6660">“云南菜名＋外地供应链”最容易被名字骗</text>
+  </g>
+</svg>
