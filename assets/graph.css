@@ -1,0 +1,46 @@
+/* 深流 · 关系图与关系链样式（独立文件，只在 graph.html 与正文块用到） */
+
+.gwrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 64px; }
+.ghead h1 { font-family: Georgia, "Songti SC", serif; font-size: 28px; margin: 0 0 6px; letter-spacing: .5px; }
+.ghead p { color: #6b6660; font-size: 13.5px; line-height: 1.7; margin: 0 0 18px; max-width: 760px; }
+
+.gbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.gchip { border: 1px solid #e2ded6; background: #fff; color: #3f3b35; border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; cursor: pointer; }
+.gchip[aria-pressed="true"] { background: #2f5540; border-color: #2f5540; color: #fff; }
+.glegend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #6b6660; margin: 4px 0 12px; }
+.glegend i { display: inline-block; width: 18px; height: 0; border-top-width: 2px; border-top-style: solid; vertical-align: middle; margin-right: 5px; }
+
+.gcanvas { position: relative; background: #fdfcf9; border: 1px solid #e7e2da; border-radius: 12px; overflow: hidden; }
+.gcanvas svg { display: block; width: 100%; height: auto; }
+.gnode text { font-size: 11.5px; fill: #3f3b35; paint-order: stroke; stroke: #fdfcf9; stroke-width: 3px; stroke-linejoin: round; }
+.gnode:hover text { fill: #b4471f; }
+.gnode circle { cursor: pointer; transition: r .15s ease; }
+.gedge { transition: opacity .15s ease; }
+.gdim { opacity: .16; }
+.gtip { position: absolute; pointer-events: none; background: #1c2126; color: #fff; font-size: 12px;
+  padding: 6px 9px; border-radius: 6px; max-width: 260px; line-height: 1.5; opacity: 0; transition: opacity .12s; }
+
+.grules { margin-top: 22px; font-size: 13px; color: #3f3b35; line-height: 1.75; }
+.grules summary { cursor: pointer; font-weight: 600; color: #2f5540; }
+.grules table { border-collapse: collapse; margin: 12px 0; font-size: 12.5px; }
+.grules th, .grules td { border: 1px solid #e7e2da; padding: 6px 9px; text-align: left; }
+.grules th { background: #f6f2ea; font-weight: 600; }
+.grules code { background: #f4efe7; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+
+/* 正文里的关系链块 */
+.relblock { margin: 40px 0 8px; padding: 18px 20px; border: 1px solid #e7e2da; border-radius: 12px; background: #fdfcf9; }
+.relblock .rt { font-size: 13px; letter-spacing: 1px; color: #b4471f; margin-bottom: 10px; }
+.relblock .rrow { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; line-height: 1.9; flex-wrap: wrap; }
+.relblock .rk { color: #9a938a; min-width: 62px; font-size: 12.5px; }
+.relblock a { color: #2f5540; text-decoration: none; border-bottom: 1px solid #cfe0d4; }
+.relblock a:hover { color: #b4471f; border-bottom-color: #e8c6b6; }
+.relblock .rmeta { color: #9a938a; font-size: 12px; }
+.relblock .rgo { display: inline-block; margin-top: 10px; font-size: 12.5px; color: #6b6660; }
+
+@media (max-width: 700px) {
+  .gwrap { padding: 16px 14px 48px; }
+  .ghead h1 { font-size: 23px; }
+  .gcanvas { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .gcanvas svg { min-width: 760px; }
+}
