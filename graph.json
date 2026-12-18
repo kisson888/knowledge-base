@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 05:00",
+ "generated": "2026-12-18 23:27",
  "rule_version": "v1",
  "weights": {
   "series": 2.0,
@@ -130,7 +130,23 @@
     "适用域"
    ],
    "updated": "2026-12-18",
-   "degree": 0
+   "degree": 1
+  },
+  {
+   "id": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
+   "title": "牛顿力学的误差账：从 GPS 到水星近日点",
+   "domain": "时空与力",
+   "chapter": "力学的边界",
+   "order": 2,
+   "tags": [
+    "相对论",
+    "GPS",
+    "水星进动",
+    "误差量级",
+    "判据"
+   ],
+   "updated": "2026-12-19",
+   "degree": 1
   }
  ],
  "edges": [
@@ -180,6 +196,18 @@
    "strength": 100
   },
   {
+   "source": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
+   "target": "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md",
+   "types": [
+    "cite",
+    "series",
+    "tag",
+    "term"
+   ],
+   "total": 6.0,
+   "strength": 100
+  },
+  {
    "source": "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md",
    "target": "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md",
    "types": [
@@ -199,7 +227,7 @@
     "term"
    ],
    "total": 4.29,
-   "strength": 72
+   "strength": 71
   },
   {
    "source": "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md",
@@ -210,7 +238,7 @@
     "term"
    ],
    "total": 4.17,
-   "strength": 70
+   "strength": 69
   },
   {
    "source": "kb/云服务与部署/双线路发布/双线路部署.md",
