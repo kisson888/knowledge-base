@@ -24,7 +24,7 @@
 
 /* 标题折叠：h2 当开关，点一下收起本节 */
 .md h2.sec-h{cursor:pointer;-webkit-tap-highlight-color:transparent}
-.md h2.sec-h::after{content:"▾";display:inline-block;margin-left:10px;font-size:11px;color:#b3ada4;vertical-align:middle}
+.md h2.sec-h::after{content:"▾";display:inline-block;margin-left:10px;font-size:12px;color:#9a938a;vertical-align:middle}
 .md h2.sec-h:hover{color:#4a7c59}
 .md h2.sec-h:hover::after{color:#4a7c59}
 .md h2.sec-h[aria-expanded="false"]{margin-bottom:.1em}
