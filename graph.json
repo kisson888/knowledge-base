@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 12:26",
+ "generated": "2026-12-18 04:28",
  "rule_version": "v1",
  "weights": {
   "series": 2.0,
@@ -15,7 +15,7 @@
    "title": "知识库怎么用",
    "domain": "使用说明",
    "chapter": "总览",
-   "order": 999,
+   "order": 9999.0,
    "tags": [
     "使用说明",
     "导航"
@@ -28,13 +28,13 @@
    "title": "双线路部署",
    "domain": "云服务与部署",
    "chapter": "双线路发布",
-   "order": 999,
+   "order": 9999.0,
    "tags": [
     "Pages",
     "部署",
     "静态站"
    ],
-   "updated": "2026-12-17",
+   "updated": "2026-12-18",
    "degree": 2
   },
   {
@@ -42,7 +42,7 @@
    "title": "子路径部署的路径陷阱",
    "domain": "云服务与部署",
    "chapter": "双线路发布",
-   "order": 999,
+   "order": 9999.0,
    "tags": [
     "子路径",
     "静态站",
@@ -171,8 +171,8 @@
     "series",
     "term"
    ],
-   "total": 5.78,
-   "strength": 96
+   "total": 5.79,
+   "strength": 97
   },
   {
    "source": "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md",
