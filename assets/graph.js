@@ -42,7 +42,7 @@
     names.forEach(function (d) { cols[d] = []; });
     g.nodes.forEach(function (n) { cols[n.domain].push(n); });
 
-    var padX = 110, top = 80, bottom = h - 90;
+    var padX = 110, top = 96, bottom = h - 84;
     var colW = names.length > 1 ? (w - padX * 2) / (names.length - 1) : 0;
     var maxW = 0;
     g.edges.forEach(function (e) { maxW = Math.max(maxW, e.total); });
@@ -66,7 +66,7 @@
 
   function render(host, g, opts) {
     opts = opts || {};
-    var w = 1040, h = 620;
+    var w = 1040, h = 560;
     var box = layout(g, w, h);
     var names = box.names;
     var focus = opts.focus || null;
@@ -81,9 +81,28 @@
       '<path d="M0,0 L10,5 L0,10 z" fill="#4a7c59"/></marker>';
     svg.appendChild(defs);
 
+    var gH = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     var gE = document.createElementNS('http://www.w3.org/2000/svg', 'g');
     var gN = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    svg.appendChild(gE); svg.appendChild(gN);
+    svg.appendChild(gH); svg.appendChild(gE); svg.appendChild(gN);
+
+    // 列头：一列一个领域，读者先知道这一列是什么
+    names.forEach(function (d, ci) {
+      var x = names.length > 1 ? 110 + ci * ((w - 220) / (names.length - 1)) : w / 2;
+      var cnt = g.nodes.filter(function (n) { return n.domain === d; }).length;
+      var head = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      head.setAttribute('x', x); head.setAttribute('y', 40);
+      head.setAttribute('text-anchor', 'middle');
+      head.setAttribute('class', 'gcol');
+      head.textContent = d + ' · ' + cnt + ' 篇';
+      gH.appendChild(head);
+      var rule = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      rule.setAttribute('x1', x - 26); rule.setAttribute('x2', x + 26);
+      rule.setAttribute('y1', 50); rule.setAttribute('y2', 50);
+      rule.setAttribute('stroke', domainColor(d, names));
+      rule.setAttribute('stroke-opacity', '0.5');
+      gH.appendChild(rule);
+    });
 
     var idx = {};
     g.nodes.forEach(function (n) { idx[n.id] = n; });
@@ -91,7 +110,7 @@
     g.edges.forEach(function (e) {
       var a = idx[e.source], b = idx[e.target];
       if (!a || !b) return;
-      var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      var line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       var type = e.types.indexOf('series') >= 0 ? 'series'
         : e.types.indexOf('cite') >= 0 ? 'cite'
         : e.types.indexOf('tag') >= 0 ? 'tag'
@@ -100,8 +119,14 @@
       var len0 = Math.max(1, Math.sqrt(dx0 * dx0 + dy0 * dy0));
       var ra = 9 + Math.min(9, a.degree * 1.15) + (a.degree > 3 ? 2 : 0) + 3;
       var rb = 9 + Math.min(9, b.degree * 1.15) + (b.degree > 3 ? 2 : 0) + 7;
-      line.setAttribute('x1', a.x + (dx0 / len0) * ra); line.setAttribute('y1', a.y + (dy0 / len0) * ra);
-      line.setAttribute('x2', b.x - (dx0 / len0) * rb); line.setAttribute('y2', b.y - (dy0 / len0) * rb);
+      var x1 = a.x + (dx0 / len0) * ra, y1 = a.y + (dy0 / len0) * ra;
+      var x2 = b.x - (dx0 / len0) * rb, y2 = b.y - (dy0 / len0) * rb;
+      var bend = Math.min(16, len0 * 0.07) * (a.y <= b.y ? 1 : -1);
+      var mx = (x1 + x2) / 2 - (dy0 / len0) * bend;
+      var my = (y1 + y2) / 2 + (dx0 / len0) * bend;
+      line.setAttribute('d', 'M' + x1.toFixed(1) + ',' + y1.toFixed(1) +
+        ' Q' + mx.toFixed(1) + ',' + my.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2.toFixed(1));
+      line.setAttribute('fill', 'none');
       line.setAttribute('stroke', TYPE_COLOR[type]);
       line.setAttribute('stroke-width', (1 + (e.strength / 100) * 3).toFixed(2));
       line.setAttribute('stroke-opacity', type === 'chapter' ? 0.5 : 0.75);
@@ -131,6 +156,13 @@
       c.setAttribute('stroke', '#fdfcf9'); c.setAttribute('stroke-width', '2');
       grp.appendChild(c);
 
+      var deg = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      deg.setAttribute('x', n.x); deg.setAttribute('y', n.y + 3.5);
+      deg.setAttribute('text-anchor', 'middle');
+      deg.setAttribute('class', 'gdeg');
+      deg.textContent = n.degree;
+      grp.appendChild(deg);
+
       if (n.tags && n.tags.length) {
         var ring = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
         ring.setAttribute('cx', n.x); ring.setAttribute('cy', n.y); ring.setAttribute('r', r + 4);
@@ -141,18 +173,23 @@
         grp.appendChild(ring);
       }
 
+      // 标签放点的内侧（朝画布中线一侧），同列的上下两根线就不会压住标题
+      var side = n.x > w / 2 ? -1 : 1;
+      var lx = n.x + side * (r + 9);
       var lines = wrapTitle(n.title);
       var label = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      label.setAttribute('x', n.x); label.setAttribute('y', n.y + r + 15);
-      label.setAttribute('text-anchor', 'middle');
+      label.setAttribute('x', lx);
+      label.setAttribute('y', n.y + (lines.length > 1 ? -1 : 4));
+      label.setAttribute('text-anchor', side > 0 ? 'start' : 'end');
       lines.forEach(function (ln, li) {
         var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-        ts.setAttribute('x', n.x);
+        ts.setAttribute('x', lx);
         if (li) ts.setAttribute('dy', '14');
         ts.textContent = ln;
         label.appendChild(ts);
       });
       grp.appendChild(label);
+      LABELS.push(label);
 
       grp.addEventListener('mouseenter', function () {
         highlight(svg, n.id);
@@ -179,7 +216,26 @@
     });
 
     host.appendChild(svg);
+    plates();
     if (focus) { highlight(svg, focus); }
+  }
+
+  var LABELS = [];
+
+  // 标签白底：等 DOM 量出文字宽高再回填矩形，避免压在字上的线看不清
+  function plates() {
+    LABELS.forEach(function (t) {
+      var b;
+      try { b = t.getBBox(); } catch (e) { return; }
+      var r = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      r.setAttribute('x', b.x - 3.5); r.setAttribute('y', b.y - 2);
+      r.setAttribute('width', b.width + 7); r.setAttribute('height', b.height + 4);
+      r.setAttribute('rx', 3);
+      r.setAttribute('fill', '#fdfcf9');
+      r.setAttribute('fill-opacity', '0.94');
+      t.parentNode.insertBefore(r, t);
+    });
+    LABELS = [];
   }
 
   function wrapTitle(title) {
