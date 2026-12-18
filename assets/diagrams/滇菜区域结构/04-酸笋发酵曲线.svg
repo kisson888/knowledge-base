@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430" font-family="PingFang SC,Hiragino Sans GB,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="780" height="430" fill="#fdfcf9"/>
+  <rect x="12" y="12" width="756" height="406" fill="none" stroke="#e7e2da" rx="10"/>
+  <text x="24" y="40" font-size="15" font-weight="600" fill="#1c2126">酸笋发酵：pH 与亚硝酸盐错峰</text>
+  <text x="24" y="60" font-size="11.5" fill="#6b6660">横轴为发酵天数；左轴 pH（3.5–7.0），右轴亚硝酸盐 mg/kg（0–10）；按文献数据点绘制，点间为线性连接，非连续采样</text>
+
+  <!-- 绘图区 -->
+  <line x1="70" y1="92" x2="70" y2="308" stroke="#9a938a" stroke-width="1.2"/>
+  <line x1="70" y1="308" x2="712" y2="308" stroke="#9a938a" stroke-width="1.2"/>
+
+  <!-- 网格 -->
+  <g stroke="#e7e2da" stroke-width="1">
+    <line x1="70" y1="92" x2="712" y2="92"/>
+    <line x1="70" y1="154" x2="712" y2="154"/>
+    <line x1="70" y1="215" x2="712" y2="215"/>
+    <line x1="70" y1="277" x2="712" y2="277"/>
+  </g>
+
+  <!-- 左轴 pH -->
+  <g font-size="11.5" fill="#6b6660" text-anchor="end">
+    <text x="62" y="96">7.0</text>
+    <text x="62" y="158">6.0</text>
+    <text x="62" y="219">5.0</text>
+    <text x="62" y="281">4.0</text>
+    <text x="62" y="312">3.5</text>
+  </g>
+
+  <!-- 右轴 亚硝酸盐 -->
+  <g font-size="11.5" fill="#b06a3b" text-anchor="start">
+    <text x="720" y="96">10</text>
+    <text x="720" y="158">7.5</text>
+    <text x="720" y="219">5.0</text>
+    <text x="720" y="281">2.5</text>
+    <text x="720" y="312">0</text>
+  </g>
+
+  <!-- 横轴刻度 -->
+  <g font-size="11.5" fill="#6b6660" text-anchor="middle">
+    <text x="70" y="330">0</text>
+    <text x="162" y="330">4</text>
+    <text x="276" y="330">10</text>
+    <text x="368" y="330">15</text>
+    <text x="482" y="330">20</text>
+    <text x="640" y="330">30</text>
+  </g>
+
+  <!-- 风险带 10–20 天 -->
+  <rect x="276" y="92" width="206" height="216" fill="#b06a3b" opacity="0.07"/>
+
+  <!-- pH 曲线 -->
+  <polyline points="70,135 162,287 276,291 368,294 482,296 640,297"
+            fill="none" stroke="#4a7c59" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="162" cy="287" r="4" fill="#4a7c59"/>
+  <circle cx="640" cy="297" r="4" fill="#4a7c59"/>
+  <text x="92" y="118" font-size="12" fill="#4a7c59">起始 pH 6.3</text>
+  <text x="174" y="278" font-size="12" fill="#4a7c59" font-weight="600">第 4 天 pH 3.84</text>
+  <text x="520" y="288" font-size="11.5" fill="#4a7c59">稳定在 3.7 附近</text>
+
+  <!-- 亚硝酸盐曲线 -->
+  <polyline points="70,297 162,265 276,168 368,103 482,174 640,235"
+            fill="none" stroke="#b06a3b" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="368" cy="103" r="4.5" fill="#b06a3b"/>
+  <text x="382" y="98" font-size="12" fill="#b06a3b" font-weight="600">峰值 9.48 mg/kg（约 15 天）</text>
+  <text x="382" y="116" font-size="11.5" fill="#6b6660">此时开坛尝鲜，风险最高</text>
+  <text x="588" y="252" font-size="11.5" fill="#b06a3b">30 天后 &lt;3.9</text>
+
+  <line x1="70" y1="362" x2="712" y2="362" stroke="#e7e2da" stroke-width="1"/>
+  <text x="24" y="384" font-size="12" fill="#1c2126">酸度到位时亚硝酸盐已回落：安全的判据是 pH 与总酸，不是"闻着酸了"。</text>
+  <text x="24" y="404" font-size="11.5" fill="#9a938a">阴影为 10–20 天风险区；数据点取第 0、4、10、15、20、30 天，总酸同期升至 28.35 g/kg。</text>
+</svg>
