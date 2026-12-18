@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 04:54",
+ "generated": "2026-12-18 04:55",
  "rule_version": "v1",
  "weights": {
   "series": 2.0,
@@ -209,7 +209,7 @@
     "cite",
     "term"
    ],
-   "total": 4.19,
+   "total": 4.17,
    "strength": 70
   },
   {
