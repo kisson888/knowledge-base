@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-19 23:30",
+ "generated": "2026-12-20 02:44",
  "stats": {
-  "domains": 4,
-  "chapters": 7,
+  "domains": 5,
+  "chapters": 12,
   "docs": 10,
   "done": 10,
   "draft": 0,
@@ -235,6 +235,43 @@
      "name": "未合的缝",
      "dir": "未合的缝",
      "order": 4.0,
+     "docs": []
+    }
+   ]
+  },
+  {
+   "name": "中国房地产",
+   "dir": "中国房地产",
+   "order": 5.0,
+   "chapters": [
+    {
+     "name": "制度的起点",
+     "dir": "制度的起点",
+     "order": 1.0,
+     "docs": []
+    },
+    {
+     "name": "市场的成形",
+     "dir": "市场的成形",
+     "order": 2.0,
+     "docs": []
+    },
+    {
+     "name": "杠杆与周期",
+     "dir": "杠杆与周期",
+     "order": 3.0,
+     "docs": []
+    },
+    {
+     "name": "去杠杆与出清",
+     "dir": "去杠杆与出清",
+     "order": 4.0,
+     "docs": []
+    },
+    {
+     "name": "四本账",
+     "dir": "四本账",
+     "order": 5.0,
      "docs": []
     }
    ]
