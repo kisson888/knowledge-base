@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="370" viewBox="0 0 780 370">
+<rect width="780" height="370" fill="#ffffff"/>
+<text x="40" y="34" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#6b7280">同一年的住宅地，三个价格（元/平方米）</text>
+<line x1="120" y1="290" x2="700" y2="290" stroke="#1f2328" stroke-width="1"/>
+<line x1="116" y1="290" x2="700" y2="290" stroke="#d8dce2" stroke-width="0.8"/>
+<text x="108" y="294" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">0</text>
+<line x1="116" y1="235.7" x2="700" y2="235.7" stroke="#d8dce2" stroke-width="0.8"/>
+<text x="108" y="239.7" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">200</text>
+<line x1="116" y1="181.4" x2="700" y2="181.4" stroke="#d8dce2" stroke-width="0.8"/>
+<text x="108" y="185.4" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">400</text>
+<line x1="116" y1="127.1" x2="700" y2="127.1" stroke="#d8dce2" stroke-width="0.8"/>
+<text x="108" y="131.1" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">600</text>
+<rect x="150" y="236" width="110" height="54" fill="#8a9199"/>
+<text x="205" y="226" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15" fill="#8a9199" text-anchor="middle">199</text>
+<text x="205" y="312" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#1f2328" text-anchor="middle">协议价</text>
+<text x="205" y="330" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">106 万 ÷ 5321 ㎡</text>
+<rect x="350" y="226.8" width="110" height="63.2" fill="#c2a37a"/>
+<text x="405" y="216.8" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15" fill="#c2a37a" text-anchor="middle">233</text>
+<text x="405" y="312" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#1f2328" text-anchor="middle">起拍价</text>
+<text x="405" y="330" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">200 万 ÷ 8588 ㎡</text>
+<rect x="550" y="124.2" width="110" height="165.8" fill="#b4472e"/>
+<text x="605" y="114.2" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="15" fill="#b4472e" text-anchor="middle">611</text>
+<text x="605" y="312" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#1f2328" text-anchor="middle">成交价</text>
+<text x="605" y="330" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="middle">525 万 ÷ 8588 ㎡</text>
+<text x="40" y="360" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280">成交价是协议价的 3.07 倍。地段、用途、年限相同，差的只是出让方式。</text>
+</svg>

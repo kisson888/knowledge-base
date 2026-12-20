@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="350" viewBox="0 0 780 350">
+<rect width="780" height="350" fill="#ffffff"/>
+<text x="40" y="34" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#6b7280">17 分钟，从 200 万到 525 万</text>
+<line x1="90" y1="290" x2="720" y2="290" stroke="#1f2328" stroke-width="1"/>
+<line x1="90" y1="290" x2="90" y2="90" stroke="#1f2328" stroke-width="1"/>
+<line x1="86" y1="290" x2="90" y2="290" stroke="#1f2328"/>
+<text x="82" y="294" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">200</text>
+<line x1="86" y1="240" x2="90" y2="240" stroke="#1f2328"/>
+<text x="82" y="244" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">300</text>
+<line x1="86" y1="190" x2="90" y2="190" stroke="#1f2328"/>
+<text x="82" y="194" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">400</text>
+<line x1="86" y1="140" x2="90" y2="140" stroke="#1f2328"/>
+<text x="82" y="144" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">500</text>
+<text x="82" y="80" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" text-anchor="end">万元</text>
+<path d="M90 290 L147.3 285 L204.5 265 L261.8 250 L319.1 195 L376.4 190 L433.6 180 L548.2 165 L634.1 150 L691.4 127.5" fill="none" stroke="#b4472e" stroke-width="2"/>
+<circle cx="90" cy="290" r="2.6" fill="#b4472e"/>
+<circle cx="147.3" cy="285" r="2.6" fill="#b4472e"/>
+<circle cx="204.5" cy="265" r="2.6" fill="#b4472e"/>
+<circle cx="261.8" cy="250" r="2.6" fill="#b4472e"/>
+<circle cx="319.1" cy="195" r="2.6" fill="#b4472e"/>
+<circle cx="376.4" cy="190" r="2.6" fill="#b4472e"/>
+<circle cx="433.6" cy="180" r="2.6" fill="#b4472e"/>
+<circle cx="548.2" cy="165" r="2.6" fill="#b4472e"/>
+<circle cx="634.1" cy="150" r="2.6" fill="#b4472e"/>
+<circle cx="691.4" cy="127.5" r="2.6" fill="#b4472e"/>
+<text x="685.4" y="115.5" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#b4472e" text-anchor="end">525 成交</text>
+<line x1="319.1" y1="199" x2="345.1" y2="225" stroke="#6b7280" stroke-width="0.8"/>
+<text x="349.1" y="229" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280">跳到 390 万，会场安静</text>
+<text x="720" y="312" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="10.5" fill="#6b7280" text-anchor="end">轮次（示意）</text>
+<text x="40" y="326" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280">44 家报名，最后只剩 3 家还在举牌。价格不是在底价上定的，是在最后三家之间定的。</text>
+</svg>
