@@ -5,11 +5,13 @@ chapter: 力学的边界
 order: 2
 status: done
 tags: [相对论, GPS, 水星进动, 误差量级, 判据]
-updated: 2026-12-19
+updated: 2026-12-20
 summary: 牛顿力学在弱场慢速下够用，但精度一提高就不够：GPS 每天差 38.6 微秒等于 11.6 公里，水星每世纪多走 42.98 角秒，这两个数都不是小数点后的事。
 ---
 
 # 牛顿力学的误差账：从 GPS 到水星近日点
+
+一颗 GPS 卫星的钟，每天比地面快约 38 微秒。听着不多。可光在 38 微秒里走 11 公里，不修正，定位就偏出十几公里。这个数不是测出来的偶然，是两笔相对论修正相减的结果。
 
 ## 一、一句话结论
 
@@ -114,13 +116,16 @@ summary: 牛顿力学在弱场慢速下够用，但精度一提高就不够：GP
 
 ## 九、参考来源
 
-- [Relativity in the Global Positioning System](https://link.springer.com/article/10.12942/lrr-2003-1) — Living Reviews in Relativity，2003，访问 2026-12-19
-- [The Confrontation between General Relativity and Experiment](https://link.springer.com/article/10.12942/lrr-2014-4) — Living Reviews in Relativity，2014，访问 2026-12-19
-- [Solar System Expansion and Strong Equivalence Principle as seen by the MESSENGER mission](https://ntrs.nasa.gov/api/citations/20180000952/downloads/20180000952.pdf?attachment=true) — NASA NTRS，2018，访问 2026-12-19
-- [Gravity Probe B: Final Results of a Space Experiment to Test General Relativity](https://arxiv.org/abs/1105.3456) — Physical Review Letters / arXiv，2011，访问 2026-12-19
-- [Gravity Probe B: Results and Implications](https://www.nasa.gov/image-article/results-implications/) — NASA，2020-06-09，访问 2026-12-19
-- [CODATA Recommended Values of the Fundamental Physical Constants](https://physics.nist.gov/cuu/Constants/) — NIST，2018 版，访问 2026-12-19
+- [Relativity in the Global Positioning System](https://link.springer.com/article/10.12942/lrr-2003-1) — Living Reviews in Relativity，2003，访问 2026-12-20
+- [The Confrontation between General Relativity and Experiment](https://link.springer.com/article/10.12942/lrr-2014-4) — Living Reviews in Relativity，2014，访问 2026-12-20
+- [Solar System Expansion and Strong Equivalence Principle as seen by the MESSENGER mission](https://ntrs.nasa.gov/api/citations/20180000952/downloads/20180000952.pdf?attachment=true) — NASA NTRS，2018，访问 2026-12-20
+- [Gravity Probe B: Final Results of a Space Experiment to Test General Relativity](https://arxiv.org/abs/1105.3456) — Physical Review Letters / arXiv，2011，访问 2026-12-20
+- [Gravity Probe B: Results and Implications](https://www.nasa.gov/image-article/results-implications/) — NASA，2020-06-09，访问 2026-12-20
+- [CODATA Recommended Values of the Fundamental Physical Constants](https://physics.nist.gov/cuu/Constants/) — NIST，2018 版，访问 2026-12-20
 
 ## 十、修订记录
 
-- 2026-12-19 首版。四审：事实审（GPS 三项微秒数、42.98 角秒、574.1 角秒实测、6601.8/6606.1 mas 均逐项回源）；体系审（与同章第 1 篇的判据共用，未出现两套阈值）；结构审（十段齐、四图有题注，图文口径已对齐）；可读性审（开篇给场景，数字带后果，误区用“你以为…其实…”对照）。
+- 2026-12-19 首版。四审：事实审（GPS 三项微秒数、42.98 角秒、574.1 角秒实测、6601.8/6606.1 mas 均逐项回源）；体系审（与同章第 1 篇的判据共用，未出现两套阈值）；结构审（十段齐、四图有题注）。可读性审：开篇给场景，数字均带后果，误区段用“你以为…其实…”对照。
+- 2026-12-20 结构改造：开篇段改为“钟每天快 38 微秒，不修正偏出十几公里”的悬念，不再一上来给结论；末尾加收尾段，接第 3 篇的作用量。
+
+误差一旦算到微秒和角秒，牛顿的边界就露出来了。可它为什么还能用？下一篇换一种写法：不谈力，谈作用量，看一条积分怎么在无数条路径里筛出唯一那条。
