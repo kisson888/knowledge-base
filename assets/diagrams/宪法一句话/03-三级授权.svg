@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="448" viewBox="0 0 780 448">
+<rect width="780" height="448" fill="#ffffff"/>
+<text x="40" y="34" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#6b7280" font-weight="normal">一句话要变成一份合同，要走四层</text>
+<rect x="40" y="62" width="700" height="62" rx="6" fill="none" stroke="#d8dce2"/>
+<text x="58" y="88" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#b4472e" font-weight="bold">宪法</text>
+<text x="58" y="108" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">1988-04-12</text>
+<text x="170" y="90" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#1f2328" font-weight="normal">「土地的使用权可以依照法律的规定转让」</text>
+<text x="170" y="110" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">给权，不给手续</text>
+<path d="M390 124 l0 14" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M390 146 l-4 -9 l8 0 z" fill="#6b7280"/>
+<rect x="40" y="150" width="700" height="62" rx="6" fill="none" stroke="#d8dce2"/>
+<text x="58" y="176" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">法律</text>
+<text x="58" y="196" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">1988-12-29</text>
+<text x="170" y="178" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#1f2328" font-weight="normal">土地管理法第二条增两款，具体办法交国务院</text>
+<text x="170" y="198" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">给依据，把细则再往下交</text>
+<path d="M390 212 l0 14" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M390 234 l-4 -9 l8 0 z" fill="#6b7280"/>
+<rect x="40" y="238" width="700" height="62" rx="6" fill="none" stroke="#d8dce2"/>
+<text x="58" y="264" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">行政法规</text>
+<text x="58" y="284" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">1990-05-19</text>
+<text x="170" y="266" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#1f2328" font-weight="normal">55 号令：谁签、多少年、怎么付、怎么登记</text>
+<text x="170" y="286" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">给程序，能照着办</text>
+<path d="M390 300 l0 14" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M390 322 l-4 -9 l8 0 z" fill="#6b7280"/>
+<rect x="40" y="326" width="700" height="62" rx="6" fill="none" stroke="#d8dce2"/>
+<text x="58" y="352" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">地方</text>
+<text x="58" y="372" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">1987 起</text>
+<text x="170" y="354" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="13" fill="#1f2328" font-weight="normal">深圳条例、上海办法：表格、底价、公告与竞价规则</text>
+<text x="170" y="374" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11" fill="#6b7280" font-weight="normal">给本地表格与门槛</text>
+<line x1="40" y1="404" x2="740" y2="404" stroke="#d8dce2" stroke-width="1"/>
+<text x="40" y="430" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#6b7280" font-weight="normal">越往下越具体，越往上越不能直接办事。缺任何一层，合同都签不成。</text>
+</svg>

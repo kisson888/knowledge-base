@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="430" viewBox="0 0 780 430">
+<rect width="780" height="430" fill="#ffffff"/>
+<text x="40" y="34" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#6b7280" font-weight="normal">拿一句话去签合同之前，先问四句</text>
+<rect x="40" y="62" width="700" height="76" rx="6" fill="none" stroke="#d8dce2"/>
+<circle cx="72" cy="100" r="15" fill="none" stroke="#b4472e" stroke-width="1.4"/>
+<text x="72" y="105" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#b4472e" text-anchor="middle" font-weight="bold">1</text>
+<text x="104" y="92" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">有没有法律授权</text>
+<text x="104" y="116" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#6b7280" font-weight="normal">宪法说「依照法律的规定」——法律没写，合同没底。</text>
+<text x="700" y="92" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11.5" fill="#b4472e" text-anchor="end" font-weight="normal">缺：只能等或只能地方先试</text>
+<rect x="40" y="152" width="700" height="76" rx="6" fill="none" stroke="#d8dce2"/>
+<circle cx="72" cy="190" r="15" fill="none" stroke="#b4472e" stroke-width="1.4"/>
+<text x="72" y="195" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#b4472e" text-anchor="middle" font-weight="bold">2</text>
+<text x="104" y="182" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">谁是出让主体</text>
+<text x="104" y="206" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#6b7280" font-weight="normal">55 号令第九条：市、县人民政府负责，土地部门签合同。</text>
+<text x="700" y="182" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11.5" fill="#b4472e" text-anchor="end" font-weight="normal">错：乡镇、开发区签的合同要补手续</text>
+<rect x="40" y="242" width="700" height="76" rx="6" fill="none" stroke="#d8dce2"/>
+<circle cx="72" cy="280" r="15" fill="none" stroke="#b4472e" stroke-width="1.4"/>
+<text x="72" y="285" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#b4472e" text-anchor="middle" font-weight="bold">3</text>
+<text x="104" y="272" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">年限超没超</text>
+<text x="104" y="296" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#6b7280" font-weight="normal">55 号令第十二条：居住 70、工业 50、商业 40。</text>
+<text x="700" y="272" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11.5" fill="#b4472e" text-anchor="end" font-weight="normal">超：超出部分无效，要改年限</text>
+<rect x="40" y="332" width="700" height="76" rx="6" fill="none" stroke="#d8dce2"/>
+<circle cx="72" cy="370" r="15" fill="none" stroke="#b4472e" stroke-width="1.4"/>
+<text x="72" y="375" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#b4472e" text-anchor="middle" font-weight="bold">4</text>
+<text x="104" y="362" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="14" fill="#1f2328" font-weight="bold">钱怎么付、证怎么办</text>
+<text x="104" y="386" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="12" fill="#6b7280" font-weight="normal">第十四条：签约后 60 日内付清；付清才登记发证。</text>
+<text x="700" y="362" font-family="'Noto Sans CJK SC','PingFang SC',sans-serif" font-size="11.5" fill="#b4472e" text-anchor="end" font-weight="normal">欠：地拿了，证办不下来</text>
+<line x1="40" y1="424" x2="740" y2="424" stroke="#d8dce2" stroke-width="1"/>
+</svg>
