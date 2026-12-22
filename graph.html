@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="stylesheet" href="assets/polish.css?v=16">
-<link rel="stylesheet" href="assets/graphmap.css?v=24">
+<link rel="stylesheet" href="assets/graphmap.css?v=25">
 <script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body>
@@ -27,12 +27,14 @@
     <h1>关系图</h1>
     <p>每一篇是一个点。正文里互相引用的、同章相邻的、标签和概念相近的，就连一条线。线越粗，关系越紧。</p>
     <p>点一个点，下面看它引了谁、又被谁引；按住能拖开，滚轮能缩放，空白处拖动可以平移。</p>
+    <p>点「局部」，只留这一篇和它直接相连的几篇，其余的收起来。</p>
   </div>
 
   <div class="gf-stage" id="stage">
     <svg id="svg" role="img" aria-label="文档关系图"></svg>
     <div class="gf-tools">
       <button type="button" data-act="reset" title="回到初始布局">复位</button>
+      <button type="button" data-act="local" title="只看这一篇和它直接相连的几篇">局部</button>
       <button type="button" data-act="labels" class="on" title="显示或隐藏篇名">篇名</button>
       <button type="button" data-act="in" title="放大">＋</button>
       <button type="button" data-act="out" title="缩小">－</button>
@@ -77,7 +79,7 @@
   <div id="fgen"></div>
 </div></footer>
 
-<script src="assets/graphmap.js?v=21"></script>
+<script src="assets/graphmap.js?v=22"></script>
 <script>
 (function () {
   var fg = document.getElementById("fgen");
