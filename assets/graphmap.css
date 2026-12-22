@@ -32,7 +32,7 @@ html[data-theme="dark"] {
 .gf-stage.dragging svg { cursor: grabbing; }
 
 /* 节点与边 */
-.ge { fill: none; stroke: var(--gf-edge); stroke-linecap: round; transition: opacity .16s; }
+.ge { fill: none; stroke: var(--gf-edge); stroke-linecap: round; transition: opacity .16s; pointer-events: none; }
 .ge.cite { stroke: var(--accent); }
 .gn circle {
   stroke: var(--gf-bg); stroke-width: 1.5; cursor: pointer;
@@ -142,7 +142,7 @@ html[data-theme="dark"] .gn circle { filter: brightness(1.42) saturate(1.05); }
 @media (max-width: 720px) {
   .gfwrap { padding: 14px 13px 44px; }
   .gf-head h1 { font-size: 23px; }
-  .gf-stage { height: clamp(380px, 62vh, 520px); }
+  .gf-stage { height: clamp(340px, 47vh, 430px); }
   .gf-links { gap: 12px; }
   .gf-legend { display: none; }
   .gf-tools button { padding: 7px 8px; }
