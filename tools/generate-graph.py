@@ -89,7 +89,8 @@ def rel_targets(body, doc_path):
     out = {}
     for name, seg in sections.items():
         weight = 3.0 if name.startswith('八、') else 1.2
-        for tgt in re.findall(r'\](\((\.{0,2}/?[^)\s]+\.md)\)', seg):
+        for m in re.finditer(r'\]\(([^)\s]+\.md)\)', seg):
+            tgt = m.group(1)
             p = os.path.normpath(os.path.join(base, tgt)).replace(os.sep, '/')
             out[p] = max(out.get(p, 0), weight)
     return out
