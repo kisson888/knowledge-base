@@ -87,6 +87,8 @@
           dx = a.x - b.x; dy = a.y - b.y;
           d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           f = rep / (d * d + 900);
+          /* 近处再补一道硬斥力：互相全连的那一小簇，点与点之间也要留出放标签的空 */
+          if (d < 150) f += (150 - d) * 1.1 * st;
           /* 画布是横长条，横向斥力给足，图才会铺开，不至于在中间缩成一团 */
           a.fx += dx / d * f * ax; a.fy += dy / d * f;
           b.fx -= dx / d * f * ax; b.fy -= dy / d * f;
@@ -147,11 +149,12 @@
         y1 = Math.max(y1, n.y + 14 * nodeScale, ly + 13 * nodeScale);
       });
       var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
-      /* 底下有图例，留白要比上面多一点，不然最下一行字会压到图例上 */
+      /* 上面有工具条、下面有图例，两头都多留一点，首行字才不会被压住 */
+      var padT = pad + 18;
       var padB = pad + 26;
-      view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - pad - padB) / h, 2.6));
+      view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - padT - padB) / h, 2.6));
       view.x = W / 2 - (x0 + x1) / 2 * view.k;
-      view.y = pad + (H - pad - padB) / 2 - (y0 + y1) / 2 * view.k;
+      view.y = padT + (H - padT - padB) / 2 - (y0 + y1) / 2 * view.k;
       rescale();
     }
     applyView();
@@ -340,9 +343,10 @@
     var c = byId[id];
     if (!c) return;
     var cx = W / 2, cy = H / 2;
-    /* 画布多是横长条，环形跟着拉横，四周不留一大片空；手机上横向收住，别挤成一条 */
-    var ry = H * 0.34;
-    var rx = Math.min(W * 0.42, ry * 2.2);
+    /* 环形的长宽比跟着画布走：宽屏拉横，手机这种接近方的画布就摆成圆的 */
+    var rad = Math.min(W * 0.43, H * 0.62);
+    var rx = rad;
+    var ry = rad / Math.max(0.82, Math.min(2.2, (W / H) * 0.95));
     c.x = cx; c.y = cy; c.vx = 0; c.vy = 0; c.fixed = false;
     var seen = {};
     seen[id] = 1;
