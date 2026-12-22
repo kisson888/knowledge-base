@@ -65,7 +65,7 @@
 
   function layout(iters, strength) {
     if (!nodes.length) return;
-    var rep = 15000 * (strength || 1);
+    var rep = 13200 * (strength || 1);
     var cx = W / 2, cy = H / 2;
     var i, j, a, b, dx, dy, d, f;
 
@@ -90,16 +90,16 @@
         if (!a || !b) continue;
         dx = a.x - b.x; dy = a.y - b.y;
         d = Math.sqrt(dx * dx + dy * dy) || 0.01;
-        var L = 76 + (100 - (e.strength || 50)) * 0.5;
-        f = (d - L) * 0.055 * (0.65 + (e.strength || 50) / 100);
+        var L = 64 + (100 - (e.strength || 50)) * 0.45;
+        f = (d - L) * 0.06 * (0.65 + (e.strength || 50) / 100);
         a.fx -= dx / d * f; a.fy -= dy / d * f;
         b.fx += dx / d * f; b.fy += dy / d * f;
       }
 
       for (i = 0; i < nodes.length; i++) {
         a = nodes[i];
-        a.fx += (cx - a.x) * 0.01;
-        a.fy += (cy - a.y) * 0.014;
+        a.fx += (cx - a.x) * 0.019;
+        a.fy += (cy - a.y) * 0.025;
         if (a.fixed) { a.vx = 0; a.vy = 0; continue; }
         a.vx = (a.vx + a.fx) * 0.78;
         a.vy = (a.vy + a.fy) * 0.78;
@@ -117,7 +117,7 @@
 
   function fitView(pad) {
     if (!nodes.length) return;
-    pad = pad || 42;
+    pad = pad || 30;
     var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     nodes.forEach(function (n) {
       var half = Math.max(14, n.elT.textContent.length * 5.6);
@@ -125,7 +125,7 @@
       y0 = Math.min(y0, n.y - 14); y1 = Math.max(y1, n.y + 34);
     });
     var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
-    view.k = Math.max(0.34, Math.min((W - pad * 2) / w, (H - pad * 2) / h, 1.75));
+    view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - pad * 2) / h, 2.0));
     view.x = W / 2 - (x0 + x1) / 2 * view.k;
     view.y = H / 2 - (y0 + y1) / 2 * view.k;
     applyView();
