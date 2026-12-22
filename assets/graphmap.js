@@ -19,7 +19,8 @@
   var nodes = [], edges = [], byId = {}, domainColor = {};
   var W = 0, H = 0;
   var view = { x: 0, y: 0, k: 1 };
-  var selId = null, hoverId = null, labelsOn = true;
+  var selId = null, hoverId = null, labelsOn = true, localMode = false;
+  var nodeScale = 1;   // 与 view.k 成反比，保证放大时字号和圆点不被吹大
   var gRoot, gEdge, gNode;
 
   function esc(s) {
@@ -47,12 +48,13 @@
   /* ---------- 布局 ---------- */
   function seedPosition() {
     var doms = [];
-    nodes.forEach(function (n) { if (doms.indexOf(n.domain) < 0) doms.push(n.domain); });
+    nodes.forEach(function (n) { if (!n.hidden && doms.indexOf(n.domain) < 0) doms.push(n.domain); });
+    if (!doms.length) return;
     var R = Math.min(W, H) * 0.17;
     doms.forEach(function (d, di) {
       var cx = W / 2 + Math.cos(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
       var cy = H / 2 + Math.sin(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
-      var group = nodes.filter(function (n) { return n.domain === d; });
+      var group = nodes.filter(function (n) { return !n.hidden && n.domain === d; });
       group.forEach(function (n, k) {
         var a = k / group.length * Math.PI * 2;
         var r = group.length > 1 ? 26 + k * 4 : 0;
@@ -64,30 +66,34 @@
   }
 
   function layout(iters, strength) {
-    if (!nodes.length) return;
-    var rep = 13200 * (strength || 1);
+    var pool = nodes.filter(function (n) { return !n.hidden; });
+    if (!pool.length) return;
+    var st = strength || 1;
+    var rep = 13200 * st;
+    var gs = Math.sqrt(st);
     var cx = W / 2, cy = H / 2;
     var i, j, a, b, dx, dy, d, f;
 
     for (var it = 0; it < iters; it++) {
-      for (i = 0; i < nodes.length; i++) { nodes[i].fx = 0; nodes[i].fy = 0; }
+      for (i = 0; i < pool.length; i++) { pool[i].fx = 0; pool[i].fy = 0; }
 
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        for (j = i + 1; j < nodes.length; j++) {
-          b = nodes[j];
+      for (i = 0; i < pool.length; i++) {
+        a = pool[i];
+        for (j = i + 1; j < pool.length; j++) {
+          b = pool[j];
           dx = a.x - b.x; dy = a.y - b.y;
           d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           f = rep / (d * d + 900);
-          a.fx += dx / d * f; a.fy += dy / d * f;
-          b.fx -= dx / d * f; b.fy -= dy / d * f;
+          /* 画布是横长条，横向斥力给足，图才会铺开，不至于在中间缩成一团 */
+          a.fx += dx / d * f * 2.15; a.fy += dy / d * f * 0.86;
+          b.fx -= dx / d * f * 2.15; b.fy -= dy / d * f * 0.86;
         }
       }
 
       for (i = 0; i < edges.length; i++) {
         var e = edges[i];
         a = byId[e.source]; b = byId[e.target];
-        if (!a || !b) continue;
+        if (!a || !b || a.hidden || b.hidden) continue;
         dx = a.x - b.x; dy = a.y - b.y;
         d = Math.sqrt(dx * dx + dy * dy) || 0.01;
         var L = 64 + (100 - (e.strength || 50)) * 0.45;
@@ -96,10 +102,10 @@
         b.fx += dx / d * f; b.fy += dy / d * f;
       }
 
-      for (i = 0; i < nodes.length; i++) {
-        a = nodes[i];
-        a.fx += (cx - a.x) * 0.019;
-        a.fy += (cy - a.y) * 0.025;
+      for (i = 0; i < pool.length; i++) {
+        a = pool[i];
+        a.fx += (cx - a.x) * 0.019 / gs;
+        a.fy += (cy - a.y) * 0.019 / gs;
         if (a.fixed) { a.vx = 0; a.vy = 0; continue; }
         a.vx = (a.vx + a.fx) * 0.78;
         a.vy = (a.vy + a.fy) * 0.78;
@@ -109,29 +115,53 @@
       }
     }
 
-    nodes.forEach(function (n) {
+    pool.forEach(function (n) {
       n.x = Math.max(46, Math.min(W - 46, n.x));
       n.y = Math.max(40, Math.min(H - 40, n.y));
     });
   }
 
   function fitView(pad) {
-    if (!nodes.length) return;
+    var pool = nodes.filter(function (n) { return !n.hidden; });
+    if (!pool.length) return;
     pad = pad || 30;
-    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
-    nodes.forEach(function (n) {
-      var half = Math.max(14, n.elT.textContent.length * 5.6);
-      x0 = Math.min(x0, n.x - half); x1 = Math.max(x1, n.x + half);
-      y0 = Math.min(y0, n.y - 14); y1 = Math.max(y1, n.y + 34);
-    });
-    var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
-    view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - pad * 2) / h, 2.0));
-    view.x = W / 2 - (x0 + x1) / 2 * view.k;
-    view.y = H / 2 - (y0 + y1) / 2 * view.k;
+    /* 字号由 nodeScale 决定，nodeScale 又由 k 决定，
+       所以量两遍包围盒，第二遍按新字号量，边上就不会被字顶出去 */
+    for (var pass = 0; pass < 2; pass++) {
+      var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      pool.forEach(function (n) {
+        var half = Math.max(12, n.elT.textContent.length * 5.6 * nodeScale);
+        x0 = Math.min(x0, n.x - half); x1 = Math.max(x1, n.x + half);
+        y0 = Math.min(y0, n.y - 14 * nodeScale); y1 = Math.max(y1, n.y + 34 * nodeScale);
+      });
+      var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
+      /* 底下有图例，留白要比上面多一点，不然最下一行字会压到图例上 */
+      var padB = pad + 26;
+      view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - pad - padB) / h, 2.6));
+      view.x = W / 2 - (x0 + x1) / 2 * view.k;
+      view.y = pad + (H - pad - padB) / 2 - (y0 + y1) / 2 * view.k;
+      rescale();
+    }
     applyView();
+  }
+  /* view.k 变大时把圆点半径和字号按比例收回去，
+     屏幕上看到的大小基本恒定，放大相当于把版面拉开，而不是把字吹大。 */
+  function rescale() {
+    /* 全局图只往下补，不往上吹，不然字一大包围盒就大，越补越小；
+       局部图点少，允许把字撑到 1.9，手机上才看得清 */
+    nodeScale = Math.max(0.42, Math.min(localMode ? 1.9 : 1.0, 1 / view.k));
+    /* 局部图里点少，圆点和字样整体放一点，不至于满屏留白配几个小点 */
+    var extra = localMode ? 1.7 : 1;
+    nodes.forEach(function (n) {
+      if (!n.elC) return;
+      var base = 3.4 + (n.degree || 0) * 0.95;
+      n.elC.setAttribute("r", (base * nodeScale * extra).toFixed(2));
+      n.elT.style.fontSize = (11 * nodeScale * (localMode ? 1.12 : 1)).toFixed(2) + "px";
+    });
   }
   function applyView() {
     if (!gRoot) return;
+    rescale();
     gRoot.setAttribute("transform",
       "translate(" + view.x.toFixed(2) + "," + view.y.toFixed(2) + ") scale(" + view.k.toFixed(3) + ")");
   }
@@ -169,14 +199,20 @@
   function paint() {
     var chips = nodes.slice().sort(function (a, b) { return a.y - b.y; });
     chips.forEach(function (n) {
-      n.ly = n.y + Number(n.elC.getAttribute("r")) + 16;
+      n.ly = n.y + Number(n.elC.getAttribute("r")) + 16 * nodeScale;
     });
     chips.forEach(function (n, i) {
+      var push = 0;
       for (var j = 0; j < i; j++) {
         var o = chips[j];
-        var wsum = (n.elT.textContent.length + o.elT.textContent.length) * 5.6 + 10;
-        if (Math.abs(n.x - o.x) < wsum && Math.abs(n.ly - o.ly) < 14) n.ly = o.ly + 14;
+        var wsum = (n.elT.textContent.length + o.elT.textContent.length) * 5.6 * nodeScale + 10;
+        if (Math.abs(n.x - o.x) < wsum && Math.abs(n.ly - o.ly) < 14 * nodeScale) {
+          n.ly = o.ly + 14 * nodeScale;
+          push++;
+        }
       }
+      /* 一直被往下推，说明这块地方密，改写到点的上方，免得推出画布 */
+      if (push > 2) n.ly = n.y - Number(n.elC.getAttribute("r")) - 7 * nodeScale;
     });
     nodes.forEach(function (n) {
       n.elG.setAttribute("transform", "translate(" + n.x.toFixed(2) + "," + n.y.toFixed(2) + ")");
@@ -272,12 +308,91 @@
     return { out: out, in: inn, mutual: mutual };
   }
 
+  function mutualFirst(m) { return m.map(function (x) { return x.id; }); }
+
+  /* 局部子图的手工摆位：按引用方向分方位，摆好就直接取景。
+     局部不跑力导向，形状稳定，也容易读。 */
+  function seedLocal(id) {
+    var c = byId[id];
+    if (!c) return;
+    var cx = W / 2, cy = H / 2;
+    var R = Math.min(W, H) * 0.44;
+    c.x = cx; c.y = cy; c.vx = 0; c.vy = 0; c.fixed = false;
+    var seen = {};
+    seen[id] = 1;
+    var L = linksOf(id);
+
+    function place(list, a0, a1) {
+      list = list.filter(function (x) { return byId[x] && !seen[x]; });
+      var span = a1 - a0;
+      list.forEach(function (x, i) {
+        seen[x] = 1;
+        /* 跨度大于三百度就是整圈，按点数等分，首尾不会叠在同一个角上 */
+        var deg = span > 300
+          ? a0 + span * i / list.length
+          : (list.length === 1 ? (a0 + a1) / 2 : a0 + span * i / (list.length - 1));
+        var a = deg * Math.PI / 180;
+        var n = byId[x];
+        n.x = cx + Math.cos(a) * R * 1.18;
+        n.y = cy + Math.sin(a) * R * 0.9;
+        n.vx = 0; n.vy = 0; n.fixed = false;
+      });
+    }
+    var outs = L.out.map(function (x) { return x.id; });
+    var ins = L.in.map(function (x) { return x.id; });
+    if (outs.length >= 2 && ins.length >= 2) {
+      /* 两边都够多时才分左右：右边是本篇引了谁，左边是谁引了本篇 */
+      place(outs, -74, 74);
+      place(ins, 106, 254);
+    } else {
+      /* 只有一边、或者一边只有一个，分左右会排成一条横线，索性绕成一圈 */
+      place(outs.concat(ins).concat(mutualFirst(L.mutual)), -62, 268);
+    }
+    /* 剩下只有标签或同章关系的邻居，一并挂到圈上 */
+    var rest = nodes.filter(function (n) { return !n.hidden && !seen[n.id]; })
+      .map(function (n) { return n.id; });
+    place(rest, -62, 268);
+  }
+
+  /* 局部视角：只留选中篇和它一跳的邻居。
+     隐藏节点不参与布局，也不进取景框，所以子图会自己铺满画布。 */
+  function applyLocal(relayout) {
+    var keep = null;
+    if (localMode && selId) {
+      keep = {};
+      keep[selId] = 1;
+      edges.forEach(function (e) {
+        if (e.source === selId) keep[e.target] = 1;
+        if (e.target === selId) keep[e.source] = 1;
+      });
+    }
+    nodes.forEach(function (n) {
+      n.hidden = !!(keep && !keep[n.id]);
+      if (n.elG) n.elG.style.display = n.hidden ? "none" : "";
+    });
+    edges.forEach(function (e) {
+      e.hidden = !!(keep && (!keep[e.source] || !keep[e.target]));
+      if (e.el) e.el.style.display = e.hidden ? "none" : "";
+    });
+    if (relayout !== false) {
+      if (keep) {
+        seedLocal(selId);
+      } else {
+        seedPosition();
+        layout(420);
+      }
+      fitView();
+      paint();
+    }
+  }
+
   function select(id) {
     selId = id;
     hoverId = null;
     hint.classList.add("off");
     paint();
     renderPanel(id);
+    if (localMode) applyLocal();
   }
 
   function item(x, tag) {
@@ -363,7 +478,14 @@
     svg.addEventListener("pointercancel", stop);
     svg.addEventListener("click", function () {
       if (movedFar) { movedFar = false; return; }
-      selId = null; paint(); renderPanel(null);
+      selId = null;
+      if (localMode) {
+        localMode = false;
+        var lb = document.querySelector('.gf-tools [data-act="local"]');
+        if (lb) lb.classList.remove("on");
+        applyLocal();
+      }
+      paint(); renderPanel(null);
     });
 
     svg.addEventListener("wheel", function (ev) {
@@ -382,7 +504,17 @@
       if (!b) return;
       var act = b.getAttribute("data-act");
       if (act === "reset") {
-        seedPosition(); layout(420); fitView(); paint();
+        applyLocal();
+      } else if (act === "local") {
+        if (!selId) {
+          hint.textContent = "先点一个点，再切局部";
+          hint.classList.remove("off");
+          return;
+        }
+        localMode = !localMode;
+        b.classList.toggle("on", localMode);
+        hint.textContent = localMode ? "只看这一篇和它的邻居" : "点一个点看看";
+        applyLocal();
       } else if (act === "labels") {
         labelsOn = !labelsOn;
         stage.classList.toggle("hidelabels", !labelsOn);
