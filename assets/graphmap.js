@@ -1,17 +1,35 @@
-/* 关系图页：上半书架（领域 → 章 → 篇），下半弧线（跨篇关系）。
-   数据来自 manifest.json 与 graph.json，前端不手写任何节点。 */
+/* 关系图页：力导向图 + 双链面板。
+   数据全部来自 manifest.json 与 graph.json，前端不手写节点。
+   cite 边带 cite_from / cite_to 时按方向算入链出链，没带就当方向未知。 */
 (function () {
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
   var COLORS = ["#b4471f", "#2f5540", "#3b5f8a", "#8a6a2f", "#6d4c7d", "#2f6f6f"];
-  var shelf = document.getElementById("gmshelf");
-  var arcbox = document.getElementById("gmarc");
-  var tip = document.getElementById("gmtip");
+  var NS = "http://www.w3.org/2000/svg";
+
+  var stage = document.getElementById("stage");
+  var svg = document.getElementById("svg");
+  var tip = document.getElementById("tip");
+  var panel = document.getElementById("panel");
+  var legend = document.getElementById("legend");
+  var shelf = document.getElementById("shelf");
+  var allsum = document.getElementById("allsum");
+  var hint = document.getElementById("hint");
+
+  var nodes = [], edges = [], byId = {}, domainColor = {};
+  var W = 0, H = 0;
+  var view = { x: 0, y: 0, k: 1 };
+  var selId = null, hoverId = null, labelsOn = true;
+  var gRoot, gEdge, gNode;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
+  }
+  function short(t) {
+    var s = String(t || "").split("：")[0];
+    return s.length > 12 ? s.slice(0, 12) + "…" : s;
   }
   function get(p) {
     return fetch(BASE + p, { cache: "force-cache" }).then(function (r) {
@@ -19,160 +37,400 @@
       return r.json();
     });
   }
-  function short(t) {
-    var s = String(t || "").split("：")[0];
-    return s.length > 10 ? s.slice(0, 10) + "…" : s;
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
   }
 
-  /* 一、书架 */
-  function drawShelf(domains) {
-    shelf.style.setProperty("--cols", Math.min(Math.max(domains.length, 1), 6));
-    shelf.innerHTML = domains.map(function (d) {
-      var n = 0;
-      (d.chapters || []).forEach(function (c) { n += (c.docs || []).length; });
-      var body = (d.chapters || []).map(function (c) {
-        if (!(c.docs || []).length) {
-          return '<div class="gm-chap gmctodo"><div class="gm-chapname">' + esc(c.name) + '<em>待写</em></div></div>';
+  /* ---------- 布局 ---------- */
+  function seedPosition() {
+    var doms = [];
+    nodes.forEach(function (n) { if (doms.indexOf(n.domain) < 0) doms.push(n.domain); });
+    var R = Math.min(W, H) * 0.17;
+    doms.forEach(function (d, di) {
+      var cx = W / 2 + Math.cos(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
+      var cy = H / 2 + Math.sin(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
+      var group = nodes.filter(function (n) { return n.domain === d; });
+      group.forEach(function (n, k) {
+        var a = k / group.length * Math.PI * 2;
+        var r = group.length > 1 ? 26 + k * 4 : 0;
+        n.x = cx + Math.cos(a) * r;
+        n.y = cy + Math.sin(a) * r;
+        n.vx = 0; n.vy = 0; n.fixed = false;
+      });
+    });
+  }
+
+  function layout(iters, strength) {
+    if (!nodes.length) return;
+    var rep = 15000 * (strength || 1);
+    var cx = W / 2, cy = H / 2;
+    var i, j, a, b, dx, dy, d, f;
+
+    for (var it = 0; it < iters; it++) {
+      for (i = 0; i < nodes.length; i++) { nodes[i].fx = 0; nodes[i].fy = 0; }
+
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        for (j = i + 1; j < nodes.length; j++) {
+          b = nodes[j];
+          dx = a.x - b.x; dy = a.y - b.y;
+          d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+          f = rep / (d * d + 900);
+          a.fx += dx / d * f; a.fy += dy / d * f;
+          b.fx -= dx / d * f; b.fy -= dy / d * f;
         }
-        var docs = (c.docs || []).map(function (x) {
-          return '<a class="gm-doc' + (x.status === "draft" ? " draft" : "") + '" href="index.html#/p/' +
-            encodeURIComponent(x.path) + '">' + esc(x.title) + '<span>' + esc(x.updated || "未标日期") + '</span></a>';
-        }).join("");
-        return '<div class="gm-chap"><div class="gm-chapname">' + esc(c.name) + '</div>' + docs + '</div>';
-      }).join("");
-      return '<div class="gm-col"><div class="gm-colhead" style="--c:' + d.color + '"><i></i><b>' +
-        esc(d.name) + '</b><em>' + (d.chapters || []).length + ' 章 · ' + n + ' 篇</em></div>' + body + '</div>';
-    }).join("");
-  }
+      }
 
-  /* 二、弧线 */
-  function drawArc(domains, g) {
-    var seq = [], groups = [];
-    domains.forEach(function (d) {
-      var a = seq.length;
-      (d.chapters || []).forEach(function (c) {
-        (c.docs || []).forEach(function (x) { seq.push({ doc: x, domain: d }); });
-      });
-      if (seq.length > a) groups.push({ d: d, a: a, b: seq.length - 1 });
-    });
-    var n = seq.length;
-    if (!n) return;
+      for (i = 0; i < edges.length; i++) {
+        var e = edges[i];
+        a = byId[e.source]; b = byId[e.target];
+        if (!a || !b) continue;
+        dx = a.x - b.x; dy = a.y - b.y;
+        d = Math.sqrt(dx * dx + dy * dy) || 0.01;
+        var L = 76 + (100 - (e.strength || 50)) * 0.5;
+        f = (d - L) * 0.055 * (0.65 + (e.strength || 50) / 100);
+        a.fx -= dx / d * f; a.fy -= dy / d * f;
+        b.fx += dx / d * f; b.fy += dy / d * f;
+      }
 
-    var step = 72, gap = 34, padL = 96, padR = 44;
-    var need = padL + (n - 1) * step + (groups.length - 1) * gap + padR;
-    var avail = arcbox.clientWidth - 14;
-    if (need < avail && n > 1) step += (avail - need) / (n - 1);
-
-    var gidx = [];
-    groups.forEach(function (gr, gi) { for (var k = gr.a; k <= gr.b; k++) gidx[k] = gi; });
-    var x = [padL];
-    for (var i = 1; i < n; i++) x.push(x[i - 1] + (gidx[i] !== gidx[i - 1] ? step + gap : step));
-
-    var pos = {};
-    seq.forEach(function (s, k) { pos[s.doc.path] = k; });
-
-    var edges = (g.edges || []).filter(function (e) {
-      return pos[e.source] != null && pos[e.target] != null && e.strength >= 40;
-    });
-
-    var maxH = 40;
-    edges.forEach(function (e) {
-      var d = Math.abs(x[pos[e.target]] - x[pos[e.source]]);
-      maxH = Math.max(maxH, Math.min(240, 30 + d * 0.44));
-    });
-    var topPad = maxH + 26;
-    var W = Math.ceil(x[n - 1] + padR);
-    var H = topPad + 104;
-
-    var arcs = edges.map(function (e) {
-      var a = pos[e.source], b = pos[e.target];
-      var wide = (e.types || []).indexOf("cite") >= 0;
-      if (a > b) { var t = a; a = b; b = t; }
-      var d = x[b] - x[a];
-      var h = 2 * Math.min(240, 30 + d * 0.44);
-      var mx = (x[a] + x[b]) / 2;
-      return '<path class="gm-arc ' + (wide ? "cite" : "near") + '" data-s="' + pos[e.source] + '" data-t="' +
-        pos[e.target] + '" d="M' + x[a].toFixed(1) + ',' + topPad + ' Q' + mx.toFixed(1) + ',' + (topPad - h).toFixed(1) +
-        ' ' + x[b].toFixed(1) + ',' + topPad + '"/>';
-    }).join("");
-
-    var bands = groups.map(function (gr) {
-      return '<rect class="gm-band" x="' + (x[gr.a] - 16).toFixed(1) + '" y="' + (topPad + 4) +
-        '" width="' + (x[gr.b] - x[gr.a] + 32).toFixed(1) + '" height="3" rx="1.5" fill="' + gr.d.color + '"/>';
-    }).join("");
-
-    var degOf = {};
-    edges.forEach(function (e) {
-      degOf[e.source] = (degOf[e.source] || 0) + 1;
-      degOf[e.target] = (degOf[e.target] || 0) + 1;
-    });
-
-    var nodes = seq.map(function (s, k) {
-      var deg = degOf[s.doc.path] || 0;
-      var r = deg >= 5 ? 5.8 : deg >= 4 ? 5 : 4.3;
-      return '<g class="gm-node" data-i="' + k + '" data-p="' + esc(s.doc.path) + '">' +
-        '<circle cx="' + x[k].toFixed(1) + '" cy="' + topPad + '" r="' + r + '" stroke="' + s.domain.color + '"/>' +
-        '<text x="' + x[k].toFixed(1) + '" y="' + (topPad + 20) + '" text-anchor="end" transform="rotate(-40 ' +
-        x[k].toFixed(1) + ' ' + (topPad + 20) + ')">' + esc(short(s.doc.title)) + '</text></g>';
-    }).join("");
-
-    arcbox.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="文档关系弧线图">' +
-      '<g>' + arcs + '</g>' +
-      '<line class="gm-axis" x1="' + padL + '" y1="' + topPad + '" x2="' + (x[n - 1] + 18) + '" y2="' + topPad + '"/>' +
-      bands + '<g>' + nodes + '</g></svg>';
-
-    var arcEls = [].slice.call(arcbox.querySelectorAll(".gm-arc"));
-    var nodeEls = [].slice.call(arcbox.querySelectorAll(".gm-node"));
-
-    function highlight(i) {
-      arcEls.forEach(function (a) {
-        var on = (+a.getAttribute("data-s") === i || +a.getAttribute("data-t") === i);
-        a.classList.toggle("hot", on);
-        a.classList.toggle("dim", !on);
-      });
-      nodeEls.forEach(function (el, k) { el.classList.toggle("on", k === i); });
-    }
-    function clear() {
-      arcEls.forEach(function (a) { a.classList.remove("hot", "dim"); });
-      nodeEls.forEach(function (el) { el.classList.remove("on"); });
-      tip.style.opacity = 0;
-    }
-
-    nodeEls.forEach(function (el, idx) {
-      var i = idx;
-      var s = seq[i];
-      var n2 = degOf[s.doc.path] || 0;
-      el.addEventListener("mouseenter", function () {
-        highlight(i);
-        tip.innerHTML = "<b>" + esc(s.doc.title) + "</b><br>" + esc(s.domain.name) + " · " + esc(s.doc.chapter || "") +
-          "<br>连 " + n2 + " 篇 · " + esc(s.doc.updated || "");
-        tip.style.opacity = 1;
-      });
-      el.addEventListener("mousemove", function (ev) {
-        tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 300) + "px";
-        tip.style.top = (ev.clientY + 16) + "px";
-      });
-      el.addEventListener("mouseleave", clear);
-      el.addEventListener("click", function () {
-        location.href = "index.html#/p/" + encodeURIComponent(s.doc.path);
-      });
-    });
-
-    var f = new URLSearchParams(location.search).get("focus");
-    if (f) {
-      for (var q = 0; q < seq.length; q++) {
-        if (seq[q].doc.path === f) { highlight(q); break; }
+      for (i = 0; i < nodes.length; i++) {
+        a = nodes[i];
+        a.fx += (cx - a.x) * 0.01;
+        a.fy += (cy - a.y) * 0.014;
+        if (a.fixed) { a.vx = 0; a.vy = 0; continue; }
+        a.vx = (a.vx + a.fx) * 0.78;
+        a.vy = (a.vy + a.fy) * 0.78;
+        var sp = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+        if (sp > 16) { a.vx = a.vx / sp * 16; a.vy = a.vy / sp * 16; }
+        a.x += a.vx; a.y += a.vy;
       }
     }
+
+    nodes.forEach(function (n) {
+      n.x = Math.max(46, Math.min(W - 46, n.x));
+      n.y = Math.max(40, Math.min(H - 40, n.y));
+    });
+  }
+
+  function fitView(pad) {
+    if (!nodes.length) return;
+    pad = pad || 42;
+    var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    nodes.forEach(function (n) {
+      var half = Math.max(14, n.elT.textContent.length * 5.6);
+      x0 = Math.min(x0, n.x - half); x1 = Math.max(x1, n.x + half);
+      y0 = Math.min(y0, n.y - 14); y1 = Math.max(y1, n.y + 34);
+    });
+    var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
+    view.k = Math.max(0.34, Math.min((W - pad * 2) / w, (H - pad * 2) / h, 1.75));
+    view.x = W / 2 - (x0 + x1) / 2 * view.k;
+    view.y = H / 2 - (y0 + y1) / 2 * view.k;
+    applyView();
+  }
+  function applyView() {
+    if (!gRoot) return;
+    gRoot.setAttribute("transform",
+      "translate(" + view.x.toFixed(2) + "," + view.y.toFixed(2) + ") scale(" + view.k.toFixed(3) + ")");
+  }
+
+  /* ---------- 绘制 ---------- */
+  function draw() {
+    svg.innerHTML = "";
+    gRoot = el("g", {}, svg);
+    gEdge = el("g", {}, gRoot);
+    gNode = el("g", {}, gRoot);
+
+    edges.forEach(function (e) {
+      var hasCite = (e.types || []).indexOf("cite") >= 0;
+      var str = e.strength || 40;
+      e.el = el("line", {
+        "class": "ge" + (hasCite ? " cite" : ""),
+        "stroke-width": (0.7 + str / 100 * 1.6).toFixed(2),
+        "stroke-dasharray": hasCite ? "0" : "3 3",
+        "opacity": (0.42 + str / 100 * 0.5).toFixed(2)
+      }, gEdge);
+    });
+
+    nodes.forEach(function (n) {
+      var r = 3.4 + (n.degree || 0) * 0.95;
+      var g = el("g", { "class": "gn" }, gNode);
+      n.elG = g;
+      n.elC = el("circle", { r: r.toFixed(2) }, g);
+      n.elC.style.fill = domainColor[n.domain] || "#888";
+      n.elT = el("text", { "text-anchor": "middle" }, g);
+      n.elT.textContent = short(n.title);
+      bindNode(n);
+    });
+  }
+
+  function paint() {
+    var chips = nodes.slice().sort(function (a, b) { return a.y - b.y; });
+    chips.forEach(function (n) {
+      n.ly = n.y + Number(n.elC.getAttribute("r")) + 16;
+    });
+    chips.forEach(function (n, i) {
+      for (var j = 0; j < i; j++) {
+        var o = chips[j];
+        var wsum = (n.elT.textContent.length + o.elT.textContent.length) * 5.6 + 10;
+        if (Math.abs(n.x - o.x) < wsum && Math.abs(n.ly - o.ly) < 14) n.ly = o.ly + 14;
+      }
+    });
+    nodes.forEach(function (n) {
+      n.elG.setAttribute("transform", "translate(" + n.x.toFixed(2) + "," + n.y.toFixed(2) + ")");
+      n.elT.setAttribute("y", (n.ly - n.y).toFixed(1));
+      var focus = hoverId || selId;
+      var hot = focus === n.id;
+      var near = focus ? isNear(focus, n.id) : false;
+      n.elG.classList.toggle("sel", selId === n.id);
+      n.elG.classList.toggle("dim", !!(focus && !hot && !near));
+    });
+    edges.forEach(function (e) {
+      var a = byId[e.source], b = byId[e.target];
+      if (!a || !b || !e.el) return;
+      e.el.setAttribute("x1", a.x.toFixed(2)); e.el.setAttribute("y1", a.y.toFixed(2));
+      e.el.setAttribute("x2", b.x.toFixed(2)); e.el.setAttribute("y2", b.y.toFixed(2));
+      var focus = hoverId || selId;
+      var on = focus && (e.source === focus || e.target === focus);
+      e.el.classList.toggle("dim", !!(focus && !on));
+    });
+  }
+  function isNear(a, b) {
+    if (!a || !b || a === b) return false;
+    for (var i = 0; i < edges.length; i++) {
+      var e = edges[i];
+      if ((e.source === a && e.target === b) || (e.source === b && e.target === a)) return true;
+    }
+    return false;
+  }
+
+  /* ---------- 交互 ---------- */
+  function bindNode(n) {
+    var g = n.elG;
+    g.addEventListener("mouseenter", function (ev) {
+      hoverId = n.id; paint();
+      var L = linksOf(n.id);
+      tip.innerHTML = "<b>" + esc(n.title) + "</b><br>" + esc(n.domain) + " · " + esc(n.chapter) +
+        "<br>出 " + L.out.length + " · 入 " + L.in.length;
+      tip.style.opacity = 1;
+      moveTip(ev);
+    });
+    g.addEventListener("mousemove", moveTip);
+    g.addEventListener("mouseleave", function () { hoverId = null; tip.style.opacity = 0; paint(); });
+    g.addEventListener("click", function (ev) { ev.stopPropagation(); select(n.id); });
+    g.addEventListener("dblclick", function (ev) {
+      ev.stopPropagation();
+      location.href = "index.html#/p/" + encodeURIComponent(n.id);
+    });
+    g.addEventListener("pointerdown", function (ev) {
+      if (ev.button) return;
+      ev.stopPropagation(); ev.preventDefault();
+      var start = { x: ev.clientX, y: ev.clientY, nx: n.x, ny: n.y };
+      n.fixed = true;
+      try { g.setPointerCapture(ev.pointerId); } catch (e) {}
+      function mv(e2) {
+        n.x = start.nx + (e2.clientX - start.x) / view.k;
+        n.y = start.ny + (e2.clientY - start.y) / view.k;
+        n.dx = 0; n.dy = 0;
+        layout(24, 0.7);
+        paint();
+      }
+      function up() {
+        n.fixed = false;
+        g.removeEventListener("pointermove", mv);
+        g.removeEventListener("pointerup", up);
+        g.removeEventListener("pointercancel", up);
+        layout(120);
+        paint();
+      }
+      g.addEventListener("pointermove", mv);
+      g.addEventListener("pointerup", up);
+      g.addEventListener("pointercancel", up);
+    });
+  }
+  function moveTip(ev) {
+    tip.style.left = Math.min(ev.clientX + 14, window.innerWidth - 268) + "px";
+    tip.style.top = (ev.clientY + 16) + "px";
+  }
+
+  function linksOf(id) {
+    var out = [], inn = [], mutual = [];
+    edges.forEach(function (e) {
+      var f = e.cite_from, t = e.cite_to;
+      if (!f || !t) return;
+      var fromMe = f.indexOf(id) >= 0, toMe = t.indexOf(id) >= 0;
+      if (!fromMe && !toMe) return;
+      var pool = fromMe ? t : f;
+      var other = pool.filter(function (x) { return x !== id; })[0];
+      if (!other || !byId[other]) return;
+      if (fromMe && toMe) mutual.push({ id: other, strength: e.strength });
+      else if (fromMe) out.push({ id: other, strength: e.strength });
+      else inn.push({ id: other, strength: e.strength });
+    });
+    return { out: out, in: inn, mutual: mutual };
+  }
+
+  function select(id) {
+    selId = id;
+    hoverId = null;
+    hint.classList.add("off");
+    paint();
+    renderPanel(id);
+  }
+
+  function item(x, tag) {
+    var o = byId[x.id];
+    return '<button type="button" class="gf-link" data-go="' + esc(x.id) + '"><i></i><span>' +
+      esc(o.title) + '</span><em>' + esc(tag || x.strength) + '</em></button>';
+  }
+
+  function renderPanel(id) {
+    if (!id) {
+      panel.innerHTML = '<div class="gf-ph">还没选点。点上面任意一个圆点，这里会列出它的双链：本篇引了谁，谁引了本篇。</div>';
+      return;
+    }
+    var n = byId[id];
+    if (!n) return;
+    var L = linksOf(id);
+    var hasDir = L.out.length + L.in.length + L.mutual.length > 0;
+
+    panel.innerHTML =
+      '<h2 class="gf-ptitle">' + esc(n.title) + '</h2>' +
+      '<p class="gf-pmeta">' + esc(n.domain) + ' · ' + esc(n.chapter) + ' · ' + esc(n.updated || "未标日期") +
+      ' · 连 ' + (n.degree || 0) + ' 条</p>' +
+      ((n.tags || []).length ? '<div class="gf-ptags">' + n.tags.map(function (t) {
+        return "<span>#" + esc(t) + "</span>";
+      }).join("") + '</div>' : '') +
+      '<a class="gf-popen" href="index.html#/p/' + encodeURIComponent(n.id) + '">打开正文 →</a>' +
+      '<div class="gf-links">' +
+        '<div class="gf-col' + (L.out.length ? '' : ' slim') + '"><h4>本篇引了<b>' + L.out.length + '</b></h4>' +
+          (L.out.length ? L.out.map(function (x) { return item(x); }).join("")
+            : '<div class="gf-none">正文里没链到别的篇</div>') + '</div>' +
+        '<div class="gf-col' + (L.in.length ? '' : ' slim') + '"><h4>引了本篇<b>' + L.in.length + '</b></h4>' +
+          (L.in.length ? L.in.map(function (x) { return item(x); }).join("")
+            : '<div class="gf-none">还没有别的篇链过来</div>') + '</div>' +
+      '</div>' +
+      (L.mutual.length ? '<div class="gf-col" style="margin-top:13px"><h4>互引<b>' + L.mutual.length + '</b></h4>' +
+        L.mutual.map(function (x) { return item(x, "互引"); }).join("") + '</div>' : '') +
+      (hasDir ? '' : '<p class="gf-none" style="margin-top:10px">索引里这篇还没有引用方向，等重建完再看。</p>');
+
+    Array.prototype.forEach.call(panel.querySelectorAll("[data-go]"), function (b) {
+      b.addEventListener("click", function () { select(b.getAttribute("data-go")); });
+    });
+  }
+
+  function drawShelf(doms) {
+    var total = 0;
+    doms.forEach(function (d) { (d.chapters || []).forEach(function (c) { total += (c.docs || []).length; }); });
+    allsum.textContent = "全部篇目（" + total + "）";
+    shelf.innerHTML = doms.map(function (d) {
+      var chapters = (d.chapters || []).map(function (c) {
+        var docs = (c.docs || []).map(function (x) {
+          return '<a href="index.html#/p/' + encodeURIComponent(x.path) + '">' + esc(x.title) +
+            '<span>' + esc(x.updated || "未标日期") + '</span></a>';
+        }).join("");
+        return '<div class="cn">' + esc(c.name) + '</div>' +
+          (docs || '<div class="gf-none" style="padding:2px 5px 6px">待写</div>');
+      }).join("");
+      return '<div class="col"><div class="ch"><i style="background:' + d.color + '"></i>' + esc(d.name) +
+        '<em>' + (d.chapters || []).length + ' 章</em></div>' + chapters + '</div>';
+    }).join("");
+    legend.innerHTML = doms.map(function (d) {
+      return '<span><i style="background:' + d.color + '"></i>' + esc(d.name) + '</span>';
+    }).join("");
+  }
+
+  function bindStage() {
+    var drag = null, movedFar = false;
+    svg.addEventListener("pointerdown", function (ev) {
+      if (ev.target.closest && ev.target.closest(".gn")) return;
+      drag = { x: ev.clientX, y: ev.clientY, vx: view.x, vy: view.y };
+      movedFar = false;
+      stage.classList.add("dragging");
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    svg.addEventListener("pointermove", function (ev) {
+      if (!drag) return;
+      if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4) movedFar = true;
+      view.x = drag.vx + (ev.clientX - drag.x);
+      view.y = drag.vy + (ev.clientY - drag.y);
+      applyView();
+    });
+    function stop() { drag = null; stage.classList.remove("dragging"); }
+    svg.addEventListener("pointerup", stop);
+    svg.addEventListener("pointercancel", stop);
+    svg.addEventListener("click", function () {
+      if (movedFar) { movedFar = false; return; }
+      selId = null; paint(); renderPanel(null);
+    });
+
+    svg.addEventListener("wheel", function (ev) {
+      ev.preventDefault();
+      var rect = svg.getBoundingClientRect();
+      var mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+      var k2 = Math.max(0.35, Math.min(3.2, view.k * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)));
+      view.x = mx - (mx - view.x) * (k2 / view.k);
+      view.y = my - (my - view.y) * (k2 / view.k);
+      view.k = k2;
+      applyView();
+    }, { passive: false });
+
+    document.querySelector(".gf-tools").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button");
+      if (!b) return;
+      var act = b.getAttribute("data-act");
+      if (act === "reset") {
+        seedPosition(); layout(420); fitView(); paint();
+      } else if (act === "labels") {
+        labelsOn = !labelsOn;
+        stage.classList.toggle("hidelabels", !labelsOn);
+        b.classList.toggle("on", labelsOn);
+      } else if (act === "in" || act === "out") {
+        var k2 = Math.max(0.35, Math.min(3.2, view.k * (act === "in" ? 1.2 : 1 / 1.2)));
+        view.x = W / 2 - (W / 2 - view.x) * (k2 / view.k);
+        view.y = H / 2 - (H / 2 - view.y) * (k2 / view.k);
+        view.k = k2; applyView();
+      }
+    });
+
+    var rto;
+    window.addEventListener("resize", function () {
+      clearTimeout(rto);
+      rto = setTimeout(function () { measure(); fitView(); paint(); }, 180);
+    });
+  }
+
+  function measure() {
+    W = stage.clientWidth || 900;
+    H = stage.clientHeight || 520;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   }
 
   Promise.all([get("manifest.json"), get("graph.json")]).then(function (res) {
     var man = res[0] || {}, g = res[1] || { edges: [] };
-    var domains = man.domains || [];
-    domains.forEach(function (d, i) { d.color = COLORS[i % COLORS.length]; });
-    drawShelf(domains);
-    drawArc(domains, g);
+    var doms = man.domains || [];
+    doms.forEach(function (d, i) { d.color = COLORS[i % COLORS.length]; domainColor[d.name] = d.color; });
+
+    nodes = (g.nodes || []).slice();
+    nodes.forEach(function (n) { n.degree = n.degree || 0; byId[n.id] = n; });
+    edges = (g.edges || []).filter(function (e) { return byId[e.source] && byId[e.target]; });
+
+    measure();
+    seedPosition();
+    draw();
+    layout(420);
+    fitView();
+    paint();
+
+    drawShelf(doms);
+    bindStage();
+    hint.classList.remove("off");
+    stage.classList.add("noanim");
+    setTimeout(function () { stage.classList.remove("noanim"); }, 60);
   }).catch(function (e) {
-    shelf.innerHTML = '<div class="empty">结构图读取失败：' + esc(e.message) + '</div>';
+    panel.innerHTML = '<div class="gf-ph">关系图读取失败：' + esc(e.message) +
+      '。数据来自 manifest.json 与 graph.json，稍后刷新试试。</div>';
   });
 })();
