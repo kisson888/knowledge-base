@@ -18,7 +18,7 @@ assets/site-ui.js 品牌文案与首页版式
 assets/home.css   首页头图与双栏
 assets/reader.js  听读（浏览器语音合成，无后端）
 manifest.json     索引，脚本生成，勿手改
-plan.md           知识树与进度
+PLAN.md           知识树与进度
 kb/               正文，按 领域/章/篇 三层，目录不带序号
 tools/            索引脚本
 ```
