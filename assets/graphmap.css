@@ -47,9 +47,9 @@ html[data-theme="dark"] .gn circle { filter: brightness(1.42) saturate(1.05); }
 .gn:hover text { fill: var(--ink); }
 .gn.sel circle { stroke: var(--ink); stroke-width: 2.2; }
 .gn.sel text { fill: var(--ink); font-weight: 600; }
-.gn.dim circle { opacity: .35; }
-.gn.dim text { opacity: .3; }
-.ge.dim { opacity: .06 !important; }
+.gn.dim circle { opacity: .52; }
+.gn.dim text { opacity: .42; }
+.ge.dim { opacity: .13 !important; }
 .gf-stage.hidelabels .gn text { display: none; }
 .noanim .ge, .noanim .gn circle { transition: none; }
 
