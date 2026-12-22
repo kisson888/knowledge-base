@@ -31,6 +31,9 @@
       var n = 0;
       (d.chapters || []).forEach(function (c) { n += (c.docs || []).length; });
       var body = (d.chapters || []).map(function (c) {
+        if (!(c.docs || []).length) {
+          return '<div class="gm-chap gmctodo"><div class="gm-chapname">' + esc(c.name) + '<em>待写</em></div></div>';
+        }
         var docs = (c.docs || []).map(function (x) {
           return '<a class="gm-doc' + (x.status === "draft" ? " draft" : "") + '" href="index.html#/p/' +
             encodeURIComponent(x.path) + '">' + esc(x.title) + '<span>' + esc(x.updated || "未标日期") + '</span></a>';
