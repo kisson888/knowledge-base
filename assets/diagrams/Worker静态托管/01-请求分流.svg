@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="350" viewBox="0 0 780 350" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans CJK SC,sans-serif"><rect width="780" height="350" fill="#fdfcf9"/><text x="28" y="30" font-size="13" fill="#6b6660">一个请求进来，先对清单，再决定要不要跑脚本</text>
+<rect x="30" y="120" width="118" height="52" rx="4" fill="#ffffff" stroke="#d8d2c8"/><text x="89" y="143" font-size="13.5" fill="#2f5540" text-anchor="middle" font-weight="600">一次请求</text><text x="89" y="161" font-size="11.5" fill="#6b6660" text-anchor="middle">任意路径</text>
+<line x1="148" y1="146" x2="182" y2="146" stroke="#b06a3b" stroke-width="1.4"/><path d="M182 146 l-8 -4 v8 z" fill="#b06a3b"/>
+<path d="M196 146 l64 -34 64 34 -64 34 z" fill="#f2efe8" stroke="#b06a3b" stroke-width="1.2"/><text x="260" y="150" font-size="12" fill="#2f5540" text-anchor="middle">路径在</text><text x="260" y="165" font-size="12" fill="#2f5540" text-anchor="middle">清单里？</text>
+<line x1="324" y1="132" x2="392" y2="98" stroke="#2f5540" stroke-width="1.4"/><path d="M392 98 l-8.6 -0.6 4.2 -7.4 z" fill="#2f5540"/><text x="356" y="112" font-size="11.5" fill="#2f5540" text-anchor="middle">是</text>
+<rect x="392" y="66" width="356" height="62" rx="4" fill="#ffffff" stroke="#2f5540" stroke-width="1.4"/><text x="408" y="90" font-size="13" fill="#2f5540" font-weight="600">命中：直接返回文件</text><text x="408" y="112" font-size="11.5" fill="#6b6660">不执行脚本，不计入请求额度</text>
+<line x1="260" y1="180" x2="260" y2="216" stroke="#b06a3b" stroke-width="1.4"/><path d="M260 216 l-4 -8 h8 z" fill="#b06a3b"/><text x="270" y="204" font-size="11.5" fill="#b06a3b">否</text>
+<rect x="120" y="216" width="300" height="62" rx="4" fill="#ffffff" stroke="#d8d2c8"/><text x="136" y="240" font-size="13" fill="#2f5540" font-weight="600">未命中：交给 Worker 脚本</text><text x="136" y="262" font-size="11.5" fill="#6b6660">免费 10 万次/天，超了返回 429</text>
+<line x1="420" y1="247" x2="466" y2="247" stroke="#b06a3b" stroke-width="1.4"/><path d="M466 247 l-8 -4 v8 z" fill="#b06a3b"/>
+<rect x="466" y="216" width="282" height="62" rx="4" fill="#ffffff" stroke="#b06a3b" stroke-width="1.2"/><text x="482" y="240" font-size="13" fill="#b06a3b" font-weight="600">额度用尽：429</text><text x="482" y="262" font-size="11.5" fill="#6b6660">不退回静态托管，页面一起打不开</text>
+<line x1="30" y1="296" x2="750" y2="296" stroke="#d8d2c8"/>
+<text x="30" y="320" font-size="12.5" fill="#2f5540">读法：绿色那条不要钱。一旦请求落到脚本上，才开始计 10 万次/天。</text>
+<text x="30" y="340" font-size="11.5" fill="#9a938a">数据：Cloudflare Workers Static Assets 与 Billing and Limitations，2026-12 访问。</text></svg>
