@@ -13,6 +13,10 @@
     chapter 同章不同篇且不相邻
     domain  同领域不同章
 节点属性全部来自 frontmatter 与 manifest.json，不手写。
+
+cite 的方向存在边的 cite_from / cite_to 两个字段里：
+    cite_from 里的篇，正文里链到了 cite_to 里的篇。
+    两篇互相引用时两个字段都包含两篇，前端按“互引”处理。
 """
 import datetime
 import json
@@ -85,7 +89,7 @@ def rel_targets(body, doc_path):
     out = {}
     for name, seg in sections.items():
         weight = 3.0 if name.startswith('八、') else 1.2
-        for tgt in re.findall(r'\]\((\.{0,2}/?[^)\s]+\.md)\)', seg):
+        for tgt in re.findall(r'\](\((\.{0,2}/?[^)\s]+\.md)\)', seg):
             p = os.path.normpath(os.path.join(base, tgt)).replace(os.sep, '/')
             out[p] = max(out.get(p, 0), weight)
     return out
@@ -148,6 +152,8 @@ def main():
 
     by_path = {d['path']: d for d in docs}
     pair = {}
+    # cite 的方向单独记一份：pair 的 key 是排序后的路径对，方向在这里保住
+    cite_dir = {}
 
     def add(a, b, typ, w):
         if a == b:
@@ -176,6 +182,10 @@ def main():
         for tgt, w in doc['cites'].items():
             if tgt in by_path:
                 add(doc['path'], tgt, 'cite', w)
+                d = cite_dir.setdefault(tuple(sorted([doc['path'], tgt])),
+                                        {'from': set(), 'to': set()})
+                d['from'].add(doc['path'])
+                d['to'].add(tgt)
 
     for i, a in enumerate(docs):
         for b in docs[i + 1:]:
@@ -205,12 +215,18 @@ def main():
     deg = {d['path']: 0 for d in docs}
     for (a, b, item) in keep:
         strength = max(1, min(100, round(item['total'] / EDGE_CAP * 100)))
-        edges.append({
+        e = {
             'source': a, 'target': b,
             'types': sorted(item['types'].keys()),
             'total': round(item['total'], 2),
             'strength': strength,
-        })
+        }
+        d = cite_dir.get((a, b))
+        if d:
+            # 有向：cite_from 里的篇在正文里链到了 cite_to 里的篇
+            e['cite_from'] = sorted(d['from'])
+            e['cite_to'] = sorted(d['to'])
+        edges.append(e)
         deg[a] += 1
         deg[b] += 1
 
@@ -223,7 +239,7 @@ def main():
 
     graph = {
         'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-        'rule_version': 'v1',
+        'rule_version': 'v2',
         'weights': WEIGHTS,
         'nodes': nodes,
         'edges': edges,
