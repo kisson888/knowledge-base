@@ -100,9 +100,9 @@ html[data-theme="dark"] .gn circle { filter: brightness(1.42) saturate(1.05); }
   border-radius: 7px; padding: 4px 11px; margin-bottom: 13px;
 }
 .gf-popen:hover { background: var(--accent-soft); }
-.gf-links { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: flex-start; }
-.gf-col { flex: 1 1 240px; min-width: 0; }
-.gf-col.slim { flex: 0 1 200px; }
+.gf-links { display: flex; flex-wrap: wrap; gap: 14px 44px; align-items: flex-start; }
+.gf-col { flex: 0 1 auto; min-width: 210px; max-width: 46%; }
+.gf-col.slim { flex: 0 1 auto; }
 .gf-col h4 { font-size: 12px; color: var(--faint); font-weight: 600; letter-spacing: .4px; margin: 0 0 7px; }
 .gf-col h4 b { color: var(--ink); font-weight: 700; margin-left: 4px; }
 .gf-link {
