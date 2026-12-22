@@ -6,9 +6,9 @@
   var BASE = location.pathname.replace(/[^\/]*$/, "");
 
   var BRAND = {
-    name: "深流",
-    sub: "个人知识库 · 静水流深",
-    title: "深流 · 个人知识库",
+    name: "层序",
+    sub: "个人知识库 · 一层一层写下来",
+    title: "层序 · 个人知识库",
     lede: "一个私人知识库，按领域分章。一个主题写透一篇，写完一章再进下一章。找东西靠两个入口：标签和日期。"
   };
 
@@ -42,8 +42,8 @@
       .catch(function () { cb(null); });
   }
 
-  /* 头图选文：定稿优先；元信息类领域（使用说明/关于/目录）不进头图：
-     同期先比标签数（越成体系越靠前），再比摘要完整度，最后按标题稳定排序 */
+  /* 头图选文：定稿优先，元信息类领域（使用说明）不进头图，
+     同期取摘要更完整的一篇，再按标题稳定排序 */
   var META_DOMAIN = /使用说明|关于|目录/;
 
   function latest(j) {
@@ -94,10 +94,10 @@
       node.appendChild(box);
     }
     if (primary) {
-      var tt = d.title || "";
+      var tt = (d.title || "").split("：")[0];
       var narrow = window.matchMedia("(max-width:760px)").matches;
       if (narrow) primary.textContent = "读这篇 →";
-      else primary.textContent = "读这篇：" + (tt.length > 12 ? tt.slice(0, 12) + "…" : tt) + " →";
+      else primary.textContent = "读这篇：" + (tt.length > 10 ? tt.slice(0, 10) + "…" : tt) + " →";
       primary.href = "#/p/" + encodeURIComponent(d.path);
     }
     node.setAttribute("data-filled", "1");
@@ -120,9 +120,9 @@
     if (t.indexOf("知识库") > -1) {
       t = t.replace(/知识库/g, BRAND.name);
       document.title = (t === BRAND.name) ? BRAND.title : t;
-    } else if (t) {
+    } else if (t && t.indexOf(BRAND.name) === -1) {
       document.title = t + " · " + BRAND.name;
-    } else {
+    } else if (!t) {
       document.title = BRAND.title;
     }
   }
@@ -214,7 +214,7 @@
     v.setAttribute("data-home-watch", "1");
     var mo = new MutationObserver(function () { brand(); layout(); });
     mo.observe(v, { childList: true });
-    /* 标题可能晚于内容赋值，单独盯 head，不依赖执行顺序 */
+    /* 标题可能晚于内容赋值，单独盯 head，避免顺序依赖 */
     try {
       new MutationObserver(function () { brand(); })
         .observe(document.head, { childList: true, subtree: true, characterData: true });
