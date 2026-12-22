@@ -30,7 +30,8 @@
   }
   function short(t) {
     var s = String(t || "").split("：")[0];
-    return s.length > 12 ? s.slice(0, 12) + "…" : s;
+    /* 篇名长的截一下，密集处标签才不会叠成一团 */
+    return s.length > 10 ? s.slice(0, 10) + "…" : s;
   }
   function get(p) {
     return fetch(BASE + p, { cache: "force-cache" }).then(function (r) {
@@ -72,6 +73,8 @@
     var rep = 13200 * st;
     var gs = Math.sqrt(st);
     var cx = W / 2, cy = H / 2;
+    /* 横向斥力按画布宽高比给：宽屏拉横铺满，接近方的画布就别拉，免得上下一大片空 */
+    var ax = Math.max(1, Math.min(2.3, (W / H) * 0.82));
     var i, j, a, b, dx, dy, d, f;
 
     for (var it = 0; it < iters; it++) {
@@ -85,8 +88,8 @@
           d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           f = rep / (d * d + 900);
           /* 画布是横长条，横向斥力给足，图才会铺开，不至于在中间缩成一团 */
-          a.fx += dx / d * f * 2.15; a.fy += dy / d * f * 0.86;
-          b.fx -= dx / d * f * 2.15; b.fy -= dy / d * f * 0.86;
+          a.fx += dx / d * f * ax; a.fy += dy / d * f;
+          b.fx -= dx / d * f * ax; b.fy -= dy / d * f;
         }
       }
 
@@ -121,6 +124,13 @@
     });
   }
 
+  /* 量真的字宽，比按字数乘系数准，边上就不会被长标题顶出去 */
+  function textHalf(n) {
+    var w = 0;
+    try { w = n.elT.getComputedTextLength(); } catch (e) { w = 0; }
+    return w > 0 ? w / 2 : Math.max(12, n.elT.textContent.length * 5.6 * nodeScale);
+  }
+
   function fitView(pad) {
     var pool = nodes.filter(function (n) { return !n.hidden; });
     if (!pool.length) return;
@@ -130,9 +140,11 @@
     for (var pass = 0; pass < 2; pass++) {
       var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
       pool.forEach(function (n) {
-        var half = Math.max(12, n.elT.textContent.length * 5.6 * nodeScale);
+        var half = textHalf(n) + 2;
+        var ly = labelY(n);
         x0 = Math.min(x0, n.x - half); x1 = Math.max(x1, n.x + half);
-        y0 = Math.min(y0, n.y - 14 * nodeScale); y1 = Math.max(y1, n.y + 34 * nodeScale);
+        y0 = Math.min(y0, n.y - 14 * nodeScale, ly - 13 * nodeScale);
+        y1 = Math.max(y1, n.y + 14 * nodeScale, ly + 13 * nodeScale);
       });
       var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
       /* 底下有图例，留白要比上面多一点，不然最下一行字会压到图例上 */
@@ -157,6 +169,8 @@
       var base = 3.4 + (n.degree || 0) * 0.95;
       n.elC.setAttribute("r", (base * nodeScale * extra).toFixed(2));
       n.elT.style.fontSize = (11 * nodeScale * (localMode ? 1.12 : 1)).toFixed(2) + "px";
+      /* 局部图里线从中间四处发散，字上难免有线过，背景描边加厚，字就压得住 */
+      n.elT.style.strokeWidth = localMode ? "4.6px" : "3px";
     });
   }
   function applyView() {
@@ -196,23 +210,32 @@
     });
   }
 
+  /* 标签默认挂在点下方；局部图里点分散在一圈上，上半圈的点改成挂在上方，
+     连线只到点为止，就不会从字上穿过去 */
+  function labelY(n) {
+    var r0 = (n.elC && Number(n.elC.getAttribute("r"))) || 4;
+    var c0 = (localMode && selId) ? byId[selId] : null;
+    if (c0 && n.id !== c0.id && n.y < c0.y - 6) return n.y - r0 - 9 * nodeScale;
+    return n.y + r0 + 16 * nodeScale;
+  }
+
   function paint() {
     var chips = nodes.slice().sort(function (a, b) { return a.y - b.y; });
     chips.forEach(function (n) {
-      n.ly = n.y + Number(n.elC.getAttribute("r")) + 16 * nodeScale;
+      n.ly = labelY(n);
     });
     chips.forEach(function (n, i) {
       var push = 0;
       for (var j = 0; j < i; j++) {
         var o = chips[j];
-        var wsum = (n.elT.textContent.length + o.elT.textContent.length) * 5.6 * nodeScale + 10;
+        var wsum = textHalf(n) + textHalf(o) + 8;
         if (Math.abs(n.x - o.x) < wsum && Math.abs(n.ly - o.ly) < 14 * nodeScale) {
           n.ly = o.ly + 14 * nodeScale;
           push++;
         }
       }
       /* 一直被往下推，说明这块地方密，改写到点的上方，免得推出画布 */
-      if (push > 2) n.ly = n.y - Number(n.elC.getAttribute("r")) - 7 * nodeScale;
+      if (push > 1) n.ly = n.y - Number(n.elC.getAttribute("r")) - 8 * nodeScale;
     });
     nodes.forEach(function (n) {
       n.elG.setAttribute("transform", "translate(" + n.x.toFixed(2) + "," + n.y.toFixed(2) + ")");
@@ -308,15 +331,18 @@
     return { out: out, in: inn, mutual: mutual };
   }
 
+  /* 局部子图的手工摆位：按引用方向分方位。
+     右半是本篇引了谁，左半是谁引了本篇，互引的放上边，其余放底下。
+     局部不跑力导向，摆好就直接取景，形状稳定，也容易读。 */
   function mutualFirst(m) { return m.map(function (x) { return x.id; }); }
 
-  /* 局部子图的手工摆位：按引用方向分方位，摆好就直接取景。
-     局部不跑力导向，形状稳定，也容易读。 */
   function seedLocal(id) {
     var c = byId[id];
     if (!c) return;
     var cx = W / 2, cy = H / 2;
-    var R = Math.min(W, H) * 0.44;
+    /* 画布多是横长条，环形跟着拉横，四周不留一大片空；手机上横向收住，别挤成一条 */
+    var ry = H * 0.34;
+    var rx = Math.min(W * 0.42, ry * 2.2);
     c.x = cx; c.y = cy; c.vx = 0; c.vy = 0; c.fixed = false;
     var seen = {};
     seen[id] = 1;
@@ -333,8 +359,8 @@
           : (list.length === 1 ? (a0 + a1) / 2 : a0 + span * i / (list.length - 1));
         var a = deg * Math.PI / 180;
         var n = byId[x];
-        n.x = cx + Math.cos(a) * R * 1.18;
-        n.y = cy + Math.sin(a) * R * 0.9;
+        n.x = cx + Math.cos(a) * rx;
+        n.y = cy + Math.sin(a) * ry;
         n.vx = 0; n.vy = 0; n.fixed = false;
       });
     }
