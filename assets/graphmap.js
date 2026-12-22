@@ -28,10 +28,13 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
+  /* 手机上画布窄，标签留 6 个字就够认，截短了才排得开 */
+  function nameLimit() { return window.innerWidth < 520 ? 6 : 10; }
   function short(t) {
     var s = String(t || "").split("：")[0];
     /* 篇名长的截一下，密集处标签才不会叠成一团 */
-    return s.length > 10 ? s.slice(0, 10) + "…" : s;
+    var L = nameLimit();
+    return s.length > L ? s.slice(0, L) + "…" : s;
   }
   function get(p) {
     return fetch(BASE + p, { cache: "force-cache" }).then(function (r) {
@@ -149,9 +152,10 @@
         y1 = Math.max(y1, n.y + 14 * nodeScale, ly + 13 * nodeScale);
       });
       var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
-      /* 上面有工具条、下面有图例，两头都多留一点，首行字才不会被压住 */
-      var padT = pad + 18;
-      var padB = pad + 26;
+      /* 上面有工具条、下面有图例，两头都多留一点，首行字才不会被压住。
+         局部图点少、四周本来就松，两头只留够避让的就行，别把图往中间挤 */
+      var padT = pad + (localMode ? 10 : 18);
+      var padB = pad + (localMode ? 12 : 26);
       view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - padT - padB) / h, 2.6));
       view.x = W / 2 - (x0 + x1) / 2 * view.k;
       view.y = padT + (H - padT - padB) / 2 - (y0 + y1) / 2 * view.k;
@@ -162,16 +166,19 @@
   /* view.k 变大时把圆点半径和字号按比例收回去，
      屏幕上看到的大小基本恒定，放大相当于把版面拉开，而不是把字吹大。 */
   function rescale() {
+    /* 字号要抵掉 view.k 的放大缩小，屏幕上看到的大小才恒定。
+       k 小的时候（手机上常见）要放得更大，不然字缩成一片 */
     /* 全局图只往下补，不往上吹，不然字一大包围盒就大，越补越小；
        局部图点少，允许把字撑到 1.9，手机上才看得清 */
     nodeScale = Math.max(0.42, Math.min(localMode ? 1.9 : 1.0, 1 / view.k));
     /* 局部图里点少，圆点和字样整体放一点，不至于满屏留白配几个小点 */
-    var extra = localMode ? 1.7 : 1;
+    var extra = localMode ? 1.95 : 1;
     nodes.forEach(function (n) {
       if (!n.elC) return;
       var base = 3.4 + (n.degree || 0) * 0.95;
       n.elC.setAttribute("r", (base * nodeScale * extra).toFixed(2));
-      n.elT.style.fontSize = (11 * nodeScale * (localMode ? 1.12 : 1)).toFixed(2) + "px";
+      if (n.elHalo) n.elHalo.setAttribute("r", (base * nodeScale * extra * 2.1).toFixed(2));
+      n.elT.style.fontSize = (11 * nodeScale * (localMode ? 1.16 : 1)).toFixed(2) + "px";
       /* 局部图里线从中间四处发散，字上难免有线过，背景描边加厚，字就压得住 */
       n.elT.style.strokeWidth = localMode ? "4.6px" : "3px";
     });
@@ -193,11 +200,13 @@
     edges.forEach(function (e) {
       var hasCite = (e.types || []).indexOf("cite") >= 0;
       var str = e.strength || 40;
+      e.bw = 0.7 + str / 100 * 1.6;
+      e.bop = 0.42 + str / 100 * 0.5;
       e.el = el("line", {
         "class": "ge" + (hasCite ? " cite" : ""),
-        "stroke-width": (0.7 + str / 100 * 1.6).toFixed(2),
+        "stroke-width": e.bw.toFixed(2),
         "stroke-dasharray": hasCite ? "0" : "3 3",
-        "opacity": (0.42 + str / 100 * 0.5).toFixed(2)
+        "opacity": e.bop.toFixed(2)
       }, gEdge);
     });
 
@@ -205,6 +214,12 @@
       var r = 3.4 + (n.degree || 0) * 0.95;
       var g = el("g", { "class": "gn" }, gNode);
       n.elG = g;
+      /* 中心那篇外套一个细环，一眼看出是「本篇」，不是普通邻居 */
+      n.elHalo = el("circle", { r: (r * 2.1).toFixed(2) }, g);
+      n.elHalo.style.fill = "none";
+      n.elHalo.style.stroke = domainColor[n.domain] || "#888";
+      n.elHalo.style.strokeWidth = "1.6";
+      n.elHalo.style.opacity = 0;
       n.elC = el("circle", { r: r.toFixed(2) }, g);
       n.elC.style.fill = domainColor[n.domain] || "#888";
       n.elT = el("text", { "text-anchor": "middle" }, g);
@@ -248,6 +263,7 @@
       var near = focus ? isNear(focus, n.id) : false;
       n.elG.classList.toggle("sel", selId === n.id);
       n.elG.classList.toggle("dim", !!(focus && !hot && !near));
+      if (n.elHalo) n.elHalo.style.opacity = (selId === n.id ? 0.5 : 0);
     });
     edges.forEach(function (e) {
       var a = byId[e.source], b = byId[e.target];
@@ -344,9 +360,9 @@
     if (!c) return;
     var cx = W / 2, cy = H / 2;
     /* 环形的长宽比跟着画布走：宽屏拉横，手机这种接近方的画布就摆成圆的 */
-    var rad = Math.min(W * 0.43, H * 0.62);
+    var rad = Math.min(W * 0.40, H * 0.70);
     var rx = rad;
-    var ry = rad / Math.max(0.82, Math.min(2.2, (W / H) * 0.95));
+    var ry = rad / Math.max(0.80, Math.min(2.25, (W / H) * 1.10));
     c.x = cx; c.y = cy; c.vx = 0; c.vy = 0; c.fixed = false;
     var seen = {};
     seen[id] = 1;
@@ -402,7 +418,12 @@
     });
     edges.forEach(function (e) {
       e.hidden = !!(keep && (!keep[e.source] || !keep[e.target]));
-      if (e.el) e.el.style.display = e.hidden ? "none" : "";
+      if (e.el) {
+        e.el.style.display = e.hidden ? "none" : "";
+        /* 局部只剩几步，线细就看不清走向；放大后线条跟着实一点 */
+        e.el.style.strokeWidth = localMode && e.bw ? (e.bw * 1.45).toFixed(2) + "px" : "";
+        e.el.style.opacity = localMode && e.bop ? Math.min(1, e.bop + 0.14).toFixed(2) : "";
+      }
     });
     if (relayout !== false) {
       if (keep) {
@@ -560,7 +581,11 @@
     var rto;
     window.addEventListener("resize", function () {
       clearTimeout(rto);
-      rto = setTimeout(function () { measure(); fitView(); paint(); }, 180);
+      rto = setTimeout(function () {
+        /* 宽窄变了，篇名截几个字也要跟着变，不然手机上仍按桌面长度排 */
+        nodes.forEach(function (n) { if (n.elT) n.elT.textContent = short(n.title); });
+        measure(); fitView(); paint();
+      }, 180);
     });
   }
 
