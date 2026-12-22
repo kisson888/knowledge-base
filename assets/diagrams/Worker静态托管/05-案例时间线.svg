@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="322" viewBox="0 0 780 322" font-family="-apple-system,BlinkMacSystemFont,PingFang SC,Noto Sans CJK SC,sans-serif"><rect width="780" height="322" fill="#fdfcf9"/><text x="28" y="30" font-size="13" fill="#6b6660">2026-12-17 那次部署：前三步都在给错误的选择打补丁</text>
+<line x1="60" y1="150" x2="716" y2="150" stroke="#c9c2b6" stroke-width="1.4"/><path d="M716 150 l-9 -4.5 v9 z" fill="#c9c2b6"/>
+<g text-anchor="middle">
+<circle cx="90" cy="150" r="6" fill="#b06a3b"/><text x="90" y="86" font-size="12" fill="#2f5540" font-weight="600">① 建 Worker</text><text x="90" y="104" font-size="10.5" fill="#6b6660">部署命令填 deploy</text><text x="90" y="178" font-size="11" fill="#b06a3b">构建失败</text><text x="90" y="195" font-size="11" fill="#b06a3b">检测不到目录</text>
+<circle cx="225" cy="150" r="6" fill="#b06a3b"/><text x="225" y="86" font-size="12" fill="#2f5540" font-weight="600">② 改 Workers Builds</text><text x="225" y="104" font-size="10.5" fill="#6b6660">表单要两个命令</text><text x="225" y="178" font-size="11" fill="#b06a3b">填 exit 0</text><text x="225" y="195" font-size="11" fill="#b06a3b">页面能开</text>
+<circle cx="372" cy="150" r="6" fill="#b06a3b"/><text x="372" y="86" font-size="12" fill="#2f5540" font-weight="600">③ 开子域</text><text x="372" y="104" font-size="10.5" fill="#6b6660">workers.dev</text><text x="372" y="178" font-size="11" fill="#b06a3b">开关是关的</text><text x="372" y="195" font-size="11" fill="#b06a3b">地址打不开</text>
+<circle cx="512" cy="150" r="7" fill="#2f5540"/><text x="512" y="86" font-size="12" fill="#2f5540" font-weight="600">④ 删 Worker</text><text x="512" y="104" font-size="10.5" fill="#6b6660">改走 Pages</text><text x="512" y="178" font-size="11" fill="#2f5540">三个空一填</text><text x="512" y="195" font-size="11" fill="#2f5540">一次成功</text>
+<circle cx="652" cy="150" r="7" fill="#2f5540"/><text x="652" y="86" font-size="12" fill="#2f5540" font-weight="600">⑤ 开备用线</text><text x="652" y="104" font-size="10.5" fill="#6b6660">GitHub Pages</text><text x="652" y="178" font-size="11" fill="#2f5540">改 BASE</text><text x="652" y="195" font-size="11" fill="#2f5540">两条都通</text>
+</g>
+<line x1="60" y1="130" x2="404" y2="130" stroke="#b06a3b" stroke-width="1" stroke-dasharray="3 4" opacity="0.8"/><text x="232" y="124" font-size="10.5" fill="#b06a3b" text-anchor="middle">绕路三段</text>
+<line x1="30" y1="240" x2="750" y2="240" stroke="#d8d2c8"/>
+<text x="30" y="264" font-size="12.5" fill="#2f5540">读法：横轴是先后顺序，不是真实时长。①到③共三轮，④只用了一次配置。</text>
+<text x="30" y="286" font-size="11.5" fill="#9a938a">数据：本站《双线路部署》记录的部署日志与构建表单，2026-12-17。</text>
+<text x="30" y="306" font-size="11.5" fill="#9a938a">补记：②当时表单确为必填；2026-12 复核官方文档，部署命令已改为默认生成。</text></svg>
