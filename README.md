@@ -11,15 +11,23 @@
 ## 结构
 
 ```
-index.html        站点外壳（顶栏、搜索、路由）
-graph.html        关系图（书架 + 弧线）
-kb/               正文，<领域>/<章>/<篇名>.md
-tools/            索引与关系图生成脚本
-actions/          GitHub Actions 工作流
+index.html        站点外壳（顶栏、搜索框、页脚）
+assets/site.css   基础样式
+assets/site.js    路由、渲染、检索、目录
+assets/site-ui.js 品牌文案与首页版式
+assets/home.css   首页头图与双栏
+assets/reader.js  听读（浏览器语音合成，无后端）
+manifest.json     索引，脚本生成，勿手改
+plan.md           知识树与进度
+kb/               正文，按 领域/章/篇 三层，目录不带序号
+tools/            索引脚本
 ```
 
-## 约定
+## 日常
 
-- 目录与文件名不带序号，顺序由各层 `_index.md` 的 `order` 字段控制。
-- 每篇首页写一句话结论，文末挂关联文档与来源。
-- 推文后工作流自动重建 `manifest.json` 与 `graph.json`。
+```bash
+python3 tools/generate-manifest.py     # 重建索引，和正文一起提交
+```
+
+目录顺序由各层 `_index.md` 的 `order` 字段控制，不靠目录名。
+改样式后记得把 `index.html` 里的 `?v=N` 加一，否则会被 Cloudflare 边缘缓存挡住。
