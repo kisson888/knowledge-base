@@ -2,7 +2,7 @@
  "generated": "2026-12-23 15:19",
  "stats": {
   "domains": 7,
-  "chapters": 22,
+  "chapters": 23,
   "docs": 18,
   "done": 18,
   "draft": 0,
@@ -471,6 +471,12 @@
      "name": "线性代数",
      "dir": "线性代数",
      "order": 5.0,
+     "docs": []
+    },
+    {
+     "name": "误差与概率",
+     "dir": "误差与概率",
+     "order": 6.0,
      "docs": []
     }
    ]
