@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22 23:50",
+ "generated": "2026-12-23 00:29",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -97,7 +97,7 @@
     "系列导读"
    ],
    "updated": "2026-12-18",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "kb/饮食与菜系/中国菜系与滇菜/宣威火腿：从鲜腿到五项指标.md",
@@ -145,7 +145,7 @@
     "适用域"
    ],
    "updated": "2026-12-20",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
@@ -226,6 +226,21 @@
    ],
    "updated": "2026-12-22",
    "degree": 5
+  },
+  {
+   "id": "kb/地球地理/地球的量与形/地球到底是个什么形状.md",
+   "title": "地球到底是个什么形状",
+   "domain": "地球地理",
+   "chapter": "地球的量与形",
+   "order": 9999.0,
+   "tags": [
+    "高程基准",
+    "大地水准面",
+    "坐标系",
+    "测量"
+   ],
+   "updated": "2026-12-23",
+   "degree": 2
   }
  ],
  "edges": [
@@ -386,8 +401,8 @@
     "cite",
     "term"
    ],
-   "total": 4.28,
-   "strength": 71,
+   "total": 4.3,
+   "strength": 72,
    "cite_from": [
     "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md"
    ],
@@ -404,7 +419,7 @@
     "term"
    ],
    "total": 4.23,
-   "strength": 70,
+   "strength": 71,
    "cite_from": [
     "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md"
    ],
@@ -420,13 +435,45 @@
     "cite",
     "term"
    ],
-   "total": 4.17,
-   "strength": 69,
+   "total": 4.18,
+   "strength": 70,
    "cite_from": [
     "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md"
    ],
    "cite_to": [
     "kb/饮食与菜系/中国菜系与滇菜/酸笋与乳酸发酵：中段的风险.md"
+   ]
+  },
+  {
+   "source": "kb/地球地理/地球的量与形/地球到底是个什么形状.md",
+   "target": "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md",
+   "types": [
+    "cite",
+    "term"
+   ],
+   "total": 3.72,
+   "strength": 62,
+   "cite_from": [
+    "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
+   ],
+   "cite_to": [
+    "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md"
+   ]
+  },
+  {
+   "source": "kb/地球地理/地球的量与形/地球到底是个什么形状.md",
+   "target": "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md",
+   "types": [
+    "cite",
+    "term"
+   ],
+   "total": 3.68,
+   "strength": 61,
+   "cite_from": [
+    "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
+   ],
+   "cite_to": [
+    "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md"
    ]
   },
   {
@@ -447,7 +494,7 @@
     "term"
    ],
    "total": 3.03,
-   "strength": 50
+   "strength": 51
   },
   {
    "source": "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md",
@@ -457,7 +504,7 @@
     "term"
    ],
    "total": 3.03,
-   "strength": 50
+   "strength": 51
   },
   {
    "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
@@ -601,7 +648,7 @@
    "types": [
     "term"
    ],
-   "total": 1.31,
+   "total": 1.3,
    "strength": 22
   },
   {
@@ -610,7 +657,7 @@
    "types": [
     "term"
    ],
-   "total": 1.31,
+   "total": 1.3,
    "strength": 22
   },
   {
@@ -619,7 +666,7 @@
    "types": [
     "term"
    ],
-   "total": 1.3,
+   "total": 1.29,
    "strength": 22
   },
   {
@@ -628,7 +675,7 @@
    "types": [
     "term"
    ],
-   "total": 1.3,
+   "total": 1.29,
    "strength": 22
   },
   {
@@ -638,7 +685,7 @@
     "term"
    ],
    "total": 1.29,
-   "strength": 22
+   "strength": 21
   },
   {
    "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
@@ -647,7 +694,7 @@
     "term"
    ],
    "total": 1.29,
-   "strength": 22
+   "strength": 21
   }
  ]
 }
