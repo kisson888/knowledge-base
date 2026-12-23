@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 14:22",
+ "generated": "2026-12-23 14:23",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -50,7 +50,7 @@
     "静态站"
    ],
    "updated": "2026-12-17",
-   "degree": 4
+   "degree": 5
   },
   {
    "id": "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md",
@@ -65,7 +65,22 @@
     "基准路径"
    ],
    "updated": "2026-12-18",
-   "degree": 4
+   "degree": 5
+  },
+  {
+   "id": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "title": "索引自动重建",
+   "domain": "云服务与部署",
+   "chapter": "双线路发布",
+   "order": 9999.0,
+   "tags": [
+    "工作流",
+    "索引",
+    "自动构建",
+    "派生数据"
+   ],
+   "updated": "2026-12-23",
+   "degree": 5
   },
   {
    "id": "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md",
@@ -145,7 +160,7 @@
     "适用域"
    ],
    "updated": "2026-12-20",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
@@ -392,6 +407,23 @@
    ]
   },
   {
+   "source": "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md",
+   "target": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "types": [
+    "cite",
+    "series",
+    "term"
+   ],
+   "total": 5.51,
+   "strength": 92,
+   "cite_from": [
+    "kb/云服务与部署/双线路发布/索引自动重建.md"
+   ],
+   "cite_to": [
+    "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md"
+   ]
+  },
+  {
    "source": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
    "target": "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md",
    "types": [
@@ -409,6 +441,40 @@
    ]
   },
   {
+   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
+   "target": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "types": [
+    "chapter",
+    "cite",
+    "term"
+   ],
+   "total": 5.08,
+   "strength": 85,
+   "cite_from": [
+    "kb/云服务与部署/双线路发布/索引自动重建.md"
+   ],
+   "cite_to": [
+    "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md"
+   ]
+  },
+  {
+   "source": "kb/云服务与部署/双线路发布/双线路部署.md",
+   "target": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "types": [
+    "chapter",
+    "cite",
+    "term"
+   ],
+   "total": 4.31,
+   "strength": 72,
+   "cite_from": [
+    "kb/云服务与部署/双线路发布/索引自动重建.md"
+   ],
+   "cite_to": [
+    "kb/云服务与部署/双线路发布/双线路部署.md"
+   ]
+  },
+  {
    "source": "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md",
    "target": "kb/饮食与菜系/中国菜系与滇菜/宣威火腿：从鲜腿到五项指标.md",
    "types": [
@@ -416,7 +482,7 @@
     "cite",
     "term"
    ],
-   "total": 4.3,
+   "total": 4.29,
    "strength": 72,
    "cite_from": [
     "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md"
@@ -466,8 +532,8 @@
     "cite",
     "term"
    ],
-   "total": 3.69,
-   "strength": 62,
+   "total": 3.68,
+   "strength": 61,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -482,7 +548,7 @@
     "cite",
     "term"
    ],
-   "total": 3.68,
+   "total": 3.66,
    "strength": 61,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
@@ -508,7 +574,7 @@
     "series",
     "term"
    ],
-   "total": 3.04,
+   "total": 3.05,
    "strength": 51
   },
   {
@@ -518,7 +584,7 @@
     "series",
     "term"
    ],
-   "total": 3.04,
+   "total": 3.05,
    "strength": 51
   },
   {
@@ -618,8 +684,8 @@
     "series",
     "term"
    ],
-   "total": 2.98,
-   "strength": 50
+   "total": 2.96,
+   "strength": 49
   },
   {
    "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
@@ -638,8 +704,8 @@
     "chapter",
     "term"
    ],
-   "total": 1.78,
-   "strength": 30
+   "total": 1.76,
+   "strength": 29
   },
   {
    "source": "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md",
@@ -669,22 +735,13 @@
    "strength": 26
   },
   {
-   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
-   "target": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
-   "types": [
-    "term"
-   ],
-   "total": 1.57,
-   "strength": 26
-  },
-  {
    "source": "kb/中国房地产/制度的起点/分税制：地方政府的钱从哪里来.md",
    "target": "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md",
    "types": [
     "chapter",
     "term"
    ],
-   "total": 1.44,
+   "total": 1.43,
    "strength": 24
   },
   {
@@ -711,7 +768,7 @@
    "types": [
     "term"
    ],
-   "total": 1.29,
+   "total": 1.28,
    "strength": 21
   },
   {
@@ -720,8 +777,26 @@
    "types": [
     "term"
    ],
-   "total": 1.29,
+   "total": 1.28,
    "strength": 21
+  },
+  {
+   "source": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "target": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.22,
+   "strength": 20
+  },
+  {
+   "source": "kb/云服务与部署/双线路发布/索引自动重建.md",
+   "target": "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.21,
+   "strength": 20
   }
  ]
 }
