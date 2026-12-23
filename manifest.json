@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-23 14:25",
+ "generated": "2026-12-23 15:19",
  "stats": {
-  "domains": 6,
-  "chapters": 17,
+  "domains": 7,
+  "chapters": 22,
   "docs": 18,
   "done": 18,
   "draft": 0,
@@ -433,6 +433,43 @@
     {
      "name": "土壤与人口",
      "dir": "土壤与人口",
+     "order": 5.0,
+     "docs": []
+    }
+   ]
+  },
+  {
+   "name": "高等数学",
+   "dir": "高等数学",
+   "order": 7.0,
+   "chapters": [
+    {
+     "name": "极限与连续",
+     "dir": "极限与连续",
+     "order": 1.0,
+     "docs": []
+    },
+    {
+     "name": "导数与变化率",
+     "dir": "导数与变化率",
+     "order": 2.0,
+     "docs": []
+    },
+    {
+     "name": "积分与累积",
+     "dir": "积分与累积",
+     "order": 3.0,
+     "docs": []
+    },
+    {
+     "name": "解析几何与测量坐标",
+     "dir": "解析几何与测量坐标",
+     "order": 4.0,
+     "docs": []
+    },
+    {
+     "name": "线性代数",
+     "dir": "线性代数",
      "order": 5.0,
      "docs": []
     }
