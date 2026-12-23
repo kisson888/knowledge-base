@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400" role="img" aria-label="误差位数">
+  <rect width="780" height="400" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">误差 10⁻ⁿ：每多写一位，差一个数量级</text>
+  <text x="24" y="56" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">横轴：小数位数 n；纵轴：与 1 的差，对数刻度</text>
+  <line x1="130" y1="300" x2="680" y2="300" stroke="#d8d2c8"/>
+  <line x1="130" y1="300" x2="130" y2="80" stroke="#d8d2c8"/>
+  <line x1="130.0" y1="300" x2="130.0" y2="305" stroke="#d8d2c8"/>
+  <text x="130" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1</text>
+  <line x1="186.7" y1="300" x2="186.7" y2="305" stroke="#d8d2c8"/>
+  <text x="187" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2</text>
+  <line x1="243.3" y1="300" x2="243.3" y2="305" stroke="#d8d2c8"/>
+  <text x="243" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">3</text>
+  <line x1="300.0" y1="300" x2="300.0" y2="305" stroke="#d8d2c8"/>
+  <text x="300" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">4</text>
+  <line x1="356.7" y1="300" x2="356.7" y2="305" stroke="#d8d2c8"/>
+  <text x="357" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">5</text>
+  <line x1="413.3" y1="300" x2="413.3" y2="305" stroke="#d8d2c8"/>
+  <text x="413" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">6</text>
+  <line x1="470.0" y1="300" x2="470.0" y2="305" stroke="#d8d2c8"/>
+  <text x="470" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">7</text>
+  <line x1="526.7" y1="300" x2="526.7" y2="305" stroke="#d8d2c8"/>
+  <text x="527" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">8</text>
+  <line x1="583.3" y1="300" x2="583.3" y2="305" stroke="#d8d2c8"/>
+  <text x="583" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">9</text>
+  <line x1="640.0" y1="300" x2="640.0" y2="305" stroke="#d8d2c8"/>
+  <text x="640" y="320" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <line x1="125" y1="300.0" x2="130" y2="300.0" stroke="#d8d2c8"/>
+  <text x="121" y="304.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1</text>
+  <line x1="125" y1="234.0" x2="130" y2="234.0" stroke="#d8d2c8"/>
+  <text x="121" y="238.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10⁻³</text>
+  <line x1="125" y1="168.0" x2="130" y2="168.0" stroke="#d8d2c8"/>
+  <text x="121" y="172.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10⁻⁶</text>
+  <line x1="125" y1="102.0" x2="130" y2="102.0" stroke="#d8d2c8"/>
+  <text x="121" y="106.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10⁻⁹</text>
+  <line x1="125" y1="80.0" x2="130" y2="80.0" stroke="#d8d2c8"/>
+  <text x="121" y="84.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10⁻¹⁰</text>
+  <polyline fill="none" stroke="#2f5540" stroke-width="2.2" points="130.0,278.0 186.7,256.0 243.3,234.0 300.0,212.0 356.7,190.0 413.3,168.0 470.0,146.0 526.7,124.0 583.3,102.0 640.0,80.0"/>
+  <circle cx="130.0" cy="278.0" r="3.4" fill="#b06a3b"/>
+  <circle cx="356.7" cy="190.0" r="3.4" fill="#b06a3b"/>
+  <text x="348.7" y="180.0" font-size="11.5" fill="#b06a3b" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">n=5：10⁻5</text>
+  <circle cx="640.0" cy="80.0" r="3.4" fill="#b06a3b"/>
+  <text x="632.0" y="70.0" font-size="11.5" fill="#b06a3b" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">n=10：10⁻10</text>
+  <text x="676" y="322" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">位数 n</text>
+  <rect x="24" y="330" width="732" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="350" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">按 1 − Sₙ = 10⁻ⁿ 算：n=1 差 0.1，n=10 差 10⁻¹⁰；差值只会变小，不会停在某个正数上。</text>
+  <text x="36" y="368" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：对数纵轴上是条直线，每多一位少一个数量级——降得快，但没有终点。</text>
+</svg>
