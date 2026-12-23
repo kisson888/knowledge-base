@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 392" width="780" height="392" role="img" aria-label="一度经线长度随纬度的收缩">
+  <rect width="780" height="392" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">一度经线的长度：赤道 111.3 公里，60° 只剩 55.8 公里</text>
+  <line x1="150" y1="300" x2="700" y2="300" stroke="#d8d2c8"/>
+  <line x1="150.0" y1="300" x2="150.0" y2="306" stroke="#d8d2c8"/>
+  <text x="150" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0</text>
+  <line x1="241.7" y1="300" x2="241.7" y2="306" stroke="#d8d2c8"/>
+  <text x="242" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <line x1="333.3" y1="300" x2="333.3" y2="306" stroke="#d8d2c8"/>
+  <text x="333" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">20</text>
+  <line x1="425.0" y1="300" x2="425.0" y2="306" stroke="#d8d2c8"/>
+  <text x="425" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">30</text>
+  <line x1="516.7" y1="300" x2="516.7" y2="306" stroke="#d8d2c8"/>
+  <text x="517" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">40</text>
+  <line x1="608.3" y1="300" x2="608.3" y2="306" stroke="#d8d2c8"/>
+  <text x="608" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">50</text>
+  <line x1="700.0" y1="300" x2="700.0" y2="306" stroke="#d8d2c8"/>
+  <text x="700" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">60</text>
+  <text x="700" y="320" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">纬度，度</text>
+  <line x1="150" y1="80" x2="150" y2="300" stroke="#d8d2c8"/>
+  <line x1="144" y1="96.9" x2="150" y2="96.9" stroke="#d8d2c8"/>
+  <text x="140" y="101" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">110</text>
+  <line x1="144" y1="164.6" x2="150" y2="164.6" stroke="#d8d2c8"/>
+  <text x="140" y="169" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">90</text>
+  <line x1="144" y1="232.3" x2="150" y2="232.3" stroke="#d8d2c8"/>
+  <text x="140" y="236" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">70</text>
+  <line x1="144" y1="300.0" x2="150" y2="300.0" stroke="#d8d2c8"/>
+  <text x="140" y="304" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">50</text>
+  <polyline fill="none" stroke="#2f5540" stroke-width="2.2" points="150.0,92.5 241.7,98.1 333.3,115.0 362.0,122.6 425.0,142.7 516.7,180.2 608.3,226.6 700.0,280.4"/>
+  <circle cx="150.0" cy="92.5" r="3.2" fill="#b06a3b"/>
+  <circle cx="241.7" cy="98.1" r="3.2" fill="#b06a3b"/>
+  <circle cx="333.3" cy="115.0" r="3.2" fill="#b06a3b"/>
+  <circle cx="362.0" cy="122.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="425.0" cy="142.7" r="3.2" fill="#b06a3b"/>
+  <circle cx="516.7" cy="180.2" r="3.2" fill="#b06a3b"/>
+  <circle cx="608.3" cy="226.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="700.0" cy="280.4" r="3.2" fill="#b06a3b"/>
+  <text x="370.0" y="112.6" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">广州 23.1°：102.4</text>
+  <text x="694.0" y="302.4" font-size="11.5" fill="#b06a3b" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">60°：55.8</text>
+  <text x="690" y="74" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">公里/度</text>
+  <rect x="24" y="324" width="732" height="50" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="344" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">曲线按 CGCS2000 椭球逐点算，不是直线；前 20° 只掉 6.7 公里，后 20° 掉 29.5 公里。</text>
+  <text x="36" y="362" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：越往北，东西方向“一度”越不值钱，用同一个数折算距离会系统性偏大。</text>
+</svg>
