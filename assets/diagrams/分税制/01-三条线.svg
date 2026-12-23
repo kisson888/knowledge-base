@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 396" width="780" height="396" role="img" aria-label="一笔税款的三个去向">
+  <rect width="780" height="396" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">一笔税款的三个去向：中央与地方怎么分</text>
+  <text x="30" y="60" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">缴款</text>
+  <text x="210" y="60" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">税种 / 款项</text>
+  <text x="400" y="60" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">分配结果</text>
+  <rect x="24" y="70" width="140" height="136" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="94" y="130" font-size="13" fill="#2f5540" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">企业缴税</text>
+  <text x="94" y="150" font-size="11.5" fill="#6b6660" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">按税种分</text>
+  <rect x="205" y="70" width="160" height="48" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="217" y="91" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">消费税</text>
+  <text x="217" y="108" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">国发〔1993〕85 号</text>
+  <rect x="390" y="70" width="360" height="48" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="99" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中央 100%｜地方 —</text>
+  <rect x="205" y="132" width="160" height="48" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="217" y="153" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">增值税</text>
+  <text x="217" y="170" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">国发〔2016〕26 号</text>
+  <rect x="390" y="132" width="360" height="48" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="161" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中央 50%｜地方 50%</text>
+  <rect x="205" y="194" width="160" height="48" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="217" y="215" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">企业所得税</text>
+  <text x="217" y="232" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">国发〔2001〕37 号</text>
+  <rect x="390" y="194" width="360" height="48" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="223" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中央 60%｜地方 40%</text>
+  <rect x="24" y="256" width="140" height="48" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="94" y="285" font-size="13" fill="#2f5540" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">购地款</text>
+  <rect x="205" y="256" width="160" height="48" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="217" y="277" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">土地出让收入</text>
+  <text x="217" y="294" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">政府性基金，不是税</text>
+  <rect x="390" y="256" width="360" height="48" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="285" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">地方 100%（记另一本账）</text>
+  <line x1="164" y1="94" x2="200" y2="94" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="164" y1="156" x2="200" y2="156" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="164" y1="218" x2="200" y2="218" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="164" y1="280" x2="200" y2="280" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="24" y="324" width="732" height="56" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="344" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中间那道回来：中央收走的部分，按 1993 年基数返还，再按 1:0.3 递增；另有转移支付按因素分配。</text>
+  <text x="36" y="362" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">所谓“分税”，分的是税种与比例，不是一次性拿走全部增量。</text>
+</svg>

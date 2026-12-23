@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 404" width="780" height="404" role="img" aria-label="2024 年地方一般公共预算收支缺口">
+  <rect width="780" height="404" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2024 年地方一般公共预算：收入、补助与支出</text>
+  <line x1="150" y1="310" x2="720" y2="310" stroke="#d8d2c8"/>
+  <line x1="150.0" y1="310" x2="150.0" y2="316" stroke="#d8d2c8"/>
+  <text x="150" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0</text>
+  <line x1="259.6" y1="310" x2="259.6" y2="316" stroke="#d8d2c8"/>
+  <text x="260" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">5</text>
+  <line x1="369.2" y1="310" x2="369.2" y2="316" stroke="#d8d2c8"/>
+  <text x="369" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <line x1="478.8" y1="310" x2="478.8" y2="316" stroke="#d8d2c8"/>
+  <text x="479" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">15</text>
+  <line x1="588.5" y1="310" x2="588.5" y2="316" stroke="#d8d2c8"/>
+  <text x="588" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">20</text>
+  <line x1="698.1" y1="310" x2="698.1" y2="316" stroke="#d8d2c8"/>
+  <text x="698" y="332" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">25</text>
+  <text x="720" y="64" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">单位：万亿元</text>
+  <text x="140" y="112" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">地方本级收入</text>
+  <rect x="150" y="90" width="261.5" height="30" fill="#2f5540" opacity="0.85" rx="2"/>
+  <text x="419.5" y="111" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">11.93</text>
+  <text x="140" y="172" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中央转移支付</text>
+  <rect x="150" y="150" width="220.1" height="30" fill="#b06a3b" opacity="0.85" rx="2"/>
+  <text x="378.1" y="171" font-size="12.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10.04</text>
+  <text x="140" y="232" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">地方一般公共预算支出</text>
+  <rect x="150" y="210" width="534.7" height="30" fill="#2f5540" opacity="0.85" rx="2"/>
+  <text x="692.7" y="231" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">24.39</text>
+  <text x="140" y="292" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">收支缺口</text>
+  <rect x="150" y="270" width="53.1" height="30" fill="#b06a3b" opacity="0.85" rx="2"/>
+  <text x="211.1" y="291" font-size="12.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2.42</text>
+  <rect x="24" y="336" width="732" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="356" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">缺口 = 支出 24.39 − 本级收入 11.93 − 转移支付 10.04 ≈ 2.42，占地方支出 9.9%。</text>
+  <text x="36" y="374" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">口径：2024 年全国决算，地方支出＝全国 28.46 万亿减中央本级 4.07 万亿；土地出让不在此账内。</text>
+</svg>
