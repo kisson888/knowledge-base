@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 412" width="780" height="412" role="img" aria-label="小数位数对应的地面距离">
+  <rect width="780" height="412" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">小数位数写到几位，等于把精度说到多少米</text>
+  <line x1="130" y1="290" x2="720" y2="290" stroke="#d8d2c8"/>
+  <line x1="130.0" y1="290" x2="130.0" y2="296" stroke="#d8d2c8"/>
+  <text x="130" y="312" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.01</text>
+  <line x1="277.5" y1="290" x2="277.5" y2="296" stroke="#d8d2c8"/>
+  <text x="278" y="312" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.1</text>
+  <line x1="425.0" y1="290" x2="425.0" y2="296" stroke="#d8d2c8"/>
+  <text x="425" y="312" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1</text>
+  <line x1="572.5" y1="290" x2="572.5" y2="296" stroke="#d8d2c8"/>
+  <text x="572" y="312" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <line x1="720.0" y1="290" x2="720.0" y2="296" stroke="#d8d2c8"/>
+  <text x="720" y="312" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">100</text>
+  <text x="720" y="336" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">地面距离，米（对数刻度）</text>
+  <text x="120" y="92" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">四位小数 0.0001°</text>
+  <rect x="130" y="70" width="444.0" height="28" fill="#2f5540" opacity="0.85" rx="2"/>
+  <text x="582.0" y="90" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10.240 米</text>
+  <text x="120" y="140" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">五位小数 0.00001°</text>
+  <rect x="130" y="118" width="296.5" height="28" fill="#2f5540" opacity="0.85" rx="2"/>
+  <text x="434.5" y="138" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1.024 米</text>
+  <text x="120" y="188" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">六位小数 0.000001°</text>
+  <rect x="130" y="166" width="149.0" height="28" fill="#b06a3b" opacity="0.85" rx="2"/>
+  <text x="287.0" y="186" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.102 米</text>
+  <text x="120" y="236" font-size="12" fill="#6b6660" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">七位小数 0.0000001°</text>
+  <rect x="130" y="214" width="1.5" height="28" fill="#b06a3b" opacity="0.85" rx="2"/>
+  <text x="139.5" y="234" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.010 米</text>
+  <rect x="24" y="348" width="732" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="368" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">纬度方向按 23° 处一度 110.75 公里折算；对数刻度只为把 10 米与 1 厘米放进同一张图。</text>
+  <text x="36" y="386" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：每多写一位，精度提高十倍；六位刚到十厘米，七位才进厘米。</text>
+</svg>
