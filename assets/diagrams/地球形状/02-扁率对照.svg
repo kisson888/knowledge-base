@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 352" width="780" height="352" role="img" aria-label="赤道半径与极半径对照">
+  <rect width="780" height="352" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">赤道半径与极半径：差 21.4 公里</text>
+
+  <!-- 轴 -->
+  <line x1="150" y1="250" x2="700" y2="250" stroke="#d8d2c8" stroke-width="1"/>
+  <g font-size="11.5" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" text-anchor="middle">
+    <line x1="150" y1="250" x2="150" y2="256" stroke="#d8d2c8"/><text x="150" y="272">6300</text>
+    <line x1="278" y1="250" x2="278" y2="256" stroke="#d8d2c8"/><text x="278" y="272">6320</text>
+    <line x1="405" y1="250" x2="405" y2="256" stroke="#d8d2c8"/><text x="405" y="272">6340</text>
+    <line x1="533" y1="250" x2="533" y2="256" stroke="#d8d2c8"/><text x="533" y="272">6360</text>
+    <line x1="660" y1="250" x2="660" y2="256" stroke="#d8d2c8"/><text x="660" y="272">6380</text>
+  </g>
+  <text x="700" y="290" font-size="11.5" fill="#9a938a" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">半径，单位 km（轴从 6300 起）</text>
+
+  <!-- 赤道半径 6378.137 -->
+  <text x="140" y="86" font-size="13" fill="#2f5540" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">赤道半径 a</text>
+  <rect x="150" y="68" width="498" height="26" fill="#2f5540" rx="2"/>
+  <text x="658" y="86" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">6378.137</text>
+
+  <!-- 极半径 6356.752 -->
+  <text x="140" y="140" font-size="13" fill="#b06a3b" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">极半径 b</text>
+  <rect x="150" y="122" width="362" height="26" fill="#b06a3b" rx="2"/>
+  <text x="522" y="140" font-size="12.5" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">6356.752</text>
+
+  <!-- 差值标注 -->
+  <line x1="512" y1="156" x2="512" y2="176" stroke="#6b6660" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="648" y1="156" x2="648" y2="176" stroke="#6b6660" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="512" y1="168" x2="648" y2="168" stroke="#6b6660" stroke-width="1.4"/>
+  <text x="580" y="200" font-size="13" fill="#6b6660" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">差 21.385 km，占半径 0.335%</text>
+
+  <!-- 读法 -->
+  <rect x="24" y="296" width="732" height="40" fill="#f4f1ea" rx="3"/>
+  <text x="36" y="312" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：地球不是正球，赤道比南北极各鼓出约 10.7 公里；1/298.257 的扁率就是这 0.335% 的另一种写法。</text>
+  <text x="36" y="330" font-size="11.5" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">数据：WGS 84 椭球定义参数 a=6378137.0 m、1/f=298.257223563，b 由 a(1−f) 算得，NGA。</text>
+</svg>

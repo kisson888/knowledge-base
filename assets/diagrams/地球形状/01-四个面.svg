@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 336" width="780" height="336" role="img" aria-label="四个高程面与三条高程的关系">
+  <rect width="780" height="336" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">同一块地上，四个面，三种高</text>
+
+  <!-- 地形面 -->
+  <polyline points="40,150 80,120 120,138 160,96 200,110 240,70 280,104 320,84 360,120 400,100 440,132 480,112 520,140 560,126"
+            fill="none" stroke="#2f5540" stroke-width="2"/>
+  <!-- 大地水准面 -->
+  <path d="M40 190 Q 110 184 180 190 T 320 190 T 460 190 T 560 188" fill="none" stroke="#b06a3b" stroke-width="1.8" stroke-dasharray="7 5"/>
+  <!-- 似大地水准面 -->
+  <path d="M40 197 Q 110 192 180 197 T 320 197 T 460 197 T 560 195" fill="none" stroke="#6b6660" stroke-width="1.6" stroke-dasharray="2 4"/>
+  <!-- 参考椭球面 -->
+  <path d="M40 238 Q 300 214 560 238" fill="none" stroke="#9a938a" stroke-width="1.6"/>
+
+  <!-- 竖向标注 -->
+  <line x1="596" y1="70" x2="596" y2="246" stroke="#d8d2c8" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="588" y1="112" x2="604" y2="112" stroke="#2f5540" stroke-width="1.2"/>
+  <line x1="588" y1="244" x2="604" y2="244" stroke="#9a938a" stroke-width="1.2"/>
+  <text x="612" y="96" font-size="13" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">h 大地高</text>
+  <text x="612" y="112" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">椭球面 → 地面</text>
+  <text x="612" y="252" font-size="13" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">参考椭球面（几何约定）</text>
+
+  <!-- 图例 -->
+  <g font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" fill="#6b6660">
+    <line x1="40" y1="290" x2="72" y2="290" stroke="#2f5540" stroke-width="2"/>
+    <text x="80" y="294">地形面（脚踩到的）</text>
+    <line x1="230" y1="290" x2="262" y2="290" stroke="#b06a3b" stroke-width="1.8" stroke-dasharray="7 5"/>
+    <text x="270" y="294">大地水准面（正高的零面）</text>
+    <line x1="480" y1="290" x2="512" y2="290" stroke="#6b6660" stroke-width="1.6" stroke-dasharray="2 4"/>
+    <text x="520" y="294">似大地水准面</text>
+  </g>
+  <text x="40" y="318" font-size="12" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">示意图，竖向已放大；椭球面与大地水准面的间距在我国东部为 -10 至 +14 米量级</text>
+</svg>
