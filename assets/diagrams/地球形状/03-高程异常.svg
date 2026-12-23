@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 356" width="780" height="356" role="img" aria-label="我国东部与西南地区高程异常取值区间">
+  <rect width="780" height="356" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">高程异常：东部 ±14 米，西南到 −42 米</text>
+
+  <!-- 轴 -->
+  <line x1="170" y1="232" x2="720" y2="232" stroke="#d8d2c8" stroke-width="1"/>
+  <g font-size="11.5" fill="#9a938a" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <line x1="170" y1="232" x2="170" y2="238" stroke="#d8d2c8"/><text x="170" y="254">−45</text>
+    <line x1="212.3" y1="232" x2="212.3" y2="238" stroke="#d8d2c8"/><text x="212.3" y="254">−40</text>
+    <line x1="296.9" y1="232" x2="296.9" y2="238" stroke="#d8d2c8"/><text x="296.9" y="254">−30</text>
+    <line x1="381.5" y1="232" x2="381.5" y2="238" stroke="#d8d2c8"/><text x="381.5" y="254">−20</text>
+    <line x1="466.2" y1="232" x2="466.2" y2="238" stroke="#d8d2c8"/><text x="466.2" y="254">−10</text>
+    <line x1="550.8" y1="232" x2="550.8" y2="238" stroke="#d8d2c8"/><text x="550.8" y="254">0</text>
+    <line x1="635.4" y1="232" x2="635.4" y2="238" stroke="#d8d2c8"/><text x="635.4" y="254">+10</text>
+    <line x1="720" y1="232" x2="720" y2="238" stroke="#d8d2c8"/><text x="720" y="254">+20</text>
+  </g>
+  <text x="720" y="272" font-size="11.5" fill="#9a938a" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">高程异常 ζ，单位 m</text>
+
+  <!-- 东部 -->
+  <text x="160" y="92" font-size="13" fill="#2f5540" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">东部地区</text>
+  <line x1="461" y1="86" x2="673" y2="86" stroke="#2f5540" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="569" cy="86" r="5" fill="#b06a3b"/>
+  <text x="683" y="80" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">−10.6 ~ +14.5</text>
+  <text x="683" y="96" font-size="11.5" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">均值 +2.2</text>
+
+  <!-- 西南 -->
+  <text x="160" y="152" font-size="13" fill="#2f5540" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">西南地区</text>
+  <line x1="193" y1="146" x2="391" y2="146" stroke="#2f5540" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="294" cy="146" r="5" fill="#b06a3b"/>
+  <text x="401" y="140" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">−42.3 ~ −18.9</text>
+  <text x="401" y="156" font-size="11.5" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">均值 −30.4</text>
+
+  <!-- 读法 -->
+  <rect x="24" y="288" width="732" height="52" fill="#f4f1ea" rx="3"/>
+  <text x="36" y="306" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：同一片区域里 ζ 能拉开 20 多米，说明它随地形与重力场变，不是全国一个常数；取错一个数，标高就错一层楼。</text>
+  <text x="36" y="326" font-size="11.5" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">数据：区域似大地水准面统计区间与均值，某学位论文 2025 年测算（东、西南分区口径）；单点取值须查所在省的区域模型。</text>
+</svg>

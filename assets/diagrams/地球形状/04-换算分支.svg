@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 424" width="780" height="424" role="img" aria-label="从大地高换成施工标高的判定分支">
+  <rect width="780" height="424" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">从 GNSS 大地高换成图纸标高：四步、两个岔口</text>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+
+  <!-- 步骤 1 -->
+  <rect x="24" y="52" width="200" height="56" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="36" y="76" font-size="13" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">① 读出手上的数是什么</text>
+  <text x="36" y="96" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">GNSS 给 h；图纸给 Hγ（1985 基准）</text>
+
+  <!-- 步骤 2 判定 -->
+  <rect x="270" y="52" width="210" height="56" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.4" rx="4"/>
+  <text x="282" y="76" font-size="13" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">② 有没有本地 ζ 成果</text>
+  <text x="282" y="96" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">省域模型 / 已知点联测值</text>
+
+  <!-- 步骤 3 分支 -->
+  <rect x="270" y="140" width="210" height="52" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="282" y="163" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">有：取本地 ζ，直接换算</text>
+  <text x="282" y="181" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">Hγ = h − ζ</text>
+
+  <rect x="540" y="140" width="216" height="52" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="552" y="163" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">没有：用 EGM2008 / CNGG</text>
+  <text x="552" y="181" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">标“模型值”，精度 0.2 m 级</text>
+
+  <!-- 步骤 4 判定 -->
+  <rect x="270" y="228" width="210" height="56" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.4" rx="4"/>
+  <text x="282" y="252" font-size="13" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">③ 用途要多准</text>
+  <text x="282" y="272" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">踏勘 0.5 m / 施工 2 cm</text>
+
+  <!-- 结果 -->
+  <rect x="24" y="316" width="200" height="52" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="36" y="339" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">可用：选址、踏勘、土方估算</text>
+  <text x="36" y="357" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">注明基准与模型版本</text>
+
+  <rect x="270" y="316" width="210" height="52" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="282" y="339" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">不够：联测水准，≥2 个已知点</text>
+  <text x="282" y="357" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">反算 ζ，再复算闭合差</text>
+
+  <rect x="540" y="316" width="216" height="52" fill="#f4f1ea" stroke="#d8d2c8" rx="4"/>
+  <text x="552" y="339" font-size="12.5" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">④ 落记录</text>
+  <text x="552" y="357" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">基准 + 模型 + 日期，三样齐</text>
+
+  <!-- 连线 -->
+  <g stroke="#9a938a" stroke-width="1.2" fill="none" marker-end="url(#ar)">
+    <line x1="224" y1="80" x2="264" y2="80"/>
+    <line x1="375" y1="108" x2="375" y2="134"/>
+    <line x1="480" y1="80" x2="540" y2="120"/>
+    <line x1="375" y1="192" x2="375" y2="222"/>
+    <line x1="648" y1="192" x2="648" y2="222" stroke-dasharray="4 4"/>
+    <line x1="375" y1="284" x2="180" y2="310"/>
+    <line x1="410" y1="284" x2="410" y2="310"/>
+    <line x1="648" y1="284" x2="648" y2="310"/>
+  </g>
+  <text x="486" y="112" font-size="11" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">无</text>
+  <text x="382" y="164" font-size="11" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">有</text>
+
+  <text x="24" y="404" font-size="11.5" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">注：Hγ 为正常高；h 为大地高；ζ 为高程异常。箭头虚线表示“模型值可直接算，但精度不一定够用途”。</text>
+</svg>

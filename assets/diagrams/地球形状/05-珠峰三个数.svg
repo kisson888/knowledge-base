@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 392" width="780" height="392" role="img" aria-label="珠峰三次公布高程与口径对照">
+  <rect width="780" height="392" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">珠峰三个数：不是山长个儿，是口径不同</text>
+
+  <!-- 轴 -->
+  <line x1="130" y1="300" x2="720" y2="300" stroke="#d8d2c8" stroke-width="1"/>
+  <g font-size="11.5" fill="#9a938a" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+    <line x1="124" y1="300" x2="130" y2="300" stroke="#d8d2c8"/><text x="118" y="304">8840</text>
+    <line x1="124" y1="228" x2="130" y2="228" stroke="#d8d2c8"/><text x="118" y="232">8845</text>
+    <line x1="124" y1="156" x2="130" y2="156" stroke="#d8d2c8"/><text x="118" y="160">8850</text>
+  </g>
+  <text x="118" y="322" font-size="11.5" fill="#9a938a" text-anchor="end" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">海拔高，m</text>
+
+  <!-- 1975 -->
+  <rect x="190" y="183" width="92" height="117" fill="#9a938a" opacity="0.55" rx="2"/>
+  <text x="236" y="171" font-size="13" fill="#2f5540" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">8848.13</text>
+  <text x="236" y="320" font-size="12" fill="#6b6660" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1975 年</text>
+  <text x="236" y="338" font-size="11.5" fill="#9a938a" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">雪面</text>
+
+  <!-- 2005 -->
+  <rect x="352" y="236" width="92" height="64" fill="#b06a3b" opacity="0.75" rx="2"/>
+  <text x="398" y="224" font-size="13" fill="#b06a3b" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">8844.43</text>
+  <text x="398" y="320" font-size="12" fill="#6b6660" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2005 年</text>
+  <text x="398" y="338" font-size="11.5" fill="#9a938a" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">岩面</text>
+
+  <!-- 2020 -->
+  <rect x="514" y="172" width="92" height="128" fill="#2f5540" rx="2"/>
+  <text x="560" y="160" font-size="13" fill="#2f5540" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">8848.86</text>
+  <text x="560" y="320" font-size="12" fill="#6b6660" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2020 年</text>
+  <text x="560" y="338" font-size="11.5" fill="#9a938a" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">雪面</text>
+
+  <!-- 差值说明 -->
+  <text x="660" y="196" font-size="12" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">雪面减岩面</text>
+  <text x="660" y="216" font-size="12.5" fill="#b06a3b" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">≈ 4.43 m</text>
+  <text x="660" y="234" font-size="11" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2020 雪面 8848.86</text>
+  <text x="660" y="250" font-size="11" fill="#9a938a" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">减 2005 岩面 8844.43</text>
+
+  <!-- 读法 -->
+  <rect x="24" y="352" width="732" height="30" fill="#f4f1ea" rx="3"/>
+  <text x="36" y="372" font-size="11.5" fill="#6b6660" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：纵轴从 8840 起，只为放大差异；三个数都对着平均海面量，差别在“量到雪面还是岩面”。</text>
+</svg>
