@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 404" width="780" height="404" role="img" aria-label="三条路线">
+  <rect width="780" height="404" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">同一个结论，三条独立路线</text>
+  <text x="24" y="56" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">三条路的前提不同，走通一条即可；三条都通，说明结论不靠技巧</text>
+  <rect x="24" y="80" width="226" height="186" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="38" y="106" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">① 级数求和</text>
+  <text x="38" y="138" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">S = a/(1−r)</text>
+  <text x="38" y="166" font-size="12.5" fill="#1a1a1a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">= (9/10)/(1−1/10)</text>
+  <text x="38" y="194" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">= 1</text>
+  <text x="38" y="240" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">前提：|r| ＜ 1，级数收敛</text>
+  <rect x="272" y="80" width="226" height="186" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="286" y="106" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">② 代数移项</text>
+  <text x="286" y="138" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">x = 0.999…</text>
+  <text x="286" y="166" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10x − x = 9</text>
+  <text x="286" y="194" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">x = 1</text>
+  <text x="286" y="240" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">前提：收敛才可相减</text>
+  <rect x="520" y="80" width="226" height="186" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="534" y="106" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">③ 区间套</text>
+  <text x="534" y="138" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">设 δ = 1 − 0.999…</text>
+  <text x="534" y="166" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">δ ＜ 10⁻ⁿ（一切 n）</text>
+  <text x="534" y="194" font-size="12.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">δ 只能为 0</text>
+  <text x="534" y="240" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">前提：实数完备，无正数可夹</text>
+  <rect x="24" y="288" width="732" height="68" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="308" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">三条路共用一个前提：实数系完备，无限小数指的是极限，不是「写不完的过程」。</text>
+  <text x="36" y="326" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">缺了这个前提，三条路都退化成直观；直观能说服人，不能用来下定义。</text>
+  <text x="24" y="384" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这三条可以拿去核任何「0.xxx… 等不等于某个分数」的问题。</text>
+</svg>
