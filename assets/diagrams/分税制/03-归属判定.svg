@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 480" width="780" height="480" role="img" aria-label="一笔税款的归属判定">
+  <rect width="780" height="480" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">一笔钱判归属：五步与两个岔口</text>
+  <rect x="90" y="70" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="104" y="92" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">① 看税种</text>
+  <text x="104" y="111" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">对分享比例表：消费税直接判中央</text>
+  <rect x="90" y="140" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="104" y="162" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">② 看缴纳地</text>
+  <text x="104" y="181" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">共享税按缴纳地入库</text>
+  <rect x="90" y="210" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="104" y="232" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">③ 看跨区规则</text>
+  <text x="104" y="251" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">汇总缴库的按三因素分摊</text>
+  <rect x="90" y="280" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="104" y="302" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">④ 看是税还是费</text>
+  <text x="104" y="321" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">一般公共预算 / 政府性基金</text>
+  <rect x="90" y="350" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="104" y="372" font-size="13" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">⑤ 看年度调整</text>
+  <text x="104" y="391" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">返还基数、增量倾斜、临时补助</text>
+  <line x1="240" y1="122" x2="240" y2="136" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="240" y1="192" x2="240" y2="206" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="240" y1="262" x2="240" y2="276" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="240" y1="332" x2="240" y2="346" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="390" y1="166" x2="435" y2="166" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="440" y="140" width="310" height="52" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.4" rx="4"/>
+  <text x="454" y="162" font-size="12.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">跨省集中缴库</text>
+  <text x="454" y="181" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">按营业收入、薪酬、资产三因素分摊</text>
+  <line x1="390" y1="306" x2="435" y2="306" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="440" y="280" width="310" height="52" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.4" rx="4"/>
+  <text x="454" y="302" font-size="12.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">土地出让金</text>
+  <text x="454" y="321" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">只进政府性基金，不能抵税收缺口</text>
+  <rect x="24" y="414" width="732" height="50" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="434" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">岔口在第 2 步与第 4 步：一个决定“记在哪个省”，一个决定“记在哪本账”。</text>
+  <text x="36" y="452" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">两处走错，账都不平，且会误判一个地区的真实财力。</text>
+</svg>

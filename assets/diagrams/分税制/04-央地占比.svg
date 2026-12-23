@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" role="img" aria-label="1993 与 1994 年中央地方收入占比">
+  <rect width="780" height="420" fill="#fdfcf9"/>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">中央财政占比：1993 年 22%，1994 年 55.7%</text>
+  <line x1="150" y1="300" x2="700" y2="300" stroke="#d8d2c8"/>
+  <line x1="150.0" y1="300" x2="150.0" y2="306" stroke="#d8d2c8"/>
+  <text x="150" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0</text>
+  <line x1="260.0" y1="300" x2="260.0" y2="306" stroke="#d8d2c8"/>
+  <text x="260" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">20</text>
+  <line x1="370.0" y1="300" x2="370.0" y2="306" stroke="#d8d2c8"/>
+  <text x="370" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">40</text>
+  <line x1="480.0" y1="300" x2="480.0" y2="306" stroke="#d8d2c8"/>
+  <text x="480" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">60</text>
+  <line x1="590.0" y1="300" x2="590.0" y2="306" stroke="#d8d2c8"/>
+  <text x="590" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">80</text>
+  <line x1="700.0" y1="300" x2="700.0" y2="306" stroke="#d8d2c8"/>
+  <text x="700" y="322" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">100</text>
+  <text x="700" y="48" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">单位：%</text>
+  <rect x="215" y="251.6" width="62" height="48.4" fill="#2f5540" rx="2"/>
+  <rect x="283" y="128.4" width="62" height="171.6" fill="#b06a3b" opacity="0.8" rx="2"/>
+  <text x="246" y="243.6" font-size="12.5" fill="#2f5540" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">22.0</text>
+  <text x="314" y="120.4" font-size="12.5" fill="#b06a3b" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">78.0</text>
+  <text x="280" y="72" font-size="12" fill="#6b6660" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1993 年</text>
+  <rect x="445" y="177.5" width="62" height="122.5" fill="#2f5540" rx="2"/>
+  <rect x="513" y="202.5" width="62" height="97.5" fill="#b06a3b" opacity="0.8" rx="2"/>
+  <text x="476" y="169.5" font-size="12.5" fill="#2f5540" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">55.7</text>
+  <text x="544" y="194.5" font-size="12.5" fill="#b06a3b" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">44.3</text>
+  <text x="510" y="72" font-size="12" fill="#6b6660" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1994 年</text>
+  <text x="560" y="80" font-size="12" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">■ 中央</text>
+  <text x="630" y="80" font-size="12" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">■ 地方</text>
+  <rect x="24" y="356" width="732" height="50" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="376" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1994 年中央占比一年之内跳了 33.7 个百分点，是口径切换，不是经济结构突变。</text>
+  <text x="36" y="394" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">消费税与 75% 增值税自 1994 年起改列中央收入，地方账因此少了一块。</text>
+</svg>
