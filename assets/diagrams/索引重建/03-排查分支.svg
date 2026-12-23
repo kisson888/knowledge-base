@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="780" height="510" role="img" aria-label="索引没更新时的排查顺序">
+  <rect width="780" height="510" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">索引没更新：先看有没有跑，再看跑没跑成</text>
+  <rect x="200" y="60" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="214" y="90" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">索引没更新</text>
+  <rect x="200" y="140" width="300" height="52" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="214" y="170" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">Actions 里有这次运行吗</text>
+  <rect x="200" y="220" width="300" height="52" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="214" y="250" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这次运行成功了吗</text>
+  <rect x="200" y="300" width="300" height="52" fill="#fdfcf9" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="214" y="330" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">拉到的 manifest 是新的吗</text>
+  <rect x="200" y="380" width="300" height="52" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="214" y="410" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">查 Pages 构建队列与缓存</text>
+  <line x1="350" y1="112" x2="350" y2="126" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="350" y1="192" x2="350" y2="206" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="350" y1="272" x2="350" y2="286" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="350" y1="352" x2="350" y2="366" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="500" y1="166" x2="545" y2="166" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="550" y="140" width="205" height="52" fill="#f4f1ea" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="562" y="163" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">没有：paths 没写全</text>
+  <text x="562" y="181" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">或分支写错</text>
+  <line x1="500" y1="246" x2="545" y2="246" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="550" y="220" width="205" height="52" fill="#f4f1ea" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="562" y="243" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">失败：看日志</text>
+  <text x="562" y="261" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">多半是权限或脚本报错</text>
+  <line x1="500" y1="326" x2="545" y2="326" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="550" y="300" width="205" height="52" fill="#f4f1ea" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="562" y="323" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">否：加随机参数重拉</text>
+  <text x="562" y="341" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">清缓存</text>
+  <rect x="24" y="444" width="732" height="50" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="3"/>
+  <text x="36" y="464" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">顺序反了最费时间：先怀疑缓存，往往查半小时才发现工作流根本没跑。</text>
+  <text x="36" y="482" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">工作流列表能直接看到触发提交与结论，先看它。</text>
+</svg>
