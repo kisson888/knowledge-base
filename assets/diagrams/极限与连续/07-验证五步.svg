@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 530" width="780" height="530" role="img" aria-label="验证五步">
+  <rect width="780" height="530" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">验证一个极限：五步，两个出口</text>
+  <text x="24" y="54" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">每步都要留下能回读的式子；第 3 步与第 5 步是最容易松的地方</text>
+  <rect x="210" y="66" width="340" height="58" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="224" y="90" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">① 写差式</text>
+  <text x="224" y="110" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">|f(x) − L| 完整写出来；候选 L 必须先猜对</text>
+  <line x1="380" y1="124" x2="380" y2="136" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="210" y="138" width="340" height="58" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="224" y="162" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">② 拆因子</text>
+  <text x="224" y="182" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">拆成 |x − a| 乘一个别的因子；拆不出就换路</text>
+  <line x1="380" y1="196" x2="380" y2="208" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="210" y="210" width="340" height="58" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="224" y="234" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">③ 卡住有界量</text>
+  <text x="224" y="254" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">先限 δ ≤ 常数，让另一个因子有上界 M</text>
+  <line x1="380" y1="268" x2="380" y2="280" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="210" y="282" width="340" height="58" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="224" y="306" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">④ 由 ε 解 δ</text>
+  <text x="224" y="326" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">取 δ = min(常数, ε/M)；δ 是算的，不是试的</text>
+  <line x1="380" y1="340" x2="380" y2="352" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="210" y="354" width="340" height="58" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="224" y="378" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">⑤ 回读量词</text>
+  <text x="224" y="398" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">任给 ε、存在 δ、0 小于 |x − a|，逐字核</text>
+  <line x1="550" y1="239" x2="640" y2="239" stroke="#b06a3b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="648" y="216" width="108" height="46" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="656" y="235" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">找不到上界</text>
+  <text x="656" y="251" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">→ 换路或转否定</text>
+  <line x1="550" y1="383" x2="640" y2="383" stroke="#b06a3b" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="648" y="360" width="108" height="46" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="656" y="379" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">量词松一处</text>
+  <text x="656" y="395" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">→ 整段作废</text>
+  <line x1="380" y1="412" x2="380" y2="428" stroke="#9a938a" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="210" y="430" width="340" height="40" fill="#fdfcf9" stroke="#2f5540" stroke-width="1.4" rx="4"/>
+  <text x="224" y="455" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">通过：结论是「对任意 ε 都成立」，不是「我试过几个 ε」</text>
+  <rect x="24" y="482" width="732" height="40" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="507" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">两个出口通向两件事：证不出来就换一条路，能举出反例就改写成否定——都不许硬证。</text>
+</svg>

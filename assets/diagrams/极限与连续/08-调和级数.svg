@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 452" width="780" height="452" role="img" aria-label="调和级数">
+  <rect width="780" height="452" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">部分和一直在爬，看着贴近一条曲线，却没有上界</text>
+  <text x="24" y="54" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">横轴 n 按十倍等距（10、100、1000、10000）；纵轴为部分和 Sₙ</text>
+  <line x1="118" y1="330" x2="702" y2="330" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="130" y1="336" x2="130" y2="84" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="130" y1="330" x2="130" y2="335" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="130" y="350" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <line x1="316.7" y1="330" x2="316.7" y2="335" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="316.7" y="350" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">100</text>
+  <line x1="503.3" y1="330" x2="503.3" y2="335" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="503.3" y="350" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1000</text>
+  <line x1="690" y1="330" x2="690" y2="335" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="690" y="350" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10000</text>
+  <line x1="125" y1="330" x2="130" y2="330" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="120" y="334" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2</text>
+  <line x1="125" y1="270" x2="130" y2="270" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="120" y="274" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">4</text>
+  <line x1="125" y1="210" x2="130" y2="210" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="120" y="214" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">6</text>
+  <line x1="125" y1="150" x2="130" y2="150" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="120" y="154" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">8</text>
+  <line x1="125" y1="90" x2="130" y2="90" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="120" y="94" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">10</text>
+  <text x="410" y="364" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">n（对数间隔）</text>
+  <text x="120" y="76" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">Sₙ</text>
+  <polyline fill="none" stroke="#9a938a" stroke-width="1.6" stroke-dasharray="6 4" points="130,303.6 316.7,234.5 503.3,165.4 690,96.4"/>
+  <polyline fill="none" stroke="#b06a3b" stroke-width="2.4" points="130,302.1 316.7,234.4 503.3,165.4 690,96.4"/>
+  <circle cx="130" cy="302.1" r="3.6" fill="#b06a3b"/>
+  <circle cx="316.7" cy="234.4" r="3.6" fill="#b06a3b"/>
+  <circle cx="503.3" cy="165.4" r="3.6" fill="#b06a3b"/>
+  <circle cx="690" cy="96.4" r="3.6" fill="#b06a3b"/>
+  <text x="130" y="288.1" font-size="11.5" fill="#b06a3b" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">S₁₀ = 2.929</text>
+  <text x="515.3" y="187.5" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">S₁₀₀₀ = 7.485</text>
+  <text x="690" y="82.4" font-size="11.5" fill="#b06a3b" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">S₁₀₀₀₀ = 9.788</text>
+  <rect x="152" y="96" width="318" height="54" fill="#fdfcf9" stroke="#b06a3b" stroke-width="1.2" rx="4"/>
+  <text x="166" y="116" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">每十倍 n 只多加约 2.3；想超过 100，</text>
+  <text x="166" y="136" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">按 ln n + 0.5772 估算要 10⁴³ 量级项</text>
+  <rect x="24" y="372" width="732" height="74" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="391" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">虚线是 ln n + 0.5772，与实线 Sₙ 几乎贴着：n = 1000 时实算 7.485，近似值也是 7.485，差 0.0005。</text>
+  <text x="36" y="409" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">差在缩，看着像在追某个数；可这个和没有上界，追的那个数并不存在。</text>
+  <text x="36" y="429" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：斜率越来越平，平不等于停。</text>
+</svg>
