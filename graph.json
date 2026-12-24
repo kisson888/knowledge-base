@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23 15:53",
+ "generated": "2026-12-24 00:06",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -160,7 +160,7 @@
     "适用域"
    ],
    "updated": "2026-12-20",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
@@ -192,7 +192,7 @@
     "退相干"
    ],
    "updated": "2026-12-20",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
@@ -300,7 +300,22 @@
     "十进制表示"
    ],
    "updated": "2026-12-23",
-   "degree": 4
+   "degree": 5
+  },
+  {
+   "id": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "title": "极限不是「越来越接近」",
+   "domain": "高等数学",
+   "chapter": "极限与连续",
+   "order": 9999.0,
+   "tags": [
+    "极限",
+    "量词",
+    "邻域",
+    "级数发散"
+   ],
+   "updated": "2026-12-24",
+   "degree": 5
   }
  ],
  "edges": [
@@ -428,8 +443,8 @@
     "tag",
     "term"
    ],
-   "total": 5.99,
-   "strength": 100,
+   "total": 5.97,
+   "strength": 99,
    "cite_from": [
     "kb/地球地理/地球的量与形/经纬网不是方格纸.md"
    ],
@@ -496,7 +511,7 @@
     "cite",
     "term"
    ],
-   "total": 5.04,
+   "total": 5.02,
    "strength": 84,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -612,8 +627,8 @@
     "cite",
     "term"
    ],
-   "total": 3.64,
-   "strength": 61,
+   "total": 3.62,
+   "strength": 60,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -748,8 +763,19 @@
     "series",
     "term"
    ],
-   "total": 2.91,
-   "strength": 49
+   "total": 2.89,
+   "strength": 48
+  },
+  {
+   "source": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
+   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "types": [
+    "series",
+    "tag",
+    "term"
+   ],
+   "total": 2.87,
+   "strength": 48
   },
   {
    "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
@@ -768,8 +794,8 @@
     "chapter",
     "term"
    ],
-   "total": 1.71,
-   "strength": 29
+   "total": 1.69,
+   "strength": 28
   },
   {
    "source": "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md",
@@ -790,6 +816,42 @@
    "strength": 27
   },
   {
+   "source": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
+   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.6,
+   "strength": 27
+  },
+  {
+   "source": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
+   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.6,
+   "strength": 27
+  },
+  {
+   "source": "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md",
+   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.6,
+   "strength": 27
+  },
+  {
+   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
+   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.57,
+   "strength": 26
+  },
+  {
    "source": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
    "target": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
    "types": [
@@ -801,15 +863,6 @@
   {
    "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
    "target": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
-   "types": [
-    "term"
-   ],
-   "total": 1.57,
-   "strength": 26
-  },
-  {
-   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
-   "target": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
    "types": [
     "term"
    ],
@@ -831,7 +884,7 @@
    "types": [
     "term"
    ],
-   "total": 1.45,
+   "total": 1.44,
    "strength": 24
   },
   {
@@ -858,8 +911,8 @@
    "types": [
     "term"
    ],
-   "total": 1.18,
-   "strength": 20
+   "total": 1.17,
+   "strength": 19
   },
   {
    "source": "kb/云服务与部署/双线路发布/索引自动重建.md",
@@ -867,8 +920,8 @@
    "types": [
     "term"
    ],
-   "total": 1.18,
-   "strength": 20
+   "total": 1.16,
+   "strength": 19
   }
  ]
 }
