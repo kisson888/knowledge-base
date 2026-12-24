@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" role="img" aria-label="误差窗口与邻域">
+  <rect width="780" height="440" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">给定 ε，去找 δ：一条横向的带，一个竖向的窗口</text>
+  <text x="24" y="54" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">f(x) = x² 在 x → 2 处；ε = 0.5，取 δ = 0.1</text>
+  <rect x="130" y="125.4" width="570" height="176.9" fill="#efe9dd" opacity="0.55"/>
+  <line x1="130" y1="125.4" x2="700" y2="125.4" stroke="#b06a3b" stroke-width="1.2"/>
+  <line x1="130" y1="302.3" x2="700" y2="302.3" stroke="#b06a3b" stroke-width="1.2"/>
+  <line x1="225" y1="90" x2="225" y2="320" stroke="#2f5540" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="605" y1="90" x2="605" y2="320" stroke="#2f5540" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="120" y1="320" x2="710" y2="320" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="130" y1="320" x2="130" y2="84" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="225" y1="320" x2="225" y2="325" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="225" y="340" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1.9</text>
+  <line x1="415" y1="320" x2="415" y2="325" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="415" y="340" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2.0</text>
+  <line x1="605" y1="320" x2="605" y2="325" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="605" y="340" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">2.1</text>
+  <line x1="125" y1="302.3" x2="130" y2="302.3" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="116" y="306.3" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">3.5</text>
+  <line x1="125" y1="213.8" x2="130" y2="213.8" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="116" y="217.8" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">4.0</text>
+  <line x1="125" y1="125.4" x2="130" y2="125.4" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="116" y="129.4" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">4.5</text>
+  <polyline fill="none" stroke="#2f5540" stroke-width="2.4" points="130,316 133.6,314.8 137.1,313.6 140.7,312.3 144.3,311.1 147.8,309.9 151.4,308.6 154.9,307.4 158.5,306.2 162.1,304.9 165.6,303.7 169.2,302.4 172.7,301.2 176.3,300 179.9,298.7 183.4,297.5 187,296.2 190.6,295 194.1,293.7 197.7,292.5 201.3,291.2 204.8,290 208.4,288.7 211.9,287.5 215.5,286.2 219.1,284.9 222.6,283.7 226.2,282.4 229.8,281.2 233.3,279.9 236.9,278.6 240.4,277.4 244,276.1 247.6,274.8 251.1,273.6 254.7,272.3 258.2,271 261.8,269.8 265.4,268.5 268.9,267.2 272.5,265.9 276.1,264.7 279.6,263.4 283.2,262.1 286.8,260.8 290.3,259.5 293.9,258.2 297.4,257 301,255.7 304.6,254.4 308.1,253.1 311.7,251.8 315.2,250.5 318.8,249.2 322.4,247.9 325.9,246.6 329.5,245.3 333.1,244 336.6,242.7 340.2,241.4 343.7,240.1 347.3,238.8 350.9,237.5 354.4,236.2 358,234.9 361.6,233.6 365.1,232.3 368.7,231 372.3,229.7 375.8,228.4 379.4,227.1 382.9,225.7 386.5,224.4 390.1,223.1 393.6,221.8 397.2,220.5 400.7,219.1 404.3,217.8 407.9,216.5 411.4,215.2 415,213.8 418.6,212.5 422.1,211.2 425.7,209.9 429.2,208.5 432.8,207.2 436.4,205.9 439.9,204.5 443.5,203.2 447.1,201.9 450.6,200.5 454.2,199.2 457.8,197.8 461.3,196.5 464.9,195.1 468.4,193.8 472,192.5 475.6,191.1 479.1,189.8 482.7,188.4 486.3,187.1 489.8,185.7 493.4,184.4 496.9,183 500.5,181.6 504.1,180.3 507.6,178.9 511.2,177.6 514.7,176.2 518.3,174.8 521.9,173.5 525.4,172.1 529,170.7 532.6,169.4 536.1,168 539.7,166.6 543.2,165.3 546.8,163.9 550.4,162.5 553.9,161.2 557.5,159.8 561.1,158.4 564.6,157 568.2,155.6 571.8,154.3 575.3,152.9 578.9,151.5 582.4,150.1 586,148.7 589.6,147.3 593.1,145.9 596.7,144.6 600.3,143.2 603.8,141.8 607.4,140.4 610.9,139 614.5,137.6 618.1,136.2 621.6,134.8 625.2,133.4 628.7,132 632.3,130.6 635.9,129.2 639.4,127.8 643,126.4 646.6,125 650.1,123.6 653.7,122.2 657.2,120.7 660.8,119.3 664.4,117.9 667.9,116.5 671.5,115.1 675.1,113.7 678.6,112.2 682.2,110.8 685.8,109.4 689.3,108 692.9,106.6 696.4,105.1 700,103.7"/>
+  <circle cx="415" cy="213.8" r="4" fill="#2f5540"/>
+  <text x="425" y="231.8" font-size="12" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">(2, 4)</text>
+  <text x="138" y="117.4" font-size="12" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">ε 上界：4 + 0.5 = 4.5</text>
+  <text x="692" y="281.1" font-size="12" fill="#b06a3b" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">ε 下界：4 − 0.5 = 3.5</text>
+  <text x="225" y="80" font-size="12" fill="#2f5540" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">δ 左界 1.9</text>
+  <text x="605" y="80" font-size="12" fill="#2f5540" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">δ 右界 2.1</text>
+  <rect x="24" y="352" width="732" height="70" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="372" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">窗口宽 0.2（δ = 0.1 两边各开一格）：x = 1.9 时 f = 3.61，x = 2.1 时 f = 4.41，两端都落在 3.5 与 4.5 之间。</text>
+  <text x="36" y="390" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">窗口内曲线整段没出带——这才叫「差小于 ε」，不是某一点差小于 ε。</text>
+  <text x="36" y="410" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：ε 缩一半，δ 跟着缩到 0.05；ε 是别人给的分寸，δ 是你要拿出来回应它的。</text>
+</svg>
