@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 510" width="780" height="510" role="img">
+  <rect width="780" height="510" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">连续、可导、导数连续：四层同心，一层比一层硬</text>
+  <text x="24" y="54" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">往里每走一层，能用的工具更多，能套的函数更少</text>
+  <rect x="64" y="112" width="296" height="300" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <rect x="96" y="152" width="232" height="232" fill="#efe9dd" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <rect x="128" y="192" width="168" height="168" fill="#e6e0d2" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <rect x="160" y="232" width="104" height="104" fill="#dfd6c4" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="72" y="102" font-size="12" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">C⁰ 连续：值不跳</text>
+  <text x="104" y="142" font-size="12" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">可导：差商有极限</text>
+  <text x="136" y="182" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">C¹ 导数也连续</text>
+  <text x="168" y="222" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">C∞ 各阶可导</text>
+  <text x="168" y="284" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">常说的「光滑」</text>
+  <text x="168" y="300" font-size="11" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">多指这一层</text>
+  <text x="392" y="102" font-size="12" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">三个反例，各卡在某一层门口</text>
+  <rect x="392" y="104" width="344" height="88" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="128" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">尖点  |x| 在 0 点</text>
+  <text x="404" y="150" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">连续通过，差商左右恒 1.000 与 −1.000</text>
+  <text x="404" y="172" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">→ 卡在可导这一层</text>
+  <rect x="392" y="214" width="344" height="88" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="238" font-size="12.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">垂直切线  x 的三次方根</text>
+  <text x="404" y="260" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">连续通过，h = 1e-6 时差商 10000</text>
+  <text x="404" y="282" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">→ 卡在可导这一层</text>
+  <rect x="392" y="324" width="344" height="88" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="404" y="348" font-size="12.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">震荡  x² sin(1/x)</text>
+  <text x="404" y="370" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">连续、可导都通过，f′(1/kπ) 在 ±1 跳</text>
+  <text x="404" y="392" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">→ 卡在 C¹ 这一层</text>
+  <rect x="24" y="446" width="732" height="40" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="470" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">带走一句：连续管「走到哪儿」，可导管「以什么方向走过」；方向收敛才有切线。</text>
+</svg>
