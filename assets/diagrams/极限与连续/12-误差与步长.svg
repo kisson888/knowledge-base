@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" role="img">
+  <rect width="780" height="430" fill="#fdfcf9"/>
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#9a938a"/>
+    </marker>
+  </defs>
+  <text x="24" y="30" font-size="14" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">差商随步长的三种命运：停住、归零、跑飞</text>
+  <text x="24" y="54" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">横轴 h 取 1e-1 到 1e-6，纵轴为 |差商| 的对数刻度（1e-6 到 1e4）</text>
+  <line x1="118" y1="326" x2="700" y2="326" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="118" y1="332" x2="118" y2="82" stroke="#6b6660" stroke-width="1.2" marker-end="url(#ar)"/>
+  <line x1="118.0" y1="326" x2="118.0" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="118.0" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.1</text>
+  <line x1="232.4" y1="326" x2="232.4" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="232.4" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.01</text>
+  <line x1="346.8" y1="326" x2="346.8" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="346.8" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">0.001</text>
+  <line x1="461.2" y1="326" x2="461.2" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="461.2" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-4</text>
+  <line x1="575.6" y1="326" x2="575.6" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="575.6" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-5</text>
+  <line x1="690.0" y1="326" x2="690.0" y2="331" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="690.0" y="346" font-size="11.5" fill="#9a938a" text-anchor="middle" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-6</text>
+  <line x1="113" y1="326.0" x2="118" y2="326.0" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="330.0" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-6</text>
+  <line x1="113" y1="279.2" x2="118" y2="279.2" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="283.2" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-4</text>
+  <line x1="113" y1="232.4" x2="118" y2="232.4" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="236.4" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e-2</text>
+  <line x1="113" y1="185.6" x2="118" y2="185.6" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="189.6" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1</text>
+  <line x1="113" y1="138.8" x2="118" y2="138.8" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="142.8" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e2</text>
+  <line x1="113" y1="92" x2="118" y2="92" stroke="#d8d2c8" stroke-width="1"/>
+  <text x="108" y="96" font-size="11.5" fill="#9a938a" text-anchor="end" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">1e4</text>
+  <text x="704" y="316" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">h</text>
+  <polyline fill="none" stroke="#b06a3b" stroke-width="2.2" points="118.0,185.6 232.4,185.6 346.8,185.6 461.2,185.6 575.6,185.6 690.0,185.6"/>
+  <polyline fill="none" stroke="#2f5540" stroke-width="2.2" points="118.0,209.0 232.4,232.4 346.8,255.8 461.2,279.2 575.6,302.6 690.0,326.0"/>
+  <polyline fill="none" stroke="#6b6660" stroke-width="2.0" stroke-dasharray="6 3" points="118.0,170.0 232.4,154.4 346.8,138.8 461.2,123.2 575.6,107.6 690.0,92.0"/>
+  <circle cx="118.0" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="118.0" cy="209.0" r="3.2" fill="#2f5540"/>
+  <circle cx="118.0" cy="170.0" r="3.2" fill="#6b6660"/>
+  <circle cx="232.4" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="232.4" cy="232.4" r="3.2" fill="#2f5540"/>
+  <circle cx="232.4" cy="154.4" r="3.2" fill="#6b6660"/>
+  <circle cx="346.8" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="346.8" cy="255.8" r="3.2" fill="#2f5540"/>
+  <circle cx="346.8" cy="138.8" r="3.2" fill="#6b6660"/>
+  <circle cx="461.2" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="461.2" cy="279.2" r="3.2" fill="#2f5540"/>
+  <circle cx="461.2" cy="123.2" r="3.2" fill="#6b6660"/>
+  <circle cx="575.6" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="575.6" cy="302.6" r="3.2" fill="#2f5540"/>
+  <circle cx="575.6" cy="107.6" r="3.2" fill="#6b6660"/>
+  <circle cx="690.0" cy="185.6" r="3.2" fill="#b06a3b"/>
+  <circle cx="690.0" cy="326.0" r="3.2" fill="#2f5540"/>
+  <circle cx="690.0" cy="92.0" r="3.2" fill="#6b6660"/>
+  <text x="471.2" y="171.6" font-size="11.5" fill="#b06a3b" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">|x|：恒 1.000</text>
+  <text x="471.2" y="267.2" font-size="11.5" fill="#2f5540" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">x²：一路降到 1e-6</text>
+  <text x="242.4" y="178.4" font-size="11.5" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">三次方根：升到 10000</text>
+  <rect x="24" y="352" width="732" height="62" fill="#f4f1ea" stroke="#d8d2c8" stroke-width="1" rx="4"/>
+  <text x="36" y="372" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">|x| 的差商停住不动，不可导；x² 的归零，可导；三次方根的跑飞，不可导。都连续。</text>
+  <text x="36" y="392" font-size="12" fill="#6b6660" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">这数怎么读：看 h 缩小十倍时曲线往哪走——横着走是停住，往下走是收敛，往上走是发散。</text>
+  <text x="36" y="410" font-size="11.5" fill="#9a938a" text-anchor="start" font-weight="normal" font-family="system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">实算：h = 1e-1 … 1e-6，|x| 与 x² 用差商绝对值，三次方根取 h 的 −2/3 次幂。</text>
+</svg>
