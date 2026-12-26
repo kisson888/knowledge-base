@@ -1,0 +1,46 @@
+/* 手机端收口（≤860px）：标题、引言、幻灯、领域地图、三栏都压在视口里；
+   文章页的「目录」改成跟着正文一起滚，不再悬着盖住标题。
+   叠在 home2.css / home3.css / site.css 之后。 */
+
+@media (max-width:860px){
+  html,body{max-width:100%;overflow-x:hidden}
+
+  /* 头部：搜索框让出空间，关系图与主题按钮不被挤出屏幕 */
+  .top .in{gap:8px;padding:8px 12px;max-width:100%;box-sizing:border-box}
+  .brand{flex:none;white-space:nowrap}
+  .searchbox{flex:1 1 auto;min-width:0}
+  .gnavlink{flex:none;font-size:12px;white-space:nowrap}
+  .theme{flex:none}
+
+  .wrap{width:100%;max-width:100%;padding:14px 14px 10px;box-sizing:border-box}
+
+  /* 首页上沿：标题、说明、落款竖向排，别横向挤 */
+  .nh-top{display:block;padding:8px 0 8px}
+  .nh-top h1{font-size:22px;letter-spacing:.8px}
+  .nh-top .eyebrow{margin:6px 0 0;width:auto}
+  .nh-lede{flex:none;width:100%;max-width:100%;margin-top:6px;font-size:12.5px}
+
+  /* 幻灯：一列，图 16:9 满宽，文字接在图下 */
+  .nh-main{display:block;margin-top:12px}
+  .nh-box{padding:12px 14px 10px;min-height:0}
+  .nh-slide.on{flex-direction:column;gap:12px}
+  .nh-pic{flex:none;width:100%;height:auto;aspect-ratio:16/9;align-self:stretch;margin:0}
+  .nh-tx{width:100%;min-width:0;padding:0;justify-content:flex-start}
+  .nh-t{font-size:19px;line-height:1.4;overflow-wrap:break-word}
+  .nh-s{-webkit-line-clamp:4;overflow-wrap:break-word}
+  .nh-b{margin-top:10px}
+
+  /* 领域地图：一块一行，别再挤成两列 */
+  .nh-map{margin-top:12px;padding:10px 12px 8px}
+  .nh-dmgrid{grid-template-columns:1fr;gap:0}
+  .nh-dm{padding:5px 0}
+
+  /* 底部三栏：单列，行距放开 */
+  .nh-mini{grid-template-columns:1fr;gap:18px;margin-top:12px}
+  .nh-tr .nh-rm{font-size:10.5px}
+
+  /* 文章页：目录不再悬浮盖住正文，跟正文一起滚；标题不再被吸顶条压住 */
+  .tocwrap{position:static;top:auto;z-index:auto;background:none;margin:0 0 8px;padding:4px 0 6px}
+  .toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0}
+  .docgrid h1,.docgrid h2,.docgrid h3{scroll-margin-top:12px}
+}
