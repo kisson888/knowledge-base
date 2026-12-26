@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-26 13:46",
- "rule_version": "v2",
+ "generated": "2026-12-26 13:47",
+ "rule_version": "v3",
  "weights": {
   "series": 2.0,
   "cite": 3.0,
@@ -20,6 +20,7 @@
     "使用说明",
     "导航"
    ],
+   "stage": "",
    "updated": "2026-12-17",
    "degree": 6
   },
@@ -35,6 +36,7 @@
     "静态托管",
     "部署坑"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 5
   },
@@ -49,6 +51,7 @@
     "部署",
     "静态站"
    ],
+   "stage": "",
    "updated": "2026-12-17",
    "degree": 5
   },
@@ -64,6 +67,7 @@
     "URL解析",
     "基准路径"
    ],
+   "stage": "",
    "updated": "2026-12-18",
    "degree": 5
   },
@@ -79,6 +83,7 @@
     "自动构建",
     "派生数据"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 5
   },
@@ -95,6 +100,7 @@
     "移民",
     "风味区"
    ],
+   "stage": "",
    "updated": "2026-12-18",
    "degree": 3
   },
@@ -111,6 +117,7 @@
     "判据",
     "系列导读"
    ],
+   "stage": "",
    "updated": "2026-12-18",
    "degree": 5
   },
@@ -127,6 +134,7 @@
     "发酵",
     "指标"
    ],
+   "stage": "",
    "updated": "2026-12-18",
    "degree": 4
   },
@@ -143,6 +151,7 @@
     "亚硝酸盐",
     "云南"
    ],
+   "stage": "",
    "updated": "2026-12-18",
    "degree": 4
   },
@@ -159,6 +168,7 @@
     "量子力学",
     "适用域"
    ],
+   "stage": "",
    "updated": "2026-12-20",
    "degree": 3
   },
@@ -175,6 +185,7 @@
     "误差量级",
     "判据"
    ],
+   "stage": "",
    "updated": "2026-12-20",
    "degree": 5
   },
@@ -191,6 +202,7 @@
     "量子经典边界",
     "退相干"
    ],
+   "stage": "",
    "updated": "2026-12-20",
    "degree": 3
   },
@@ -207,6 +219,7 @@
     "公房租金",
     "补贴出售"
    ],
+   "stage": "",
    "updated": "2026-12-20",
    "degree": 5
   },
@@ -223,6 +236,7 @@
     "招拍挂",
     "宪法修正"
    ],
+   "stage": "",
    "updated": "2026-12-21",
    "degree": 5
   },
@@ -239,6 +253,7 @@
     "55号令",
     "上海虹桥"
    ],
+   "stage": "",
    "updated": "2026-12-22",
    "degree": 5
   },
@@ -254,6 +269,7 @@
     "转移支付",
     "央地财政"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 2
   },
@@ -269,6 +285,7 @@
     "坐标系",
     "测量"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 4
   },
@@ -284,6 +301,7 @@
     "坐标系",
     "测距"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 5
   },
@@ -299,6 +317,7 @@
     "实数完备性",
     "十进制表示"
    ],
+   "stage": "",
    "updated": "2026-12-23",
    "degree": 5
   },
@@ -314,6 +333,7 @@
     "导数",
     "洛必达"
    ],
+   "stage": "",
    "updated": "2026-12-26",
    "degree": 5
   },
@@ -329,6 +349,7 @@
     "泰勒展开",
     "浮点误差"
    ],
+   "stage": "",
    "updated": "2026-12-25",
    "degree": 5
   },
@@ -344,6 +365,7 @@
     "邻域",
     "级数发散"
    ],
+   "stage": "",
    "updated": "2026-12-24",
    "degree": 5
   },
@@ -359,6 +381,7 @@
     "差商",
     "切线"
    ],
+   "stage": "",
    "updated": "2026-12-25",
    "degree": 5
   },
@@ -374,6 +397,7 @@
     "数值微分",
     "步长"
    ],
+   "stage": "",
    "updated": "2026-12-26",
    "degree": 5
   },
@@ -389,6 +413,7 @@
     "抛物面",
     "卫星轨道"
    ],
+   "stage": "",
    "updated": "2026-12-26",
    "degree": 5
   },
@@ -404,6 +429,7 @@
     "施工坐标",
     "放样"
    ],
+   "stage": "设计与施工",
    "updated": "2026-12-26",
    "degree": 4
   }
@@ -418,6 +444,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -438,6 +465,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -457,6 +485,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -476,6 +505,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -495,6 +525,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -515,6 +546,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -532,6 +564,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -549,6 +582,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -566,6 +600,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 6.0,
    "strength": 100,
    "cite_from": [
@@ -584,6 +619,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 5.94,
    "strength": 99,
    "cite_from": [
@@ -601,6 +637,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 5.77,
    "strength": 96,
    "cite_from": [
@@ -617,6 +654,9 @@
     "cite",
     "series",
     "term"
+   ],
+   "semantic": [
+    "同源"
    ],
    "total": 5.66,
    "strength": 94,
@@ -635,6 +675,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 5.48,
    "strength": 91,
    "cite_from": [
@@ -652,6 +693,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 5.4,
    "strength": 90,
    "cite_from": [
@@ -669,6 +711,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 5.24,
    "strength": 87,
    "cite_from": [
@@ -687,6 +730,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 5.1,
    "strength": 85,
    "cite_from": [
@@ -704,6 +748,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 5.1,
    "strength": 85,
    "cite_from": [
@@ -721,6 +766,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 5.08,
    "strength": 85,
    "cite_from": [
@@ -739,6 +785,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 5.03,
    "strength": 84,
    "cite_from": [
@@ -756,6 +803,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.94,
    "strength": 82,
    "cite_from": [
@@ -773,6 +821,7 @@
     "domain",
     "term"
    ],
+   "semantic": [],
    "total": 4.79,
    "strength": 80,
    "cite_from": [
@@ -790,6 +839,7 @@
     "domain",
     "term"
    ],
+   "semantic": [],
    "total": 4.79,
    "strength": 80,
    "cite_from": [
@@ -807,6 +857,7 @@
     "domain",
     "term"
    ],
+   "semantic": [],
    "total": 4.77,
    "strength": 79,
    "cite_from": [
@@ -824,6 +875,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.29,
    "strength": 72,
    "cite_from": [
@@ -841,6 +893,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.28,
    "strength": 71,
    "cite_from": [
@@ -858,6 +911,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.27,
    "strength": 71,
    "cite_from": [
@@ -874,6 +928,9 @@
     "cite",
     "tag",
     "term"
+   ],
+   "semantic": [
+    "递进"
    ],
    "total": 4.26,
    "strength": 71,
@@ -892,6 +949,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.18,
    "strength": 70,
    "cite_from": [
@@ -907,6 +965,9 @@
    "types": [
     "cite",
     "term"
+   ],
+   "semantic": [
+    "换算"
    ],
    "total": 4.17,
    "strength": 69,
@@ -924,6 +985,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 4.11,
    "strength": 68,
    "cite_from": [
@@ -941,6 +1003,9 @@
     "domain",
     "term"
    ],
+   "semantic": [
+    "对照"
+   ],
    "total": 3.97,
    "strength": 66,
    "cite_from": [
@@ -957,6 +1022,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 3.62,
    "strength": 60,
    "cite_from": [
@@ -973,6 +1039,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 3.6,
    "strength": 60
   },
@@ -983,6 +1050,7 @@
     "cite",
     "term"
    ],
+   "semantic": [],
    "total": 3.59,
    "strength": 60,
    "cite_from": [
@@ -999,6 +1067,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 3.31,
    "strength": 55
   },
@@ -1009,6 +1078,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 3.08,
    "strength": 51
   },
@@ -1019,6 +1089,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 3.08,
    "strength": 51
   },
@@ -1028,6 +1099,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1043,6 +1115,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1058,6 +1131,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1073,6 +1147,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1088,6 +1163,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1103,6 +1179,7 @@
    "types": [
     "cite"
    ],
+   "semantic": [],
    "total": 3.0,
    "strength": 50,
    "cite_from": [
@@ -1119,6 +1196,7 @@
     "series",
     "term"
    ],
+   "semantic": [],
    "total": 2.8,
    "strength": 47
   },
@@ -1129,6 +1207,7 @@
     "chapter",
     "term"
    ],
+   "semantic": [],
    "total": 2.4,
    "strength": 40
   },
@@ -1139,6 +1218,7 @@
     "chapter",
     "term"
    ],
+   "semantic": [],
    "total": 1.91,
    "strength": 32
   },
@@ -1149,6 +1229,7 @@
     "domain",
     "term"
    ],
+   "semantic": [],
    "total": 1.79,
    "strength": 30
   },
@@ -1160,6 +1241,7 @@
     "tag",
     "term"
    ],
+   "semantic": [],
    "total": 1.67,
    "strength": 28
   },
@@ -1170,6 +1252,7 @@
     "chapter",
     "term"
    ],
+   "semantic": [],
    "total": 1.6,
    "strength": 27
   },
@@ -1179,6 +1262,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.6,
    "strength": 27
   },
@@ -1188,6 +1272,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.6,
    "strength": 27
   },
@@ -1197,6 +1282,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.6,
    "strength": 27
   },
@@ -1206,6 +1292,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.57,
    "strength": 26
   },
@@ -1215,6 +1302,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.57,
    "strength": 26
   },
@@ -1224,6 +1312,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.56,
    "strength": 26
   },
@@ -1233,6 +1322,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.27,
    "strength": 21
   },
@@ -1242,6 +1332,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.27,
    "strength": 21
   },
@@ -1251,6 +1342,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.08,
    "strength": 18
   },
@@ -1260,6 +1352,7 @@
    "types": [
     "term"
    ],
+   "semantic": [],
    "total": 1.07,
    "strength": 18
   }
