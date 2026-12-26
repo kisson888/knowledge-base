@@ -97,13 +97,9 @@
 /* 二级导航条（首页/标签/归档）在首页撤掉：入口已经在底部栏与链接里 */
 .subnav{display:none !important}
 
-/* 一屏看全：内容不满一屏时页脚顶到屏幕底，不用滚一屏才看见页脚 */
-html{min-height:100%}
-body{min-height:100vh;display:flex;flex-direction:column}
-.wrap{flex:1 0 auto}
-footer{margin-top:auto}
-body.nh-home .wrap{padding-bottom:12px}
-body.nh-home .fin{padding:6px 16px 14px}
+/* 一屏看全：首页页脚紧随内容、двух行紧凑，整页不需滚一屏就看到页脚 */
+body:has(.nh-top) .wrap{padding-bottom:12px}
+body:has(.nh-top) .fin{padding:6px 16px 14px}
 
 /* 页脚上沿的版本号：跟内核（文章、章、索引）走，换皮不换号 */
 .kvb{max-width:1080px;margin:0 auto;padding:10px 16px 0;font-size:10.5px;
