@@ -1,0 +1,43 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='380' viewBox='0 0 780 380' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='380' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>算一个导数：五步，两个岔口</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>顺序不能倒：先查可导，再扫步长；岔口选错，后面全白做</text>
+<rect x='28' y='88' width='150' height='40' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='103' y='106' font-size='13' fill='#2f5540' text-anchor='middle' font-weight='bold'>1 查可导</text>
+<text x='103' y='121' font-size='10' fill='#9a938a' text-anchor='middle'>左右差商各取一列 h</text>
+<text x='192' y='112' font-size='12' fill='#6b6660'>两侧极限相等且有限？</text>
+<line x1='103' y1='128' x2='103' y2='140' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='99,135 103,140 107,135' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='144' width='150' height='40' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='103' y='162' font-size='13' fill='#2f5540' text-anchor='middle' font-weight='bold'>2 选格式</text>
+<text x='103' y='177' font-size='10' fill='#9a938a' text-anchor='middle'>一个函数值 / 两个函数值</text>
+<text x='192' y='168' font-size='12' fill='#6b6660'>前向 1 阶，中心 2 阶</text>
+<line x1='103' y1='184' x2='103' y2='196' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='99,191 103,196 107,191' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='200' width='150' height='40' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='103' y='218' font-size='13' fill='#2f5540' text-anchor='middle' font-weight='bold'>3 扫步长</text>
+<text x='103' y='233' font-size='10' fill='#9a938a' text-anchor='middle'>h 从 1e-1 到 1e-12</text>
+<text x='192' y='224' font-size='12' fill='#6b6660'>曲线是否 U 型，最低点在哪</text>
+<line x1='103' y1='240' x2='103' y2='252' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='99,247 103,252 107,247' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='256' width='150' height='40' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='103' y='274' font-size='13' fill='#2f5540' text-anchor='middle' font-weight='bold'>4 定点复算</text>
+<text x='103' y='289' font-size='10' fill='#9a938a' text-anchor='middle'>最低点两侧各取一档</text>
+<text x='192' y='280' font-size='12' fill='#6b6660'>两档结果相近才可用</text>
+<line x1='103' y1='296' x2='103' y2='308' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='99,303 103,308 107,303' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='312' width='150' height='40' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='103' y='330' font-size='13' fill='#2f5540' text-anchor='middle' font-weight='bold'>5 报误差</text>
+<text x='103' y='345' font-size='10' fill='#9a938a' text-anchor='middle'>相对误差量级 + 所用格式</text>
+<text x='192' y='336' font-size='12' fill='#6b6660'>不给误差的数等于没算</text>
+<rect x='520' y='88' width='232' height='86' rx='6' fill='#fdf3ec' stroke='#e8c9b7'/>
+<text x='534' y='110' font-size='12' fill='#b06a3b' font-weight='bold'>岔口一：不可导</text>
+<text x='534' y='130' font-size='11' fill='#6b6660'>左右不等：只能取单侧导数</text>
+<text x='534' y='148' font-size='11' fill='#6b6660'>或改判据，别硬套切线</text>
+<rect x='520' y='192' width='232' height='104' rx='6' fill='#eef3ec' stroke='#c9d8c1'/>
+<text x='534' y='214' font-size='12' fill='#2f5540' font-weight='bold'>岔口二：数据是量出来的</text>
+<text x='534' y='234' font-size='11' fill='#6b6660'>误差地板由读数分辨率定，</text>
+<text x='534' y='252' font-size='11' fill='#6b6660'>不是 eps。h 取到 2–3 倍分辨率</text>
+<text x='534' y='270' font-size='11' fill='#6b6660'>对应的增量，再往小没有意义。</text>
+<text x='534' y='288' font-size='11' fill='#6b6660'>要更准，先换量具。</text>
+</svg>

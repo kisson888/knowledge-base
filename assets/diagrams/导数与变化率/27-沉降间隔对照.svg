@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='340' viewBox='0 0 780 340' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='340' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>间隔缩短不等于变准：0.1 mm 读数下，日沉降 0.3 mm 的相对误差</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>同一台仪器、同一读数精度，只改观测间隔</text>
+<line x1='110' y1='272' x2='620' y2='272' stroke='#6b6660' stroke-width='1.2'/>
+<line x1='110' y1='272' x2='110' y2='90' stroke='#6b6660' stroke-width='1.2'/>
+<line x1='105' y1='272.0' x2='620' y2='272.0' stroke='#efe9dd' stroke-width='1'/>
+<text x='101' y='276.0' font-size='11' fill='#6b6660' text-anchor='end'>0%</text>
+<line x1='105' y1='223.5' x2='620' y2='223.5' stroke='#efe9dd' stroke-width='1'/>
+<text x='101' y='227.5' font-size='11' fill='#6b6660' text-anchor='end'>20%</text>
+<line x1='105' y1='174.9' x2='620' y2='174.9' stroke='#efe9dd' stroke-width='1'/>
+<text x='101' y='178.9' font-size='11' fill='#6b6660' text-anchor='end'>40%</text>
+<line x1='105' y1='126.4' x2='620' y2='126.4' stroke='#efe9dd' stroke-width='1'/>
+<text x='101' y='130.4' font-size='11' fill='#6b6660' text-anchor='end'>60%</text>
+<rect x='170' y='248.9' width='90' height='23.1' fill='#2f5540' opacity='0.85'/>
+<text x='215.0' y='240.9' font-size='14' fill='#2f5540' text-anchor='middle' font-weight='bold'>9.5%</text>
+<text x='215.0' y='294' font-size='12' fill='#6b6660' text-anchor='middle'>间隔 7 天：差 2.1 mm</text>
+<rect x='370' y='110.1' width='90' height='161.9' fill='#b06a3b' opacity='0.85'/>
+<text x='415.0' y='102.1' font-size='14' fill='#b06a3b' text-anchor='middle' font-weight='bold'>66.7%</text>
+<text x='415.0' y='294' font-size='12' fill='#6b6660' text-anchor='middle'>间隔 1 天：差 0.3 mm</text>
+<text x='660' y='120' font-size='12' fill='#6b6660'>读数分辨率 0.1 mm</text>
+<text x='660' y='142' font-size='12' fill='#6b6660'>两端各带 ±0.1 mm</text>
+<text x='660' y='164' font-size='12' fill='#6b6660'>差值误差 ±0.2 mm</text>
+<text x='660' y='196' font-size='12' fill='#2f5540'>7 天：0.2/2.1 ≈ 9.5%</text>
+<text x='660' y='218' font-size='12' fill='#b06a3b'>1 天：0.2/0.3 ≈ 67%</text>
+<text x='28' y='316' font-size='12' fill='#9a938a'>这数怎么读：水位越低，差商里的分母越小，噪声占比越大。要压到 5% 以内，7 天够用；要日更，得先把读数做到 0.01 mm。</text>
+<text x='28' y='334' font-size='11' fill='#9a938a'>场景为假设演算：日沉降 0.3 mm/d、读数 0.1 mm，用于说明误差结构，不对应任何真实工程。</text>
+</svg>
