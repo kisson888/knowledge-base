@@ -1,0 +1,141 @@
+{
+ "_note": "首页幻灯题图：外部实拍／史料图，与正文手绘图解互为补充；图片失效时前端自动退回正文首图或合成封面。",
+ "updated": "2026-12-26",
+ "docs": {
+  "kb/使用说明/知识库怎么用.md": {
+   "img": "https://aka.doubaocdn.com/s/oI2VrsmISq",
+   "src": "https://matrixcore.love/article/260912",
+   "credit": "台灯下的书桌 · MatrixCore"
+  },
+  "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md": {
+   "img": "https://aka.doubaocdn.com/s/m5i6RudLKc",
+   "src": "https://stock.tuchong.com/image/detail/914837405719330875",
+   "credit": "机房线缆 · 图虫创意"
+  },
+  "kb/云服务与部署/双线路发布/双线路部署.md": {
+   "img": "https://aka.doubaocdn.com/s/6pMXxpSO3K",
+   "src": "https://www.vcg.com/creative-image/GONGLUHANGPAIZHAOPIAN/",
+   "credit": "成都立交航拍 · 视觉中国"
+  },
+  "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md": {
+   "img": "https://aka.doubaocdn.com/s/h64F9xCTLZ",
+   "src": "https://www.vcg.com/creative-image/49536244/",
+   "credit": "分岔警示牌 · 视觉中国"
+  },
+  "kb/云服务与部署/双线路发布/索引自动重建.md": {
+   "img": "https://aka.doubaocdn.com/s/8k1dgwsKq5",
+   "src": "https://www.pixplet.com/search/wooden-room/page/2/",
+   "credit": "图书馆卡片目录 · Pixplet"
+  },
+  "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md": {
+   "img": "https://aka.doubaocdn.com/s/bWPqNZ7ZVX",
+   "src": "https://chinacomes.com/the-zao-shi-the-heartbeat-and-hunger-center-of-every-chinese-city/",
+   "credit": "早市称菜 · China Comes"
+  },
+  "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md": {
+   "img": "https://aka.doubaocdn.com/s/eF79jbRZMV",
+   "src": "https://www.lenstalk-education.com/nd.jsp?id=7",
+   "credit": "云南野生菌火锅 · LensTalk"
+  },
+  "kb/饮食与菜系/中国菜系与滇菜/宣威火腿：从鲜腿到五项指标.md": {
+   "img": "https://aka.doubaocdn.com/s/eh9h9dwNZP",
+   "src": "http://m.toutiao.com/group/7683166877497819657/",
+   "credit": "宣威火腿库房 · 新华社 陈欣波 摄"
+  },
+  "kb/饮食与菜系/中国菜系与滇菜/酸笋与乳酸发酵：中段的风险.md": {
+   "img": "https://aka.doubaocdn.com/s/5g9tkguAq1",
+   "src": "https://www.52hrtt.com/sln/n/w/info/F1786948586256",
+   "credit": "陶缸注盐水 · 华人头条"
+  },
+  "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md": {
+   "img": "https://aka.doubaocdn.com/s/CYAVaZmjfC",
+   "src": "https://www.mgtomlconversion.com/blog/what-is-mg/",
+   "credit": "分析天平与砝码"
+  },
+  "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md": {
+   "img": "https://aka.doubaocdn.com/s/Aiz6nlVuvk",
+   "src": "https://www.losangeles.spaceforce.mil/News/Article-Display/Article/734691/",
+   "credit": "GPS IIF 卫星在轨 · 美国空军"
+  },
+  "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md": {
+   "img": "https://aka.doubaocdn.com/s/JE1EmYOJqf",
+   "src": "https://www.vcg.com/creative-image/SHAZHOUYINYINGTUKU/",
+   "credit": "辫状河谷航拍 · 视觉中国"
+  },
+  "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md": {
+   "img": "https://aka.doubaocdn.com/s/oQSwkMvGb7",
+   "src": "http://m.toutiao.com/group/6709266169821397512/",
+   "credit": "仙桃棉纺厂筒子楼 · 头条"
+  },
+  "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md": {
+   "img": "https://aka.doubaocdn.com/s/CC9gmdXWB7",
+   "src": "https://f.vjshi.com/so/37009",
+   "credit": "深圳湾在建 · 光厂"
+  },
+  "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md": {
+   "img": "https://aka.doubaocdn.com/s/MhVkeEEgjP",
+   "src": "https://haohuo.jinritemai.com/ecommerce/trade/detail/index.html?origin_type=old_h5&id=3634063184014536761",
+   "credit": "宪法读本 · 商品页"
+  },
+  "kb/中国房地产/制度的起点/分税制：地方政府的钱从哪里来.md": {
+   "img": "https://aka.doubaocdn.com/s/5hejL2nOQy",
+   "src": "http://sc.people.com.cn/n2/2023/0202/c379469-40286339.html",
+   "credit": "办税服务厅 · 人民网四川"
+  },
+  "kb/地球地理/地球的量与形/地球到底是个什么形状.md": {
+   "img": "https://aka.doubaocdn.com/s/lOhRW9EyRN",
+   "src": "https://www.skyatnightmagazine.com/space-science/how-can-astronomy-help-us-protect-earth",
+   "credit": "蓝色弹珠 · NASA"
+  },
+  "kb/地球地理/地球的量与形/经纬网不是方格纸.md": {
+   "img": "https://aka.doubaocdn.com/s/NJjqtVd5ih",
+   "src": "https://oceanservice.noaa.gov/education/tutorial_nautical_charts/nautical_charts02_information_2a.html",
+   "credit": "海图罗盘玫瑰 · NOAA"
+  },
+  "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md": {
+   "img": "https://aka.doubaocdn.com/s/rULlAxthbe",
+   "src": "https://stock.tuchong.com/image/detail/925582778240466974",
+   "credit": "双钢尺刻度 · 图虫创意"
+  },
+  "kb/高等数学/极限与连续/中值定理为什么重要.md": {
+   "img": "https://aka.doubaocdn.com/s/SbTLPj6Mhr",
+   "src": "https://www.dreamstime.com/photos-images/safety-violations.html",
+   "credit": "高速测速雷达 · Dreamstime"
+  },
+  "kb/高等数学/极限与连续/无穷小到底是不是零.md": {
+   "img": "https://aka.doubaocdn.com/s/d8U9b5pf5p",
+   "src": "https://m.gaoding.com/material/123629735",
+   "credit": "显微镜物镜 · 稿定"
+  },
+  "kb/高等数学/极限与连续/极限不是「越来越接近」.md": {
+   "img": "https://aka.doubaocdn.com/s/9fqFU9sjXz",
+   "src": "https://enews.ccu.edu.tw/p/406-1089-90639,r586.php?Lang=zh-tw",
+   "credit": "射箭靶心 · 中正大学"
+  },
+  "kb/高等数学/极限与连续/连续与可导之间隔着什么.md": {
+   "img": "https://aka.doubaocdn.com/s/tQvCqbByEx",
+   "src": "https://stock.tuchong.com/image/detail/1070098351856549927",
+   "credit": "尖锐山峰 · 图虫创意"
+  },
+  "kb/高等数学/导数与变化率/导数就是放大看像直线.md": {
+   "img": "https://aka.doubaocdn.com/s/U3dmpzIMM8",
+   "src": "https://www.dreamstime.com/photos-images/magnifying-glass-open-book-research-discovery.html",
+   "credit": "放大镜与书页 · Dreamstime"
+  },
+  "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md": {
+   "img": "https://aka.doubaocdn.com/s/UwuAPTZoqk",
+   "src": "https://xsj.699pic.com/sou/taiyangtianwentai.html",
+   "credit": "抛物面天线 · 摄图网"
+  },
+  "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md": {
+   "img": "https://aka.doubaocdn.com/s/20VIWsAk6Z",
+   "src": "https://stock.tuchong.com/image/detail/2140283496163442689",
+   "credit": "工地全站仪 · 图虫创意"
+  },
+  "kb/词语探源/数学的词源/代数与算法：同一个人的两个名字.md": {
+   "img": "https://aka.doubaocdn.com/s/OwlfBnSUUP",
+   "src": "https://selectionsarts.com/islamic-arts-biennale-2025-al-madar/",
+   "credit": "《还原与对消》抄本 · 伊斯兰艺术双年展"
+  }
+ }
+}
