@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 12:36",
+ "generated": "2026-12-26 12:49",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -376,6 +376,16 @@
    ],
    "updated": "2026-12-26",
    "degree": 5
+  },
+  {
+   "id": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
+   "title": "圆锥曲线：一个离心率串起四类曲线",
+   "domain": "高等数学",
+   "chapter": "解析几何与测量坐标",
+   "order": 9999.0,
+   "tags": [],
+   "updated": "",
+   "degree": 0
   }
  ],
  "edges": [
@@ -554,7 +564,7 @@
     "tag",
     "term"
    ],
-   "total": 5.91,
+   "total": 5.92,
    "strength": 99,
    "cite_from": [
     "kb/地球地理/地球的量与形/经纬网不是方格纸.md"
@@ -588,7 +598,7 @@
     "series",
     "term"
    ],
-   "total": 5.48,
+   "total": 5.49,
    "strength": 91,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -709,7 +719,7 @@
     "cite",
     "term"
    ],
-   "total": 4.96,
+   "total": 4.97,
    "strength": 83,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -760,7 +770,7 @@
     "cite",
     "term"
    ],
-   "total": 4.28,
+   "total": 4.29,
    "strength": 71,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -853,7 +863,7 @@
     "term"
    ],
    "total": 3.57,
-   "strength": 59,
+   "strength": 60,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -878,7 +888,7 @@
     "series",
     "term"
    ],
-   "total": 3.07,
+   "total": 3.08,
    "strength": 51
   },
   {
@@ -888,7 +898,7 @@
     "series",
     "term"
    ],
-   "total": 3.07,
+   "total": 3.08,
    "strength": 51
   },
   {
