@@ -39,7 +39,8 @@ html[data-theme="dark"] {
   transition: stroke-width .12s ease;
 }
 .gn text {
-  font-size: 11px; fill: var(--faint); cursor: pointer;
+  font-size: 12px; fill: var(--sub); cursor: pointer;
+  font-family: inherit; letter-spacing: .01em;
   paint-order: stroke; stroke: var(--gf-bg); stroke-width: 2.2px; stroke-linejoin: round;
 }
 .gn:hover circle { stroke: var(--sub); stroke-width: 1.8; }
@@ -142,7 +143,7 @@ html[data-theme="dark"] .gn circle { filter: brightness(1.42) saturate(1.05); }
 @media (max-width: 720px) {
   .gfwrap { padding: 14px 13px 44px; }
   .gf-head h1 { font-size: 23px; }
-  .gf-stage { height: clamp(380px, 58vh, 520px); }
+  .gf-stage { height: clamp(430px, 68vh, 600px); }
   .gf-links { gap: 12px; }
   .gf-legend { display: none; }
   .gf-tools button { padding: 7px 8px; }
