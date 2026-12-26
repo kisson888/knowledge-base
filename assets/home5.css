@@ -39,8 +39,16 @@
   .nh-mini{grid-template-columns:1fr;gap:18px;margin-top:12px}
   .nh-tr .nh-rm{font-size:10.5px}
 
-  /* 文章页：目录不再悬浮盖住正文，跟正文一起滚；标题不再被吸顶条压住 */
+  /* 文章页：目录不再悬浮盖住正文，跟正文一起滚；标题不再被吸顶条压住；
+     目录条改成换行展开，不再横向滑成半截胶囊 */
   .tocwrap{position:static;top:auto;z-index:auto;background:none;margin:0 0 8px;padding:4px 0 6px}
-  .toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0}
+  .toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:7px 0;display:block}
+  .toc ul{flex-wrap:wrap;overflow:visible;gap:6px}
+  .toc .upbtn{display:none}
   .docgrid h1,.docgrid h2,.docgrid h3{scroll-margin-top:12px}
+}
+
+@media (max-width:860px){
+  .nh-box,.nh-slide,.nh-main,.nh-pic,.nh-tx,.nh-map,.nh-mini,.nh-col,.nh-tg,.nh-b{max-width:100%;box-sizing:border-box}
+  .nh-tgp{white-space:normal}
 }
