@@ -1,0 +1,11 @@
+/* 领域星图（2026-12-27）：八个领域当星点，点旁带名字与篇数，跨领域双链当线，线越粗咬合越紧。
+   桌面与手机共用这一套；窄屏靠 svg 上限 360 收住，名字不跟着放大。 */
+
+.nh-star{margin:6px 0 2px}
+.nh-star svg{display:block;width:100%;max-width:360px;height:auto;margin:0 auto}
+.nh-node circle{transition:fill-opacity .18s ease,r .18s ease}
+.nh-node:hover circle{fill-opacity:1}
+
+.nh-nl{font-size:10px;fill:var(--sub);letter-spacing:.2px}
+.nh-node:hover .nh-nl{fill:var(--accent)}
+.nh-nn{font-size:9px;fill:var(--faint)}
