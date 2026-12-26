@@ -1,1 +1,30 @@
-@@SVG1@@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='300' viewBox='0 0 780 300' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='300' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>三种刀法，四种曲线</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>左边是截法，右边是截出来的曲线；示意图，锥面按侧视轮廓画</text>
+<path d='M86.0 92 L52.0 210 L120.0 210 Z' fill='none' stroke='#6b6660' stroke-width='1.2'/>
+<ellipse cx='86.0' cy='210' rx='34' ry='8' fill='none' stroke='#6b6660' stroke-width='1' stroke-dasharray='3 3'/>
+<line x1='34.0' y1='168' x2='138.0' y2='132' stroke='#b06a3b' stroke-width='1.2' stroke-dasharray='5 3'/>
+<text x='86.0' y='74' font-size='12' fill='#2f5540' text-anchor='middle' font-weight='bold'>斜切</text>
+<line x1='130.0' y1='158' x2='148.0' y2='158' stroke='#9a938a' stroke-width='1.2'/>
+<polyline points='144.0,155 148.0,158 144.0,161' fill='none' stroke='#9a938a' stroke-width='1.2'/>
+<ellipse cx='208.0' cy='152.0' rx='36.0' ry='20.0' fill='none' stroke='#b06a3b' stroke-width='2' transform='rotate(-8 208.0 152.0)'/>
+<text x='208.0' y='234' font-size='12' fill='#b06a3b' text-anchor='middle'>e &lt; 1，椭圆</text>
+<path d='M334.0 92 L300.0 210 L368.0 210 Z' fill='none' stroke='#6b6660' stroke-width='1.2'/>
+<ellipse cx='334.0' cy='210' rx='34' ry='8' fill='none' stroke='#6b6660' stroke-width='1' stroke-dasharray='3 3'/>
+<line x1='308.0' y1='200' x2='378.0' y2='96' stroke='#b06a3b' stroke-width='1.2' stroke-dasharray='5 3'/>
+<text x='334.0' y='74' font-size='12' fill='#2f5540' text-anchor='middle' font-weight='bold'>平行母线</text>
+<line x1='378.0' y1='158' x2='396.0' y2='158' stroke='#9a938a' stroke-width='1.2'/>
+<polyline points='392.0,155 396.0,158 392.0,161' fill='none' stroke='#9a938a' stroke-width='1.2'/>
+<polyline fill='none' stroke='#b06a3b' stroke-width='2' points='466.8,181.7 464.4,180.2 462.2,178.7 460.1,177.2 458.1,175.8 456.2,174.3 454.4,172.8 452.8,171.3 451.2,169.8 449.9,168.3 448.6,166.8 447.4,165.4 446.4,163.9 445.5,162.4 444.7,160.9 444.0,159.4 443.5,157.9 443.0,156.5 442.7,155.0 442.6,153.5 442.5,152.0 442.6,150.5 442.7,149.0 443.0,147.5 443.5,146.1 444.0,144.6 444.7,143.1 445.5,141.6 446.4,140.1 447.4,138.6 448.6,137.2 449.9,135.7 451.2,134.2 452.8,132.7 454.4,131.2 456.2,129.7 458.1,128.2 460.1,126.8 462.2,125.3 464.4,123.8 466.8,122.3'/>
+<text x='456.0' y='234' font-size='12' fill='#b06a3b' text-anchor='middle'>e = 1，抛物线</text>
+<path d='M582.0 150 L567.0 96 L597.0 96 Z' fill='none' stroke='#6b6660' stroke-width='1.2' opacity='0.8'/>
+<path d='M582.0 150 L552.0 210 L612.0 210 Z' fill='none' stroke='#6b6660' stroke-width='1.2'/>
+<line x1='578.0' y1='92' x2='588.0' y2='216' stroke='#b06a3b' stroke-width='1.2' stroke-dasharray='5 3'/>
+<text x='582.0' y='74' font-size='12' fill='#2f5540' text-anchor='middle' font-weight='bold'>穿两锥</text>
+<line x1='626.0' y1='158' x2='644.0' y2='158' stroke='#9a938a' stroke-width='1.2'/>
+<polyline points='640.0,155 644.0,158 640.0,161' fill='none' stroke='#9a938a' stroke-width='1.2'/>
+<polyline fill='none' stroke='#b06a3b' stroke-width='2' points='725.6,181.7 724.2,180.2 722.8,178.7 721.5,177.2 720.3,175.8 719.2,174.3 718.1,172.8 717.1,171.3 716.2,169.8 715.4,168.3 714.6,166.8 713.9,165.4 713.3,163.9 712.7,162.4 712.2,160.9 711.8,159.4 711.5,157.9 711.2,156.5 711.0,155.0 710.9,153.5 710.9,152.0 710.9,150.5 711.0,149.0 711.2,147.5 711.5,146.1 711.8,144.6 712.2,143.1 712.7,141.6 713.3,140.1 713.9,138.6 714.6,137.2 715.4,135.7 716.2,134.2 717.1,132.7 718.1,131.2 719.2,129.7 720.3,128.2 721.5,126.8 722.8,125.3 724.2,123.8 725.6,122.3'/><polyline fill='none' stroke='#b06a3b' stroke-width='2' points='682.4,181.7 683.8,180.2 685.2,178.7 686.5,177.2 687.7,175.8 688.8,174.3 689.9,172.8 690.9,171.3 691.8,169.8 692.6,168.3 693.4,166.8 694.1,165.4 694.7,163.9 695.3,162.4 695.8,160.9 696.2,159.4 696.5,157.9 696.8,156.5 697.0,155.0 697.1,153.5 697.1,152.0 697.1,150.5 697.0,149.0 696.8,147.5 696.5,146.1 696.2,144.6 695.8,143.1 695.3,141.6 694.7,140.1 694.1,138.6 693.4,137.2 692.6,135.7 691.8,134.2 690.9,132.7 689.9,131.2 688.8,129.7 687.7,128.2 686.5,126.8 685.2,125.3 683.8,123.8 682.4,122.3'/>
+<text x='704.0' y='234' font-size='12' fill='#b06a3b' text-anchor='middle'>e &gt; 1，双曲线</text>
+<text x='28' y='282' font-size='11' fill='#9a938a'>同一条曲线族，e 从 0 到无穷；圆是 e=0 的特例（刀口垂直于轴）。切在哪不影响 e，只影响尺寸。</text>
+</svg>
