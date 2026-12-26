@@ -1,0 +1,50 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='404' viewBox='0 0 780 404' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='404' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>五步串起来，两个岔口</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>每步写清输入、动作、输出；岔口决定是改参数还是回头查基准</text>
+<rect x='32' y='76' width='136' height='132' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='42' y='98' font-size='13' fill='#2f5540' font-weight='bold'>1 定基准</text>
+<text x='42' y='120' font-size='11' fill='#9a938a'>输入：合同与成果</text>
+<text x='42' y='142' font-size='11' fill='#6b6660'>动作：</text>
+<text x='42' y='160' font-size='11' fill='#6b6660'>确认 CGCS2000</text>
+<text x='42' y='188' font-size='11' fill='#b06a3b'>输出：椭球与基准说明</text>
+<line x1='169' y1='142' x2='178' y2='142' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='180' y='76' width='136' height='132' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='190' y='98' font-size='13' fill='#2f5540' font-weight='bold'>2 定带与面</text>
+<text x='190' y='120' font-size='11' fill='#9a938a'>输入：经纬度、高程</text>
+<text x='190' y='142' font-size='11' fill='#6b6660'>动作：</text>
+<text x='190' y='160' font-size='11' fill='#6b6660'>算 y_max 与变形</text>
+<text x='190' y='188' font-size='11' fill='#b06a3b'>输出：带号、投影面高程</text>
+<line x1='317' y1='142' x2='326' y2='142' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='328' y='76' width='136' height='132' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='338' y='98' font-size='13' fill='#2f5540' font-weight='bold'>3 算平面坐标</text>
+<text x='338' y='120' font-size='11' fill='#9a938a'>输入：控制点与图纸</text>
+<text x='338' y='142' font-size='11' fill='#6b6660'>动作：</text>
+<text x='338' y='160' font-size='11' fill='#6b6660'>投影、平差</text>
+<text x='338' y='188' font-size='11' fill='#b06a3b'>输出：x、y 与点位误差</text>
+<line x1='465' y1='142' x2='474' y2='142' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='476' y='76' width='136' height='132' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='486' y='98' font-size='13' fill='#2f5540' font-weight='bold'>4 立施工系</text>
+<text x='486' y='120' font-size='11' fill='#9a938a'>输入：主轴与原点</text>
+<text x='486' y='142' font-size='11' fill='#6b6660'>动作：</text>
+<text x='486' y='160' font-size='11' fill='#6b6660'>两点反算 θ、x₀、y₀</text>
+<text x='486' y='188' font-size='11' fill='#b06a3b'>输出：A、B 与参数表</text>
+<line x1='613' y1='142' x2='622' y2='142' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='624' y='76' width='136' height='132' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='634' y='98' font-size='13' fill='#2f5540' font-weight='bold'>5 放样校核</text>
+<text x='634' y='120' font-size='11' fill='#9a938a'>输入：坐标与限差</text>
+<text x='634' y='142' font-size='11' fill='#6b6660'>动作：</text>
+<text x='634' y='160' font-size='11' fill='#6b6660'>极坐标放样、闭合校核</text>
+<text x='634' y='188' font-size='11' fill='#b06a3b'>输出：偏差记录</text>
+<rect x='32' y='236' width='340' height='86' rx='6' fill='#fff8f2' stroke='#b06a3b'/>
+<text x='46' y='258' font-size='12' fill='#b06a3b' font-weight='bold'>岔口 A：变形超 25 mm/km</text>
+<text x='46' y='280' font-size='12' fill='#6b6660'>回到第 2 步：改带（挪中央子午线）或改面（抬抵偿面）。</text>
+<text x='46' y='302' font-size='12' fill='#a33a2b'>不许在图纸上加“修正系数”糊过去——那只是把账藏起来。</text>
+<rect x='392' y='236' width='356' height='86' rx='6' fill='#fff8f2' stroke='#b06a3b'/>
+<text x='406' y='258' font-size='12' fill='#b06a3b' font-weight='bold'>岔口 B：公共点残差超 ±10 mm</text>
+<text x='406' y='280' font-size='12' fill='#6b6660'>先查基准与带号，再怀疑观测；两套基准混算，残差</text>
+<text x='406' y='302' font-size='12' fill='#6b6660'>会成片出现，不是单点跳。</text>
+<text x='32' y='348' font-size='12' fill='#6b6660'>判据：桩位限差 ±10～±20 mm（GB 50026-2020 表 8.3.11），前面各层的预算加起来不能吃掉一半以上。</text>
+<text x='32' y='372' font-size='12' fill='#6b6660'>比例尺天花板：1:500 图上 0.1 mm 等于地面 50 mm；图本身就画不出 20 mm 以下的差别，桩位必须现场测。</text>
+<text x='32' y='396' font-size='11' fill='#9a938a'>流程图；限差与门槛均引自 GB 50026-2020。</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='368' viewBox='0 0 780 368' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='368' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>施工坐标：平移加旋转，四个参数</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>A、B 轴转到 x、y 轴，只需要原点、转角 θ 和尺度 k；k 一般取 1</text>
+<line x1='106' y1='244' x2='356' y2='244' stroke='#6b6660'/>
+<line x1='120' y1='256' x2='120' y2='102' stroke='#6b6660'/>
+<text x='316' y='234' font-size='12' fill='#6b6660'>x（北）</text>
+<text x='126' y='98' font-size='12' fill='#6b6660'>y（东）</text>
+<line x1='120' y1='244' x2='224.2' y2='188.6' stroke='#b06a3b' stroke-width='1.8'/>
+<text x='230.2' y='186.6' font-size='12' fill='#b06a3b'>A（主轴）</text>
+<line x1='120' y1='244' x2='84.3' y2='176.9' stroke='#b06a3b' stroke-width='1.8' stroke-dasharray='6 3'/>
+<text x='78.3' y='172.9' font-size='12' fill='#b06a3b' text-anchor='end'>B（副轴）</text>
+<path d='M 182 244 A 62 62 0 0 0 174.7 214.9' fill='none' stroke='#a33a2b' stroke-width='1.2'/>
+<text x='186' y='230' font-size='12' fill='#a33a2b'>θ</text>
+<circle cx='120' cy='244' r='3.6' fill='#2f5540'/>
+<text x='110' y='262' font-size='11' fill='#2f5540' text-anchor='end'>（x₀, y₀）</text>
+<rect x='382' y='74' width='372' height='178' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='398' y='98' font-size='12' fill='#2f5540' font-weight='bold'>由 A、B 求 x、y（θ 顺时为正）</text>
+<text x='398' y='124' font-size='12' fill='#6b6660'>x = x₀ + k(A·cosθ − B·sinθ)</text>
+<text x='398' y='148' font-size='12' fill='#6b6660'>y = y₀ + k(A·sinθ + B·cosθ)</text>
+<text x='398' y='176' font-size='12' fill='#b06a3b'>反算：两个公共点定 θ，再定 x₀、y₀</text>
+<text x='398' y='200' font-size='12' fill='#6b6660'>k=1 时只剩三个未知数；k≠1 说明两套</text>
+<text x='398' y='220' font-size='12' fill='#6b6660'>系尺度不一致，通常意味着基准出了问题。</text>
+<text x='398' y='242' font-size='11' fill='#9a938a'>θ 的符号最容易写反，写完用第三个点验算。</text>
+<text x='28' y='290' font-size='12' fill='#6b6660'>只有平移与旋转，所以这一层不产生新的长度变形：它把前面算错的方向和长度，一成不变地带到桩位上。</text>
+<text x='28' y='314' font-size='12' fill='#6b6660'>这也是为什么“施工图上的 A、B 看着对”不等于“桩位对”——图上对的是几何，错的是换算参数。</text>
+<text x='28' y='340' font-size='11' fill='#9a938a'>示意图。四参数形式见 EPSG 二维相似变换（Helmert）定义，与国内施工坐标换算写法一致。</text>
+</svg>
