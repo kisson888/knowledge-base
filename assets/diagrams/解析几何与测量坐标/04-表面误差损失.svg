@@ -1,0 +1,44 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='340' viewBox='0 0 780 340' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='340' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>表面误差与增益损失：误差翻一倍，损失翻四倍</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>按 η=exp[−(4πσ/λ)²] 计算，纵轴是 10log η 的绝对值</text>
+<line x1='110.0' y1='268' x2='110.0' y2='274' stroke='#6b6660' stroke-width='1'/>
+<text x='110.0' y='287' font-size='11' fill='#6b6660' text-anchor='middle'>0.00</text>
+<line x1='110.0' y1='96' x2='110.0' y2='268' stroke='#efe9dd' stroke-width='1'/>
+<line x1='257.5' y1='268' x2='257.5' y2='274' stroke='#6b6660' stroke-width='1'/>
+<text x='257.5' y='287' font-size='11' fill='#6b6660' text-anchor='middle'>0.04</text>
+<line x1='257.5' y1='96' x2='257.5' y2='268' stroke='#efe9dd' stroke-width='1'/>
+<line x1='405.0' y1='268' x2='405.0' y2='274' stroke='#6b6660' stroke-width='1'/>
+<text x='405.0' y='287' font-size='11' fill='#6b6660' text-anchor='middle'>0.08</text>
+<line x1='405.0' y1='96' x2='405.0' y2='268' stroke='#efe9dd' stroke-width='1'/>
+<line x1='552.5' y1='268' x2='552.5' y2='274' stroke='#6b6660' stroke-width='1'/>
+<text x='552.5' y='287' font-size='11' fill='#6b6660' text-anchor='middle'>0.12</text>
+<line x1='552.5' y1='96' x2='552.5' y2='268' stroke='#efe9dd' stroke-width='1'/>
+<line x1='700.0' y1='268' x2='700.0' y2='274' stroke='#6b6660' stroke-width='1'/>
+<text x='700.0' y='287' font-size='11' fill='#6b6660' text-anchor='middle'>0.16</text>
+<line x1='700.0' y1='96' x2='700.0' y2='268' stroke='#efe9dd' stroke-width='1'/>
+<text x='405.0' y='306' font-size='12' fill='#2f5540' text-anchor='middle'>σ/λ（表面误差与波长之比）</text>
+<line x1='105' y1='268.0' x2='110' y2='268.0' stroke='#6b6660' stroke-width='1'/>
+<text x='101' y='272.0' font-size='11' fill='#6b6660' text-anchor='end'>0</text>
+<line x1='110' y1='268.0' x2='700' y2='268.0' stroke='#efe9dd' stroke-width='1'/>
+<line x1='105' y1='210.7' x2='110' y2='210.7' stroke='#6b6660' stroke-width='1'/>
+<text x='101' y='214.7' font-size='11' fill='#6b6660' text-anchor='end'>4</text>
+<line x1='110' y1='210.7' x2='700' y2='210.7' stroke='#efe9dd' stroke-width='1'/>
+<line x1='105' y1='153.3' x2='110' y2='153.3' stroke='#6b6660' stroke-width='1'/>
+<text x='101' y='157.3' font-size='11' fill='#6b6660' text-anchor='end'>8</text>
+<line x1='110' y1='153.3' x2='700' y2='153.3' stroke='#efe9dd' stroke-width='1'/>
+<line x1='105' y1='96.0' x2='110' y2='96.0' stroke='#6b6660' stroke-width='1'/>
+<text x='101' y='100.0' font-size='11' fill='#6b6660' text-anchor='end'>12</text>
+<line x1='110' y1='96.0' x2='700' y2='96.0' stroke='#efe9dd' stroke-width='1'/>
+<line x1='110' y1='268' x2='700' y2='268' stroke='#6b6660' stroke-width='1.2'/>
+<line x1='110' y1='268' x2='110' y2='96' stroke='#6b6660' stroke-width='1.2'/>
+<text x='24' y='182.0' font-size='12' fill='#2f5540' text-anchor='middle' transform='rotate(-90 24 182.0)'>增益损失（dB）</text>
+<polyline fill='none' stroke='#b06a3b' stroke-width='2.2' points='110.0,268.0 114.9,268.0 119.8,267.9 124.8,267.8 129.7,267.7 134.6,267.6 139.5,267.4 144.4,267.1 149.3,266.9 154.2,266.6 159.2,266.3 164.1,265.9 169.0,265.5 173.9,265.0 178.8,264.6 183.8,264.1 188.7,263.5 193.6,262.9 198.5,262.3 203.4,261.7 208.3,261.0 213.2,260.3 218.2,259.5 223.1,258.8 228.0,257.9 232.9,257.1 237.8,256.2 242.8,255.3 247.7,254.3 252.6,253.3 257.5,252.3 262.4,251.2 267.3,250.1 272.2,249.0 277.2,247.8 282.1,246.6 287.0,245.4 291.9,244.1 296.8,242.8 301.8,241.4 306.7,240.0 311.6,238.6 316.5,237.2 321.4,235.7 326.3,234.2 331.2,232.6 336.2,231.0 341.1,229.4 346.0,227.7 350.9,226.0 355.8,224.3 360.8,222.5 365.7,220.7 370.6,218.9 375.5,217.0 380.4,215.1 385.3,213.2 390.3,211.2 395.2,209.2 400.1,207.2 405.0,205.1 409.9,203.0 414.8,200.8 419.8,198.6 424.7,196.4 429.6,194.2 434.5,191.9 439.4,189.6 444.3,187.2 449.3,184.8 454.2,182.4 459.1,179.9 464.0,177.4 468.9,174.9 473.8,172.3 478.8,169.7 483.7,167.1 488.6,164.4 493.5,161.7 498.4,158.9 503.3,156.2 508.3,153.3 513.2,150.5 518.1,147.6 523.0,144.7 527.9,141.7 532.8,138.7 537.8,135.7 542.7,132.7 547.6,129.6 552.5,126.4 557.4,123.3 562.3,120.1 567.2,116.9 572.2,113.6 577.1,110.3 582.0,106.9 586.9,103.6 591.8,100.2 596.8,96.7 601.7,93.2 606.6,89.7 611.5,86.2 616.4,82.6'/>
+<circle cx='340.5' cy='229.6' r='4' fill='none' stroke='#b06a3b' stroke-width='2'/>
+<text x='330.5' y='219.6' font-size='12' fill='#b06a3b' text-anchor='end'>2.7 dB</text>
+<text x='330.5' y='235.6' font-size='11' fill='#9a938a' text-anchor='end'>σ=λ/16</text>
+<circle cx='570.9' cy='114.4' r='4' fill='none' stroke='#b06a3b' stroke-width='2'/>
+<text x='578.9' y='134.4' font-size='12' fill='#b06a3b'>10.7 dB</text>
+<text x='578.9' y='149.4' font-size='11' fill='#9a938a'>σ=λ/8</text>
+<text x='28' y='328' font-size='11' fill='#9a938a'>这数怎么读：σ=λ/16 掉 2.7 dB，σ=λ/8 掉 10.7 dB——同样一面镜子，精度差一倍，等于口径砍掉一半多。</text>
+</svg>

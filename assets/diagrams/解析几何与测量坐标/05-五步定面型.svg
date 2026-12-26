@@ -1,0 +1,42 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='380' viewBox='0 0 780 380' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='380' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>定一个面型：五步，两个岔口</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>顺序不能倒：先定用途，再定 e，最后按波长验收</text>
+<rect x='28' y='88' width='210' height='44' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='42' y='107' font-size='13' fill='#2f5540' font-weight='bold'>1 定用途</text>
+<text x='42' y='123' font-size='10' fill='#9a938a'>点聚焦 / 线聚焦 / 成像</text>
+<line x1='68' y1='132' x2='68' y2='144' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='64,139 68,144 72,139' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='144' width='210' height='44' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='42' y='163' font-size='13' fill='#2f5540' font-weight='bold'>2 选 e</text>
+<text x='42' y='179' font-size='10' fill='#9a938a'>e&lt;1、e=1、e&gt;1 三选一</text>
+<line x1='68' y1='188' x2='68' y2='200' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='64,195 68,200 72,195' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='200' width='210' height='44' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='42' y='219' font-size='13' fill='#2f5540' font-weight='bold'>3 定尺寸</text>
+<text x='42' y='235' font-size='10' fill='#9a938a'>口径 D 与焦径比 N=f/D</text>
+<line x1='68' y1='244' x2='68' y2='256' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='64,251 68,256 72,251' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='256' width='210' height='44' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='42' y='275' font-size='13' fill='#2f5540' font-weight='bold'>4 校面型</text>
+<text x='42' y='291' font-size='10' fill='#9a938a'>σ 与 λ 的比，算损失</text>
+<line x1='68' y1='300' x2='68' y2='312' stroke='#b06a3b' stroke-width='1.4'/>
+<polyline points='64,307 68,312 72,307' fill='none' stroke='#b06a3b' stroke-width='1.4'/>
+<rect x='28' y='312' width='210' height='44' rx='5' fill='#f3efe6' stroke='#dcd5c7'/>
+<text x='42' y='331' font-size='13' fill='#2f5540' font-weight='bold'>5 验收</text>
+<text x='42' y='347' font-size='10' fill='#9a938a'>写清 σ 口径与可用频段</text>
+<rect x='290' y='96' width='330' height='86' rx='6' fill='#fdf3ec' stroke='#e8c9b7'/>
+<text x='304' y='118' font-size='12' fill='#b06a3b' font-weight='bold'>岔口一：用途错</text>
+<text x='304' y='138' font-size='11' fill='#6b6660'>槽式是柱面、焦是线，按点聚焦算跟踪，</text>
+<text x='304' y='156' font-size='11' fill='#6b6660'>误差预算会差一个量级。先问聚到点还是线。</text>
+<rect x='290' y='204' width='330' height='120' rx='6' fill='#eef3ec' stroke='#c9d8c1'/>
+<text x='304' y='226' font-size='12' fill='#2f5540' font-weight='bold'>岔口二：σ 的口径</text>
+<text x='304' y='246' font-size='11' fill='#6b6660'>面误差与光程误差差两倍，损失差约四倍。</text>
+<text x='304' y='264' font-size='11' fill='#6b6660'>验收单只写“λ/16”不算数，要写</text>
+<text x='304' y='282' font-size='11' fill='#6b6660'>“面偏差 RMS ≤ λ/16”或“光程偏差 ≤ λ/16”。</text>
+<text x='304' y='304' font-size='11' fill='#6b6660'>口径一混，同一个数能读出两个结论。</text>
+<text x='640' y='120' font-size='11' fill='#b06a3b'>σ 超 λ/8？</text>
+<text x='640' y='140' font-size='11' fill='#b06a3b'>损失 &gt;10 dB，</text>
+<text x='640' y='158' font-size='11' fill='#b06a3b'>重做面型或降频，</text>
+<text x='640' y='176' font-size='11' fill='#b06a3b'>二选一。</text>
+</svg>
