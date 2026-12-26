@@ -55,6 +55,25 @@ def subdirs(path):
     return out
 
 
+def first_image(path, rel):
+    """取正文第一张图，作为首页幻灯片的配图；取不到留空，前端自己画封面。"""
+    try:
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+    except Exception:
+        return ""
+    m = re.search(r"!\[[^\]]*\]\(([^)\s]+)", text)
+    if not m:
+        return ""
+    u = m.group(1).strip()
+    if u.startswith(("http://", "https://", "data:")):
+        return ""
+    if u.lstrip("/").startswith("assets/"):
+        return u.lstrip("/")
+    p = os.path.normpath(os.path.join(os.path.dirname(rel), u)).replace(os.sep, "/")
+    return p if p.startswith("assets/") else ""
+
+
 def doc_entry(folder, fn):
     fm = front_matter(os.path.join(folder, fn))
     rel = os.path.relpath(os.path.join(folder, fn), ROOT).replace(os.sep, "/")
@@ -67,6 +86,7 @@ def doc_entry(folder, fn):
         "updated": fm.get("updated") or "",
         "summary": fm.get("summary") or "",
         "order": order_of(fm),
+        "cover": first_image(os.path.join(folder, fn), rel),
     }
 
 
