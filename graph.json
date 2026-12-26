@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 13:45",
+ "generated": "2026-12-26 13:46",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -270,7 +270,7 @@
     "测量"
    ],
    "updated": "2026-12-23",
-   "degree": 3
+   "degree": 4
   },
   {
    "id": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
@@ -398,9 +398,14 @@
    "domain": "高等数学",
    "chapter": "解析几何与测量坐标",
    "order": 9999.0,
-   "tags": [],
-   "updated": "",
-   "degree": 1
+   "tags": [
+    "坐标变换",
+    "高斯投影",
+    "施工坐标",
+    "放样"
+   ],
+   "updated": "2026-12-26",
+   "degree": 4
   }
  ],
  "edges": [
@@ -579,8 +584,8 @@
     "tag",
     "term"
    ],
-   "total": 5.91,
-   "strength": 98,
+   "total": 5.94,
+   "strength": 99,
    "cite_from": [
     "kb/地球地理/地球的量与形/经纬网不是方格纸.md"
    ],
@@ -603,6 +608,23 @@
    ],
    "cite_to": [
     "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md"
+   ]
+  },
+  {
+   "source": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
+   "target": "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md",
+   "types": [
+    "cite",
+    "series",
+    "term"
+   ],
+   "total": 5.66,
+   "strength": 94,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md"
+   ],
+   "cite_to": [
+    "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md"
    ]
   },
   {
@@ -699,7 +721,7 @@
     "cite",
     "term"
    ],
-   "total": 5.09,
+   "total": 5.08,
    "strength": 85,
    "cite_from": [
     "kb/高等数学/极限与连续/中值定理为什么重要.md"
@@ -734,8 +756,8 @@
     "cite",
     "term"
    ],
-   "total": 4.95,
-   "strength": 83,
+   "total": 4.94,
+   "strength": 82,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
    ],
@@ -836,13 +858,30 @@
     "cite",
     "term"
    ],
-   "total": 4.26,
+   "total": 4.27,
    "strength": 71,
    "cite_from": [
     "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md"
    ],
    "cite_to": [
     "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md"
+   ]
+  },
+  {
+   "source": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
+   "target": "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md",
+   "types": [
+    "cite",
+    "tag",
+    "term"
+   ],
+   "total": 4.26,
+   "strength": 71,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md"
+   ],
+   "cite_to": [
+    "kb/地球地理/地球的量与形/经纬网不是方格纸.md"
    ]
   },
   {
@@ -863,13 +902,29 @@
    ]
   },
   {
+   "source": "kb/地球地理/地球的量与形/地球到底是个什么形状.md",
+   "target": "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md",
+   "types": [
+    "cite",
+    "term"
+   ],
+   "total": 4.17,
+   "strength": 69,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md"
+   ],
+   "cite_to": [
+    "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
+   ]
+  },
+  {
    "source": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
    "target": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
    "types": [
     "cite",
     "term"
    ],
-   "total": 4.1,
+   "total": 4.11,
    "strength": 68,
    "cite_from": [
     "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md"
@@ -879,14 +934,31 @@
    ]
   },
   {
+   "source": "kb/高等数学/导数与变化率/导数就是放大看像直线.md",
+   "target": "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md",
+   "types": [
+    "cite",
+    "domain",
+    "term"
+   ],
+   "total": 3.97,
+   "strength": 66,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md"
+   ],
+   "cite_to": [
+    "kb/高等数学/导数与变化率/导数就是放大看像直线.md"
+   ]
+  },
+  {
    "source": "kb/地球地理/地球的量与形/地球到底是个什么形状.md",
    "target": "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md",
    "types": [
     "cite",
     "term"
    ],
-   "total": 3.65,
-   "strength": 61,
+   "total": 3.62,
+   "strength": 60,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -911,8 +983,8 @@
     "cite",
     "term"
    ],
-   "total": 3.56,
-   "strength": 59,
+   "total": 3.59,
+   "strength": 60,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -1047,7 +1119,7 @@
     "series",
     "term"
    ],
-   "total": 2.82,
+   "total": 2.8,
    "strength": 47
   },
   {
@@ -1061,22 +1133,13 @@
    "strength": 40
   },
   {
-   "source": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
-   "target": "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md",
-   "types": [
-    "series"
-   ],
-   "total": 2.0,
-   "strength": 33
-  },
-  {
    "source": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
    "target": "kb/高等数学/极限与连续/无穷小到底是不是零.md",
    "types": [
     "chapter",
     "term"
    ],
-   "total": 1.9,
+   "total": 1.91,
    "strength": 32
   },
   {
@@ -1090,14 +1153,15 @@
    "strength": 30
   },
   {
-   "source": "kb/高等数学/导数与变化率/导数就是放大看像直线.md",
+   "source": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
    "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
    "types": [
-    "domain",
+    "chapter",
+    "tag",
     "term"
    ],
-   "total": 1.76,
-   "strength": 29
+   "total": 1.67,
+   "strength": 28
   },
   {
    "source": "kb/中国房地产/制度的起点/分税制：地方政府的钱从哪里来.md",
@@ -1106,7 +1170,7 @@
     "chapter",
     "term"
    ],
-   "total": 1.62,
+   "total": 1.6,
    "strength": 27
   },
   {
@@ -1164,22 +1228,13 @@
    "strength": 26
   },
   {
-   "source": "kb/地球地理/地球的量与形/经纬网不是方格纸.md",
+   "source": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
    "target": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
    "types": [
     "term"
    ],
-   "total": 1.44,
-   "strength": 24
-  },
-  {
-   "source": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
-   "target": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
-   "types": [
-    "term"
-   ],
-   "total": 1.31,
-   "strength": 22
+   "total": 1.27,
+   "strength": 21
   },
   {
    "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
@@ -1187,7 +1242,7 @@
    "types": [
     "term"
    ],
-   "total": 1.28,
+   "total": 1.27,
    "strength": 21
   },
   {
@@ -1196,7 +1251,7 @@
    "types": [
     "term"
    ],
-   "total": 1.1,
+   "total": 1.08,
    "strength": 18
   },
   {
@@ -1205,7 +1260,7 @@
    "types": [
     "term"
    ],
-   "total": 1.09,
+   "total": 1.07,
    "strength": 18
   }
  ]
