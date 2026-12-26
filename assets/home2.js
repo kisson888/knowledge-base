@@ -3,7 +3,38 @@
 (function () {
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
-  var MAN = null, DEG = null, BUSY = false, CVR = null, CV = {};
+  var MAN = null, DEG = null, BUSY = false;
+  /* 封面直链写死在脚本里：少一次请求，也不会被 json 缓存卡住；换图要动版本号 */
+  var CVX = {
+    "kb/使用说明/知识库怎么用.md": "https://aka.doubaocdn.com/s/oI2VrsmISq",
+    "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md": "https://aka.doubaocdn.com/s/m5i6RudLKc",
+    "kb/云服务与部署/双线路发布/双线路部署.md": "https://aka.doubaocdn.com/s/6pMXxpSO3K",
+    "kb/云服务与部署/双线路发布/子路径部署的路径陷阱.md": "https://aka.doubaocdn.com/s/h64F9xCTLZ",
+    "kb/云服务与部署/双线路发布/索引自动重建.md": "https://aka.doubaocdn.com/s/8k1dgwsKq5",
+    "kb/饮食与菜系/中国菜系与滇菜/中国菜系谱系与区域划分.md": "https://aka.doubaocdn.com/s/bWPqNZ7ZVX",
+    "kb/饮食与菜系/中国菜系与滇菜/滇菜体系总纲：五条机制与四项判据.md": "https://aka.doubaocdn.com/s/eF79jbRZMV",
+    "kb/饮食与菜系/中国菜系与滇菜/宣威火腿：从鲜腿到五项指标.md": "https://aka.doubaocdn.com/s/eh9h9dwNZP",
+    "kb/饮食与菜系/中国菜系与滇菜/酸笋与乳酸发酵：中段的风险.md": "https://aka.doubaocdn.com/s/5g9tkguAq1",
+    "kb/时空与力/力学的边界/量纲与量级：三步判断该用哪套力学.md": "https://aka.doubaocdn.com/s/CYAVaZmjfC",
+    "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md": "https://aka.doubaocdn.com/s/Aiz6nlVuvk",
+    "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md": "https://aka.doubaocdn.com/s/JE1EmYOJqf",
+    "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md": "https://aka.doubaocdn.com/s/oQSwkMvGb7",
+    "kb/中国房地产/制度的起点/土地的第一槌：1987 年深圳土地拍卖.md": "https://aka.doubaocdn.com/s/CC9gmdXWB7",
+    "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md": "https://aka.doubaocdn.com/s/MhVkeEEgjP",
+    "kb/中国房地产/制度的起点/分税制：地方政府的钱从哪里来.md": "https://aka.doubaocdn.com/s/5hejL2nOQy",
+    "kb/地球地理/地球的量与形/地球到底是个什么形状.md": "https://aka.doubaocdn.com/s/lOhRW9EyRN",
+    "kb/地球地理/地球的量与形/经纬网不是方格纸.md": "https://aka.doubaocdn.com/s/NJjqtVd5ih",
+    "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md": "https://aka.doubaocdn.com/s/rULlAxthbe",
+    "kb/高等数学/极限与连续/中值定理为什么重要.md": "https://aka.doubaocdn.com/s/SbTLPj6Mhr",
+    "kb/高等数学/极限与连续/无穷小到底是不是零.md": "https://aka.doubaocdn.com/s/d8U9b5pf5p",
+    "kb/高等数学/极限与连续/极限不是「越来越接近」.md": "https://aka.doubaocdn.com/s/9fqFU9sjXz",
+    "kb/高等数学/极限与连续/连续与可导之间隔着什么.md": "https://aka.doubaocdn.com/s/tQvCqbByEx",
+    "kb/高等数学/导数与变化率/导数就是放大看像直线.md": "https://aka.doubaocdn.com/s/U3dmpzIMM8",
+    "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md": "https://aka.doubaocdn.com/s/UwuAPTZoqk",
+    "kb/高等数学/解析几何与测量坐标/坐标变换链：从大地坐标到图纸.md": "https://aka.doubaocdn.com/s/20VIWsAk6Z",
+    "kb/词语探源/数学的词源/代数与算法：同一个人的两个名字.md": "https://aka.doubaocdn.com/s/OwlfBnSUUP"
+  };
+
   var NH = { items: [], i: 0, timer: 0, pause: false };
   var COLORS = ["#b4471f", "#2f5540", "#3b5f8a", "#8a6a2f", "#6d4c7d", "#2f6f6f"];
   var SLIDES = 8;
@@ -15,8 +46,8 @@
   }
   function enc(s) { return encodeURIComponent(String(s)); }
   function url(p) { return BASE + String(p).split("/").map(encodeURIComponent).join("/"); }
-  function get(p) {
-    return fetch(BASE + p, { cache: "force-cache" }).then(function (r) {
+  function get(p, mode) {
+    return fetch(BASE + p, { cache: mode || "force-cache" }).then(function (r) {
       if (!r.ok) throw new Error(p + " HTTP " + r.status);
       return r.json();
     });
@@ -61,13 +92,13 @@
   function slideHTML(it, i, color) {
     var x = it.doc;
     var fall = x.cover ? url(x.cover) : plate(it, color);
-    var ext = (CV[x.path] && CV[x.path].img) || "";
+    var ext = CVX[x.path] || "";
     /* 三档题图：外部实拍图（失败自动退回）→ 正文首图 → 现场画的色块封面 */
     var picA;
     if (ext) {
       picA = '<a class="nh-pic nh-ext" href="#/p/' + enc(x.path) + '" style="background-image:url(' + esc(fall) + ')">' +
-        '<img src="' + esc(ext) + '" alt="' + esc(x.title) + '" loading="eager" ' +
-        'onerror="this.style.visibility=\'hidden\'"></a>';
+        '<img src="' + esc(ext) + '" alt="' + esc(x.title) + '" loading="eager" referrerpolicy="no-referrer" ' +
+        'onerror="this.style.display=\'none\';this.parentNode.classList.remove(\'nh-ext\')"></a>';
     } else {
       picA = '<a class="nh-pic" href="#/p/' + enc(x.path) + '" style="background-image:url(' + esc(fall) + ')"></a>';
     }
@@ -130,11 +161,9 @@
     BUSY = true;
     Promise.all([
       MAN ? Promise.resolve(MAN) : get("manifest.json"),
-      DEG ? Promise.resolve(DEG) : get("graph.json").catch(function () { return { nodes: [] }; }),
-      CVR ? Promise.resolve(CVR) : get("assets/cv.json?v=4").catch(function () { return { docs: {} }; })
+      DEG ? Promise.resolve(DEG) : get("graph.json").catch(function () { return { nodes: [] }; })
     ]).then(function (res) {
-      MAN = res[0]; DEG = res[1]; CVR = res[2];
-      CV = (CVR && CVR.docs) || {};
+      MAN = res[0]; DEG = res[1];
       var all = flat(MAN);
       var done = all.filter(function (f) { return f.doc.status === "done"; });
       var meta = /使用说明|关于|目录/;
@@ -210,6 +239,7 @@
         }).join("") + '</div><a class="nh-more" href="#/t">全部标签 ' + (MAN.tags || []).length + ' 个 →</a></div>';
       h += "</section>";
 
+      document.body.classList.add("nh-home");
       view.innerHTML = h;
       paint();
       start();
@@ -231,6 +261,17 @@
         if (ev.key === "ArrowLeft") go(NH.i - 1);
         else if (ev.key === "ArrowRight") go(NH.i + 1);
       };
+      var kd = "";
+      done.forEach(function (f) {
+        var u = String(f.doc.updated || "");
+        if (u > kd) kd = u;
+      });
+      var kv = document.getElementById("kver");
+      if (kv) {
+        kv.innerHTML = "内核 <b>v" + (kd ? kd.replace(/-/g, ".") : "—") + "</b><em>|</em>" +
+          (MAN.stats.done || done.length) + " 篇<em>|</em>" + (MAN.stats.chapters || 0) + " 章" +
+          "<em>|</em>换皮不换号";
+      }
       document.title = "半亩书阁 · 个人知识库";
       window.scrollTo(0, 0);
     }).catch(function () {
@@ -245,7 +286,7 @@
       /* 老首页每次重渲染都会带回 .hero，见到就替换；非首页（文章、标签、归档）不动 */
       var hero = view.querySelector(".hero");
       if (hero && !document.getElementById("nhStage")) build();
-      if (!hero) stop();
+      if (!hero && !document.getElementById("nhStage")) { stop(); document.body.classList.remove("nh-home"); }
     });
     obs.observe(view, { childList: true });
   }
