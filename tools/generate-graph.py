@@ -17,6 +17,9 @@
 cite 的方向存在边的 cite_from / cite_to 两个字段里：
     cite_from 里的篇，正文里链到了 cite_to 里的篇。
     两篇互相引用时两个字段都包含两篇，前端按“互引”处理。
+
+rule v3：从「八、关联文档」每条链接后的词里取语义关系（semantic），
+供前端按同源/因果/对照/递进/反例/换算六类分色；同时把 stage 写进节点。
 """
 import datetime
 import json
@@ -41,6 +44,9 @@ WEIGHTS = {
 TERM_MIN = 0.10      # 概念相似度门槛
 TAG_MIN = 0.20       # 标签相似度门槛
 EDGE_CAP = 6.0       # 一对节点总强度上限
+
+# 语义关系：写在「八、关联文档」每条链接后的词，决定边的语义类型与配色
+REL_TYPES = ['同源', '因果', '对照', '递进', '反例', '换算']
 
 # 概念词表：只收能跨篇复用的名词，不收形容词与泛词
 CONCEPTS = [
@@ -80,20 +86,31 @@ def rel_targets(body, doc_path):
     """抽出正文里的站内 .md 引用，分成「关联文档」与「正文提及」两档。
 
     关联文档段的引用是作者明确指定的上下游，权重高；正文里的顺带一提权重低。
+    关联文档段每条链接后写的语义词（同源/因果/对照/递进/反例/换算）一并取出，
+    供 graph.json 的 semantic 字段与前端分色使用。
     """
     base = os.path.dirname(doc_path)
     parts = re.split(r'^##\s+(.+?)\s*$', body, flags=re.M)
     sections = {}
     for i in range(1, len(parts) - 1, 2):
         sections[parts[i].strip()] = parts[i + 1]
-    out = {}
+    out, sem = {}, {}
     for name, seg in sections.items():
         weight = 3.0 if name.startswith('八、') else 1.2
-        for m in re.finditer(r'\]\(([^)\s]+\.md)\)', seg):
+        is_rel = name.startswith('八、')
+        for line in seg.splitlines():
+            m = re.search(r'\]\(([^)\s]+\.md)\)', line)
+            if not m:
+                continue
             tgt = m.group(1)
             p = os.path.normpath(os.path.join(base, tgt)).replace(os.sep, '/')
             out[p] = max(out.get(p, 0), weight)
-    return out
+            if is_rel:
+                for t in REL_TYPES:
+                    if t in line:
+                        sem.setdefault(p, t)
+                        break
+    return out, sem
 
 
 def norm_order(v):
@@ -137,10 +154,11 @@ def main():
         meta, body = load_meta(os.path.join(ROOT, doc['path']))
         doc['tags'] = meta.get('tags', doc['tags']) or doc['tags']
         doc['order'] = meta.get('order', doc['order'])
+        doc['stage'] = meta.get('stage', '')
         cnt = {t: body.count(t) for t in CONCEPTS}
         total = sum(cnt.values()) or 1
         doc['tf'] = {k: v / total for k, v in cnt.items() if v}
-        doc['cites'] = rel_targets(body, doc['path'])
+        doc['cites'], doc['sem'] = rel_targets(body, doc['path'])
 
     # TF-IDF
     n = len(docs)
@@ -156,13 +174,15 @@ def main():
     # cite 的方向单独记一份：pair 的 key 是排序后的路径对，方向在这里保住
     cite_dir = {}
 
-    def add(a, b, typ, w):
+    def add(a, b, typ, w, sem=None):
         if a == b:
             return
         key = tuple(sorted([a, b]))
-        item = pair.setdefault(key, {'types': {}, 'total': 0.0})
+        item = pair.setdefault(key, {'types': {}, 'total': 0.0, 'sem': set()})
         item['types'][typ] = max(item['types'].get(typ, 0), round(w, 2))
         item['total'] = min(EDGE_CAP, item['total'] + w)
+        if sem:
+            item['sem'].add(sem)
 
     chapters = {}
     for doc in docs:
@@ -182,7 +202,7 @@ def main():
     for doc in docs:
         for tgt, w in doc['cites'].items():
             if tgt in by_path:
-                add(doc['path'], tgt, 'cite', w)
+                add(doc['path'], tgt, 'cite', w, doc['sem'].get(tgt))
                 d = cite_dir.setdefault(tuple(sorted([doc['path'], tgt])),
                                         {'from': set(), 'to': set()})
                 d['from'].add(doc['path'])
@@ -219,6 +239,7 @@ def main():
         e = {
             'source': a, 'target': b,
             'types': sorted(item['types'].keys()),
+            'semantic': sorted(item['sem']),
             'total': round(item['total'], 2),
             'strength': strength,
         }
@@ -235,12 +256,13 @@ def main():
     nodes = [{
         'id': d['path'], 'title': d['title'], 'domain': d['domain'],
         'chapter': d['chapter'], 'order': d['order'], 'tags': d['tags'],
+        'stage': d.get('stage', ''),
         'updated': d['updated'], 'degree': deg[d['path']],
     } for d in docs]
 
     graph = {
         'generated': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'),
-        'rule_version': 'v2',
+        'rule_version': 'v3',
         'weights': WEIGHTS,
         'nodes': nodes,
         'edges': edges,

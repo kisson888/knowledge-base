@@ -10,6 +10,12 @@
 <link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="stylesheet" href="assets/polish.css?v=16">
 <link rel="stylesheet" href="assets/graphmap.css?v=28">
+<style>
+/* 语义关系筛选下拉，只这一页用，不进公共样式表 */
+.gf-rel{height:28px;border:1px solid #e7e2da;border-radius:7px;background:#fff;color:#4a4640;font-size:12.5px;padding:0 6px;margin-left:2px;cursor:pointer}
+.gf-legend .relsep{color:#9a938a;margin-left:10px}
+.gf-legend .relsep+span i{border:none;border-top:2px solid #c8c2b8;height:0}
+</style>
 <script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <script>
 /* 数据和图不跟着新文章更新，八成是浏览器把 json 锁在缓存里：这里把 force-cache 改成每次都向服务器核一下 */
@@ -44,6 +50,7 @@
     <p>每一篇是一个点。正文里互相引用的、同章相邻的、标签和概念相近的，就连一条线。线越粗，关系越紧。</p>
     <p>点一个点，下面看它引了谁、又被谁引；按住能拖开，滚轮能缩放，空白处拖动可以平移。</p>
     <p>点「局部」，只留这一篇和它直接相连的几篇，其余的收起来。</p>
+    <p>线按六类语义关系分色：同源、因果、对照、递进、反例、换算，都写在每篇「八、关联文档」的链接后面；灰虚线是同章、同域、标签相近的结构边。右上角下拉框可以只留一类。</p>
   </div>
 
   <div class="gf-stage" id="stage">
@@ -54,6 +61,15 @@
       <button type="button" data-act="labels" class="on" title="显示或隐藏篇名">篇名</button>
       <button type="button" data-act="in" title="放大">＋</button>
       <button type="button" data-act="out" title="缩小">－</button>
+      <select id="relsel" class="gf-rel" title="只看某一类关系">
+        <option value="all">全部关系</option>
+        <option value="同源">同源</option>
+        <option value="因果">因果</option>
+        <option value="对照">对照</option>
+        <option value="递进">递进</option>
+        <option value="反例">反例</option>
+        <option value="换算">换算</option>
+      </select>
     </div>
     <div class="gf-legend" id="legend"></div>
     <div class="gf-hint" id="hint">点一个点看看</div>
@@ -95,7 +111,7 @@
   <div id="fgen"></div>
 </div></footer>
 
-<script src="assets/graphmap.js?v=29"></script>
+<script src="assets/graphmap.js?v=30"></script>
 <script>
 (function () {
   var fg = document.getElementById("fgen");
