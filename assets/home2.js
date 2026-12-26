@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
-  var MAN = null, DEG = null, BUSY = false;
+  var MAN = null, DEG = null, BUSY = false, CVR = null, CV = {};
   var NH = { items: [], i: 0, timer: 0, pause: false };
   var COLORS = ["#b4471f", "#2f5540", "#3b5f8a", "#8a6a2f", "#6d4c7d", "#2f6f6f"];
   var SLIDES = 8;
@@ -60,14 +60,22 @@
 
   function slideHTML(it, i, color) {
     var x = it.doc;
-    var fall = plate(it, color);
-    var pic = x.cover ? url(x.cover) : fall;
+    var fall = x.cover ? url(x.cover) : plate(it, color);
+    var ext = (CV[x.path] && CV[x.path].img) || "";
+    /* 三档题图：外部实拍图（失败自动退回）→ 正文首图 → 现场画的色块封面 */
+    var picA;
+    if (ext) {
+      picA = '<a class="nh-pic nh-ext" href="#/p/' + enc(x.path) + '" style="background-image:url(' + esc(fall) + ')">' +
+        '<img src="' + esc(ext) + '" alt="' + esc(x.title) + '" loading="eager" ' +
+        'onerror="this.style.visibility=\'hidden\'"></a>';
+    } else {
+      picA = '<a class="nh-pic" href="#/p/' + enc(x.path) + '" style="background-image:url(' + esc(fall) + ')"></a>';
+    }
     var tags = (x.tags || []).slice(0, 3).map(function (t) {
       return '<a class="nh-tgp" href="#/t/' + enc(t) + '">' + esc(t) + "</a>";
     }).join("");
     return '<div class="nh-slide' + (i === NH.i ? " on" : "") + '">' +
-      '<a class="nh-pic" href="#/p/' + enc(x.path) + '"' + (x.cover ? "" : ' style="background-image:url(' + esc(fall) + ')"') + '>' +
-      '<img src="' + esc(pic) + '" alt="' + esc(x.title) + '" loading="lazy"></a>' +
+      picA +
       '<div class="nh-tx"><p class="nh-k">' + esc(it.kind) + '<em> · ' + esc(it.domain.name) + "</em></p>" +
       '<h2 class="nh-t"><a href="#/p/' + enc(x.path) + '">' + esc(x.title) + "</a></h2>" +
       '<p class="nh-s">' + esc(x.summary || "这一篇没有写摘要。") + "</p>" +
@@ -122,9 +130,11 @@
     BUSY = true;
     Promise.all([
       MAN ? Promise.resolve(MAN) : get("manifest.json"),
-      DEG ? Promise.resolve(DEG) : get("graph.json").catch(function () { return { nodes: [] }; })
+      DEG ? Promise.resolve(DEG) : get("graph.json").catch(function () { return { nodes: [] }; }),
+      CVR ? Promise.resolve(CVR) : get("assets/cv.json?v=4").catch(function () { return { docs: {} }; })
     ]).then(function (res) {
-      MAN = res[0]; DEG = res[1];
+      MAN = res[0]; DEG = res[1]; CVR = res[2];
+      CV = (CVR && CVR.docs) || {};
       var all = flat(MAN);
       var done = all.filter(function (f) { return f.doc.status === "done"; });
       var meta = /使用说明|关于|目录/;

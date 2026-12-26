@@ -22,8 +22,13 @@
 .nh-slide.on{display:flex;gap:20px;animation:nhfade .34s ease;flex:1 1 auto;min-height:0;width:100%}
 @keyframes nhfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .nh-pic{flex:0 0 380px;align-self:stretch;min-height:250px;border-radius:8px;overflow:hidden;
-  background:#fbf9f4 center/contain no-repeat;border:1px solid var(--line);display:block}
+  background:#fbf9f4 center/contain no-repeat;border:1px solid var(--line);display:block;position:relative}
 .nh-pic img{width:100%;height:100%;object-fit:contain;display:block}
+/* 外部实拍题图：铺满（裁切无妨，不是图解），右下角标一句「配图」免得被当史料 */
+.nh-pic.nh-ext{background-size:cover}
+.nh-pic.nh-ext img{object-fit:cover}
+.nh-pic.nh-ext::after{content:"配图";position:absolute;right:8px;bottom:6px;font-size:9.5px;letter-spacing:.6px;
+  color:rgba(255,255,255,.92);background:rgba(0,0,0,.3);border-radius:3px;padding:1px 5px;pointer-events:none}
 .nh-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:2px 0}
 .nh-k{margin:0 0 7px;font-size:10.5px;letter-spacing:2px;color:var(--accent);font-weight:600}
 .nh-k em{font-style:normal;color:var(--faint);letter-spacing:1px}
