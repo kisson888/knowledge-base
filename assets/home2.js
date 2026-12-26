@@ -1,10 +1,10 @@
 /* 首页 v2：一屏看完，靠轮换不靠往下翻（2026-12-26）
    做法：site.js 仍按老结构渲染首页，这一层在渲染后整体换成新首页，
-   不动 site.js 的正文、搜索与路由；非首页不碰。 */
+   不动 site.js 的正文、搜索与路由；换过一次就记号，不重复叠加。 */
 (function () {
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
-  var MAN = null, DEG = null, BUSY = false;
+  var MAN = null, DEG = null, BUSY = false, SIG = "";
   var NH = { items: [], i: 0, timer: 0, pause: false };
 
   function esc(s) {
@@ -117,9 +117,11 @@
         (d.chapters || []).forEach(function (c) { n += (c.docs || []).length; });
         return n + " 篇";
       }
+      var Nd = (MAN.domains || []).length;
+      var NdCn = "一二三四五六七八九十".charAt(Nd - 1) || String(Nd);
       var h = "";
       h += '<section class="nh-top"><p class="eyebrow">杨晓兵的书阁 · 一层一层写下来</p><h1>半亩书阁</h1>' +
-        '<p class="nh-lede">七个领域，一章一章往下写。不按目录堆，按关系读：翻到哪一篇，它都连着别处。</p></section>';
+        '<p class="nh-lede">' + NdCn + '个领域，一章一章往下写。不按目录堆，按关系读：翻到哪一篇，它都连着别处。</p></section>';
       h += '<section class="nh-box"><div class="nh-stage" id="nhStage"></div><div class="nh-ctl" id="nhCtl">' +
         '<button type="button" class="nh-ar" data-go="-1" aria-label="上一篇">‹</button>' +
         '<div class="nh-dots" id="nhDots"></div>' +
@@ -167,8 +169,9 @@
     var view = document.getElementById("view");
     if (!view) return;
     var obs = new MutationObserver(function () {
+      /* 老首页每次重渲染都会带回 .hero，见到就替换；非首页（文章、标签、归档）不动 */
       var hero = view.querySelector(".hero");
-      if (hero && !document.getElementById("nhStage")) build();
+      if (hero && !document.getElementById("nhStage")) { SIG = ""; build(); }
       if (!hero) stop();
     });
     obs.observe(view, { childList: true });
