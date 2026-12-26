@@ -28,8 +28,10 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
   }
-  /* 手机上画布窄，标签留 6 个字就够认，截短了才排得开 */
-  function nameLimit() { return window.innerWidth < 520 ? 6 : 10; }
+  /* 手机上画布窄，标签留几个字排得开 */
+  function nameLimit() { return W < 620 ? 7 : 10; }
+  /* 窄屏画布只有桌面的三分之一宽，同一套力参数会把人挤成一团 */
+  function narrow() { return W < 620; }
   function short(t) {
     var s = String(t || "").split("：")[0];
     /* 篇名长的截一下，密集处标签才不会叠成一团 */
@@ -54,14 +56,14 @@
     var doms = [];
     nodes.forEach(function (n) { if (!n.hidden && doms.indexOf(n.domain) < 0) doms.push(n.domain); });
     if (!doms.length) return;
-    var R = Math.min(W, H) * 0.17;
+    var R = Math.min(W, H) * (narrow() ? 0.34 : 0.17);
     doms.forEach(function (d, di) {
       var cx = W / 2 + Math.cos(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
       var cy = H / 2 + Math.sin(di / doms.length * Math.PI * 2 - Math.PI / 2) * R;
       var group = nodes.filter(function (n) { return !n.hidden && n.domain === d; });
       group.forEach(function (n, k) {
         var a = k / group.length * Math.PI * 2;
-        var r = group.length > 1 ? 26 + k * 4 : 0;
+        var r = group.length > 1 ? (narrow() ? 72 + k * 11 : 26 + k * 4) : 0;
         n.x = cx + Math.cos(a) * r;
         n.y = cy + Math.sin(a) * r;
         n.vx = 0; n.vy = 0; n.fixed = false;
@@ -73,7 +75,11 @@
     var pool = nodes.filter(function (n) { return !n.hidden; });
     if (!pool.length) return;
     var st = strength || 1;
-    var rep = 13200 * st;
+    /* 斥力别一味加码：窄屏加狠了，点会一起撞到画布边上排成一列。
+       先把大体摆开，再用一遍 relax 把挨得太近的点按最小间距推开。 */
+    var rep = (narrow() ? 4200 : 13200) * st;
+    var hardD = narrow() ? 92 : 150;
+    var hardK = narrow() ? 0.3 : 1.1;
     var gs = Math.sqrt(st);
     var cx = W / 2, cy = H / 2;
     /* 横向斥力按画布宽高比给：宽屏拉横铺满，接近方的画布就别拉，免得上下一大片空 */
@@ -91,7 +97,7 @@
           d = Math.sqrt(dx * dx + dy * dy) || 0.01;
           f = rep / (d * d + 900);
           /* 近处再补一道硬斥力：互相全连的那一小簇，点与点之间也要留出放标签的空 */
-          if (d < 150) f += (150 - d) * 1.1 * st;
+          if (d < hardD) f += (hardD - d) * hardK * st;
           /* 画布是横长条，横向斥力给足，图才会铺开，不至于在中间缩成一团 */
           a.fx += dx / d * f * ax; a.fy += dy / d * f;
           b.fx -= dx / d * f * ax; b.fy -= dy / d * f;
@@ -112,8 +118,9 @@
 
       for (i = 0; i < pool.length; i++) {
         a = pool[i];
-        a.fx += (cx - a.x) * 0.019 / gs;
-        a.fy += (cy - a.y) * 0.019 / gs;
+        var cen = narrow() ? 0.055 : 0.019;
+        a.fx += (cx - a.x) * cen / gs;
+        a.fy += (cy - a.y) * cen / gs;
         if (a.fixed) { a.vx = 0; a.vy = 0; continue; }
         a.vx = (a.vx + a.fx) * 0.78;
         a.vy = (a.vy + a.fy) * 0.78;
@@ -124,9 +131,35 @@
     }
 
     pool.forEach(function (n) {
-      n.x = Math.max(46, Math.min(W - 46, n.x));
-      n.y = Math.max(40, Math.min(H - 40, n.y));
+      var cm = narrow() ? 18 : 46, cmy = narrow() ? 18 : 40;
+      n.x = Math.max(cm, Math.min(W - cm, n.x));
+      n.y = Math.max(cmy, Math.min(H - cmy, n.y));
     });
+  }
+
+  /* 最小间距约束：力导向收尾常有两个点落在几乎同一处，手机屏上就成了一个黑疙瘩。
+     这里只做几何推挤，不参与力学，推开到 minD 为止，各让一半，谁也别把谁顶出画布。 */
+  function relax(minD, iters) {
+    var pool = nodes.filter(function (n) { return !n.hidden; });
+    var cm = narrow() ? 18 : 46, cmy = narrow() ? 18 : 40;
+    for (var it = 0; it < (iters || 80); it++) {
+      var moved = false;
+      for (var i = 0; i < pool.length; i++) {
+        for (var j = i + 1; j < pool.length; j++) {
+          var a = pool[i], b = pool[j];
+          var dx = b.x - a.x, dy = b.y - a.y;
+          var d = Math.sqrt(dx * dx + dy * dy);
+          if (d >= minD) continue;
+          if (d < 0.001) { var ang = ((i * 7 + j * 13) % 360) / 180 * Math.PI; dx = Math.cos(ang); dy = Math.sin(ang); d = 1; }
+          var s2 = (minD - d) * 0.5 * 0.94;
+          var px = dx / d * s2, py = dy / d * s2;
+          a.x = Math.max(cm, Math.min(W - cm, a.x - px)); a.y = Math.max(cmy, Math.min(H - cmy, a.y - py));
+          b.x = Math.max(cm, Math.min(W - cm, b.x + px)); b.y = Math.max(cmy, Math.min(H - cmy, b.y + py));
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
   }
 
   /* 量真的字宽，比按字数乘系数准，边上就不会被长标题顶出去 */
@@ -154,9 +187,9 @@
       var w = Math.max(x1 - x0, 90), h = Math.max(y1 - y0, 90);
       /* 上面有工具条、下面有图例，两头都多留一点，首行字才不会被压住。
          局部图点少、四周本来就松，两头只留够避让的就行，别把图往中间挤 */
-      var padT = pad + (localMode ? 10 : 18);
-      var padB = pad + (localMode ? 12 : 26);
-      view.k = Math.max(0.42, Math.min((W - pad * 2) / w, (H - padT - padB) / h, 2.6));
+      var padT = pad + (narrow() ? 8 : localMode ? 10 : 18);
+      var padB = pad + (narrow() ? 10 : localMode ? 12 : 26);
+      view.k = Math.max(narrow() ? 0.55 : 0.42, Math.min((W - pad * 2) / w, (H - padT - padB) / h, 2.6));
       view.x = W / 2 - (x0 + x1) / 2 * view.k;
       view.y = padT + (H - padT - padB) / 2 - (y0 + y1) / 2 * view.k;
       rescale();
@@ -169,8 +202,9 @@
     /* 字号要抵掉 view.k 的放大缩小，屏幕上看到的大小才恒定。
        k 小的时候（手机上常见）要放得更大，不然字缩成一片 */
     /* 全局图只往下补，不往上吹，不然字一大包围盒就大，越补越小；
-       局部图点少，允许把字撑到 1.9，手机上才看得清 */
-    nodeScale = Math.max(0.42, Math.min(localMode ? 1.9 : 1.0, 1 / view.k));
+       局部图点少，允许把字撑到 1.9，手机上才看得清；窄屏允许到 1.4 */
+    var cap = narrow() ? 1.4 : localMode ? 1.9 : 1.0;
+    nodeScale = Math.max(0.42, Math.min(cap, 1 / view.k));
     /* 局部图里点少，圆点和字样整体放一点，不至于满屏留白配几个小点 */
     var extra = localMode ? 1.95 : 1;
     nodes.forEach(function (n) {
@@ -178,7 +212,7 @@
       var base = 3.4 + (n.degree || 0) * 0.95;
       n.elC.setAttribute("r", (base * nodeScale * extra).toFixed(2));
       if (n.elHalo) n.elHalo.setAttribute("r", (base * nodeScale * extra * 2.1).toFixed(2));
-      n.elT.style.fontSize = (11 * nodeScale * (localMode ? 1.16 : 1)).toFixed(2) + "px";
+      n.elT.style.fontSize = (12 * nodeScale * (localMode ? 1.1 : 1)).toFixed(2) + "px";
       /* 局部图里线从中间四处发散，字上难免有线过，背景描边加厚，字就压得住 */
       n.elT.style.strokeWidth = localMode ? "4.6px" : "3px";
     });
@@ -188,6 +222,28 @@
     rescale();
     gRoot.setAttribute("transform",
       "translate(" + view.x.toFixed(2) + "," + view.y.toFixed(2) + ") scale(" + view.k.toFixed(3) + ")");
+  }
+
+  /* 窄屏是竖长画布，力导向收出来常是横着一条：纵向还有大片空着，点却挤在中间。
+     这里只在纵向把点拉开（等比缩放不动，横竖比例不歪），最多拉到 1.7 倍。 */
+  function fillBox() {
+    if (!narrow()) return;
+    var pool = nodes.filter(function (n) { return !n.hidden; });
+    if (pool.length < 2) return;
+    var y0 = Infinity, y1 = -Infinity, x0 = Infinity, x1 = -Infinity;
+    pool.forEach(function (n) {
+      y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y);
+      x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x);
+    });
+    var cm = 18, cmy = 18;
+    var bh = Math.max(1, y1 - y0), bw = Math.max(1, x1 - x0);
+    var roomY = H - cmy * 2, roomX = W - cm * 2;
+    var sy = Math.min(roomY / bh / (roomX / bw), 1.7);
+    if (!(sy > 1.02)) return;
+    var cy = (y0 + y1) / 2;
+    pool.forEach(function (n) {
+      n.y = Math.max(cmy, Math.min(H - cmy, cy + (n.y - cy) * sy));
+    });
   }
 
   /* ---------- 绘制 ---------- */
@@ -254,6 +310,24 @@
       }
       /* 一直被往下推，说明这块地方密，改写到点的上方，免得推出画布 */
       if (push > 1) n.ly = n.y - Number(n.elC.getAttribute("r")) - 8 * nodeScale;
+    });
+    /* 标签去重：按屏上包围盒判，被压住就整条收起，
+       点中或选中的那篇永远保留，密的地方也不至于叠成一团 */
+    var placed = [];
+    var order = chips.slice().sort(function (a, b) { return (b.degree || 0) - (a.degree || 0); });
+    var focus0 = hoverId || selId;
+    order.forEach(function (n) {
+      var hw = (textHalf(n) + 3) * view.k, hh = 7.5 * nodeScale * view.k;
+      var cxs = n.x * view.k + view.x, cys = n.ly * view.k + view.y;
+      var kept = true;
+      if (n.id !== selId && n.id !== focus0) {
+        for (var q = 0; q < placed.length; q++) {
+          var o = placed[q];
+          if (Math.abs(cxs - o.x) < hw + o.hw && Math.abs(cys - o.y) < hh + o.hh) { kept = false; break; }
+        }
+      }
+      if (kept) placed.push({ x: cxs, y: cys, hw: hw, hh: hh });
+      n.elT.style.display = kept ? "" : "none";
     });
     nodes.forEach(function (n) {
       n.elG.setAttribute("transform", "translate(" + n.x.toFixed(2) + "," + n.y.toFixed(2) + ")");
@@ -431,6 +505,8 @@
       } else {
         seedPosition();
         layout(420);
+        relax(narrow() ? 74 : 92, 90);
+        fillBox();
       }
       fitView();
       paint();
@@ -608,6 +684,8 @@
     seedPosition();
     draw();
     layout(420);
+    relax(narrow() ? 74 : 92, 90);
+    fillBox();
     fitView();
     paint();
 
