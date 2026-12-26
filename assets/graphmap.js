@@ -5,6 +5,9 @@
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
   var COLORS = ["#b4471f", "#2f5540", "#3b5f8a", "#8a6a2f", "#6d4c7d", "#2f6f6f"];
+  /* 语义关系配色：八、关联文档里标的六类词，边按类型分色 */
+  var RELC = { "同源": "#6d4c7d", "因果": "#b4471f", "对照": "#2f6f6f", "递进": "#2f5540", "反例": "#8a6a2f", "换算": "#3b5f8a" };
+  var relFilter = "all";
   var NS = "http://www.w3.org/2000/svg";
 
   var stage = document.getElementById("stage");
@@ -256,6 +259,7 @@
     edges.forEach(function (e) {
       var hasCite = (e.types || []).indexOf("cite") >= 0;
       var str = e.strength || 40;
+      var sem = (e.semantic && e.semantic[0]) || "";
       e.bw = 0.7 + str / 100 * 1.6;
       e.bop = 0.42 + str / 100 * 0.5;
       e.el = el("line", {
@@ -264,6 +268,12 @@
         "stroke-dasharray": hasCite ? "0" : "3 3",
         "opacity": e.bop.toFixed(2)
       }, gEdge);
+      /* 有语义的边按六类分色，没标语义的仍是浅灰虚线的结构边 */
+      if (sem && RELC[sem]) {
+        e.el.style.stroke = RELC[sem];
+        e.el.style.strokeDasharray = "0";
+        e.el.setAttribute("data-rel", sem);
+      }
     });
 
     nodes.forEach(function (n) {
@@ -281,6 +291,21 @@
       n.elT = el("text", { "text-anchor": "middle" }, g);
       n.elT.textContent = short(n.title);
       bindNode(n);
+    });
+    applyRel();
+  }
+
+  /* 按关系类型筛：选中一类只留这类语义边，其余收起，节点无关的压暗 */
+  function applyRel() {
+    var on = {};
+    edges.forEach(function (e) {
+      var sem = (e.semantic && e.semantic[0]) || "";
+      var pass = relFilter === "all" || sem === relFilter;
+      if (e.el) e.el.style.display = pass ? "" : "none";
+      if (pass) { on[e.source] = 1; on[e.target] = 1; }
+    });
+    nodes.forEach(function (n) {
+      if (n.elG) n.elG.style.opacity = (relFilter !== "all" && !on[n.id]) ? "0.26" : "";
     });
   }
 
@@ -582,9 +607,19 @@
     legend.innerHTML = doms.map(function (d) {
       return '<span><i style="background:' + d.color + '"></i>' + esc(d.name) + '</span>';
     }).join("");
+    legend.innerHTML += '<span class="relsep">关系</span>' + Object.keys(RELC).map(function (k) {
+      return '<span><i style="border-top-color:' + RELC[k] + '"></i>' + k + '</span>';
+    }).join("") + '<span><i style="border-top-color:#c8c2b8"></i>结构</span>';
   }
 
   function bindStage() {
+    var relsel = document.getElementById("relsel");
+    if (relsel) {
+      relsel.addEventListener("change", function () {
+        relFilter = relsel.value || "all";
+        applyRel();
+      });
+    }
     var drag = null, movedFar = false;
     svg.addEventListener("pointerdown", function (ev) {
       if (ev.target.closest && ev.target.closest(".gn")) return;
