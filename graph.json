@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26 12:49",
+ "generated": "2026-12-26 12:50",
  "rule_version": "v2",
  "weights": {
   "series": 2.0,
@@ -192,7 +192,7 @@
     "退相干"
    ],
    "updated": "2026-12-20",
-   "degree": 4
+   "degree": 3
   },
   {
    "id": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
@@ -383,9 +383,14 @@
    "domain": "高等数学",
    "chapter": "解析几何与测量坐标",
    "order": 9999.0,
-   "tags": [],
-   "updated": "",
-   "degree": 0
+   "tags": [
+    "圆锥曲线",
+    "离心率",
+    "抛物面",
+    "卫星轨道"
+   ],
+   "updated": "2026-12-26",
+   "degree": 5
   }
  ],
  "edges": [
@@ -564,8 +569,8 @@
     "tag",
     "term"
    ],
-   "total": 5.92,
-   "strength": 99,
+   "total": 5.9,
+   "strength": 98,
    "cite_from": [
     "kb/地球地理/地球的量与形/经纬网不是方格纸.md"
    ],
@@ -598,7 +603,7 @@
     "series",
     "term"
    ],
-   "total": 5.49,
+   "total": 5.48,
    "strength": 91,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -632,7 +637,7 @@
     "cite",
     "term"
    ],
-   "total": 5.25,
+   "total": 5.24,
    "strength": 87,
    "cite_from": [
     "kb/高等数学/极限与连续/无穷小到底是不是零.md"
@@ -719,13 +724,47 @@
     "cite",
     "term"
    ],
-   "total": 4.97,
-   "strength": 83,
+   "total": 4.95,
+   "strength": 82,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
    ],
    "cite_to": [
     "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md"
+   ]
+  },
+  {
+   "source": "kb/高等数学/极限与连续/连续与可导之间隔着什么.md",
+   "target": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
+   "types": [
+    "cite",
+    "domain",
+    "term"
+   ],
+   "total": 4.79,
+   "strength": 80,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md"
+   ],
+   "cite_to": [
+    "kb/高等数学/极限与连续/连续与可导之间隔着什么.md"
+   ]
+  },
+  {
+   "source": "kb/高等数学/导数与变化率/导数就是放大看像直线.md",
+   "target": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
+   "types": [
+    "cite",
+    "domain",
+    "term"
+   ],
+   "total": 4.79,
+   "strength": 80,
+   "cite_from": [
+    "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md"
+   ],
+   "cite_to": [
+    "kb/高等数学/导数与变化率/导数就是放大看像直线.md"
    ]
   },
   {
@@ -770,7 +809,7 @@
     "cite",
     "term"
    ],
-   "total": 4.29,
+   "total": 4.28,
    "strength": 71,
    "cite_from": [
     "kb/云服务与部署/双线路发布/索引自动重建.md"
@@ -862,8 +901,8 @@
     "cite",
     "term"
    ],
-   "total": 3.57,
-   "strength": 60,
+   "total": 3.56,
+   "strength": 59,
    "cite_from": [
     "kb/地球地理/地球的量与形/地球到底是个什么形状.md"
    ],
@@ -878,7 +917,7 @@
     "series",
     "term"
    ],
-   "total": 3.3,
+   "total": 3.31,
    "strength": 55
   },
   {
@@ -998,7 +1037,7 @@
     "series",
     "term"
    ],
-   "total": 2.83,
+   "total": 2.81,
    "strength": 47
   },
   {
@@ -1022,6 +1061,16 @@
    "strength": 32
   },
   {
+   "source": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
+   "target": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
+   "types": [
+    "domain",
+    "term"
+   ],
+   "total": 1.79,
+   "strength": 30
+  },
+  {
    "source": "kb/高等数学/导数与变化率/导数就是放大看像直线.md",
    "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
    "types": [
@@ -1032,24 +1081,13 @@
    "strength": 29
   },
   {
-   "source": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
-   "target": "kb/高等数学/极限与连续/极限不是「越来越接近」.md",
-   "types": [
-    "chapter",
-    "tag",
-    "term"
-   ],
-   "total": 1.67,
-   "strength": 28
-  },
-  {
    "source": "kb/中国房地产/制度的起点/分税制：地方政府的钱从哪里来.md",
    "target": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
    "types": [
     "chapter",
     "term"
    ],
-   "total": 1.63,
+   "total": 1.61,
    "strength": 27
   },
   {
@@ -1071,8 +1109,8 @@
    "strength": 27
   },
   {
-   "source": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
-   "target": "kb/高等数学/极限与连续/连续与可导之间隔着什么.md",
+   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
+   "target": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
    "types": [
     "term"
    ],
@@ -1080,13 +1118,13 @@
    "strength": 27
   },
   {
-   "source": "kb/云服务与部署/双线路发布/为什么不要用Worker托管静态文件.md",
-   "target": "kb/高等数学/导数与变化率/导数就是放大看像直线.md",
+   "source": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
+   "target": "kb/高等数学/解析几何与测量坐标/圆锥曲线：一个离心率串起四类曲线.md",
    "types": [
     "term"
    ],
-   "total": 1.6,
-   "strength": 27
+   "total": 1.59,
+   "strength": 26
   },
   {
    "source": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
@@ -1126,6 +1164,15 @@
   },
   {
    "source": "kb/中国房地产/制度的起点/房子从哪来：1980 年那场住房讨论.md",
+   "target": "kb/高等数学/极限与连续/0.999… 到底等不等于 1.md",
+   "types": [
+    "term"
+   ],
+   "total": 1.31,
+   "strength": 22
+  },
+  {
+   "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
    "target": "kb/时空与力/力学的边界/牛顿力学的误差账：从 GPS 到水星近日点.md",
    "types": [
     "term"
@@ -1134,21 +1181,12 @@
    "strength": 21
   },
   {
-   "source": "kb/中国房地产/制度的起点/宪法改了一句话：1988 年土地使用权可以转让.md",
-   "target": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
-   "types": [
-    "term"
-   ],
-   "total": 1.26,
-   "strength": 21
-  },
-  {
    "source": "kb/云服务与部署/双线路发布/索引自动重建.md",
    "target": "kb/时空与力/力学的边界/从力到作用量：最小作用量为什么好用.md",
    "types": [
     "term"
    ],
-   "total": 1.1,
+   "total": 1.09,
    "strength": 18
   },
   {
@@ -1157,7 +1195,7 @@
    "types": [
     "term"
    ],
-   "total": 1.1,
+   "total": 1.09,
    "strength": 18
   }
  ]
