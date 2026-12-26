@@ -1,0 +1,14 @@
+/* 首页 v3.1（2026-12-27）：题图收成 16:9 宽屏，色调往站里的纸色上靠。
+   叠在 home2.css 之后，只盖题图那几行。 */
+
+.nh-pic{flex:0 0 352px;height:198px;aspect-ratio:16/9;align-self:center;border-radius:6px}
+.nh-pic img{filter:saturate(.82) sepia(.10) contrast(.98) brightness(1.02)}
+/* 一层极薄的暖色雾，压掉网图自带的锐利感，跟米白纸面对得上 */
+.nh-pic::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(252,246,236,.13),rgba(60,45,30,.10));mix-blend-mode:multiply}
+.nh-pic.nh-ext::after{right:6px;bottom:5px;font-size:9px;color:rgba(255,252,246,.9);
+  background:rgba(58,44,30,.38);border-radius:2px}
+
+@media (max-width:820px){
+  .nh-pic{flex:0 0 auto;width:100%;height:auto;aspect-ratio:16/9}
+}
