@@ -1,0 +1,30 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='376' viewBox='0 0 780 376' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='376' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>方向差 0.267°，位置差 0.466 米</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>广州 B=23.13°、L=113.32°，3°带 38 带（中央子午线 114°）；图为示意，角度已放大</text>
+<line x1='250' y1='86' x2='250' y2='298' stroke='#9a938a' stroke-width='1.2' stroke-dasharray='6 4'/>
+<text x='240' y='92' font-size='12' fill='#9a938a' text-anchor='end'>坐标北（中央子午线方向）</text>
+<line x1='250' y1='280' x2='286.3' y2='134.5' stroke='#b06a3b' stroke-width='1.8'/>
+<text x='292.3' y='138.5' font-size='12' fill='#b06a3b'>真北</text>
+<path d='M 250 200 A 80 80 0 0 1 269.4 202.4' fill='none' stroke='#a33a2b' stroke-width='1.2'/>
+<text x='234' y='236' font-size='11' fill='#a33a2b'>γ（放大画）</text>
+<line x1='250' y1='280' x2='286.3' y2='134.5' stroke='#b06a3b' stroke-width='1.8'/>
+<circle cx='286.3' cy='134.5' r='3.4' fill='#b06a3b'/>
+<line x1='250' y1='134.5' x2='286.3' y2='134.5' stroke='#a33a2b' stroke-width='1.6'/>
+<line x1='250' y1='129.5' x2='250' y2='139.5' stroke='#a33a2b'/>
+<line x1='286.3' y1='129.5' x2='286.3' y2='139.5' stroke='#a33a2b'/>
+<text x='268.1' y='114.5' font-size='12' fill='#a33a2b' text-anchor='middle'>横向差 0.466 m</text>
+<text x='240' y='184' font-size='12' fill='#2f5540' text-anchor='end'>边长 100 m</text>
+<circle cx='250' cy='280' r='3.8' fill='#2f5540'/>
+<text x='242' y='298' font-size='12' fill='#6b6660' text-anchor='end'>测站 O</text>
+<rect x='472' y='84' width='282' height='176' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='488' y='108' font-size='12' fill='#2f5540' font-weight='bold'>三个数决定方向</text>
+<text x='488' y='134' font-size='12' fill='#6b6660'>γ = (L − L₀)·sin B</text>
+<text x='488' y='156' font-size='12' fill='#6b6660'>= (−0.68°)×0.3928</text>
+<text x='488' y='178' font-size='12' fill='#6b6660'>= −0.267°，合 −16′</text>
+<text x='488' y='204' font-size='12' fill='#6b6660'>横向差 = 边长 × sin γ</text>
+<text x='488' y='226' font-size='12' fill='#6b6660'>= 100 × 0.004661</text>
+<text x='488' y='248' font-size='12' fill='#b06a3b'>≈ 0.466 m</text>
+<text x='28' y='336' font-size='12' fill='#6b6660'>读法：γ 只跟“离中央子午线多远、纬度多高”有关，与仪器无关。带越宽、纬度越高，这个角越大。</text>
+<text x='28' y='358' font-size='11' fill='#9a938a'>示意图。实际 γ=−0.267°，图中角度放大到 14° 才看得清；0.466 m 是实算值，不是按图量的。</text>
+</svg>
