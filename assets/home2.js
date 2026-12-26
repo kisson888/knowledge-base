@@ -1,11 +1,12 @@
-/* 首页 v2：一屏看完，靠轮换不靠往下翻（2026-12-26）
-   做法：site.js 仍按老结构渲染首页，这一层在渲染后整体换成新首页，
-   不动 site.js 的正文、搜索与路由；换过一次就记号，不重复叠加。 */
+/* 首页 v3：图文幻灯片 + 领域地图 + 紧凑上沿（2026-12-26）
+   site.js 仍按老结构渲染首页，这一层在渲染后整体替换；不动 site.js 的正文、搜索与路由。 */
 (function () {
   "use strict";
   var BASE = location.pathname.replace(/[^\/]*$/, "");
-  var MAN = null, DEG = null, BUSY = false, SIG = "";
+  var MAN = null, DEG = null, BUSY = false;
   var NH = { items: [], i: 0, timer: 0, pause: false };
+  var COLORS = ["#b4471f", "#2f5540", "#3b5f8a", "#8a6a2f", "#6d4c7d", "#2f6f6f"];
+  var SLIDES = 8;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -13,6 +14,7 @@
     });
   }
   function enc(s) { return encodeURIComponent(String(s)); }
+  function url(p) { return BASE + String(p).split("/").map(encodeURIComponent).join("/"); }
   function get(p) {
     return fetch(BASE + p, { cache: "force-cache" }).then(function (r) {
       if (!r.ok) throw new Error(p + " HTTP " + r.status);
@@ -29,24 +31,57 @@
     return out;
   }
   function byDate(a, b) { return String(b.doc.updated || "").localeCompare(String(a.doc.updated || "")); }
+  function shuffle(a) {
+    var i, j, t;
+    for (i = a.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
 
-  function row(f) {
-    return '<a class="nh-row" href="#/p/' + enc(f.doc.path) + '"><span class="nh-rt">' + esc(f.doc.title) +
-      '</span><span class="nh-rm">' + esc(f.doc.updated || "未标日期") + ' · ' + esc(f.domain.name) + '</span></a>';
+  /* 没有配图的篇目，现场画一张封面：领域色块 + 断行的篇名，不额外存文件 */
+  function plate(it, color) {
+    var title = String(it.doc.title || ""), lines = [], i, seg;
+    for (i = 0; i < title.length; i += 9) {
+      seg = title.slice(i, i + 9);
+      lines.push('<text x="44" y="' + (168 + lines.length * 46) + '">' + esc(seg) + "</text>");
+      if (lines.length >= 3) break;
+    }
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">' +
+      '<rect width="640" height="420" fill="#f7f3ea"/>' +
+      '<rect x="0" y="0" width="640" height="6" fill="' + color + '"/>' +
+      '<g font-family="Georgia,Songti SC,serif" fill="#2b2723" font-size="40">' + lines.join("") + "</g>" +
+      '<g font-family="Songti SC,serif" fill="#9a938a" font-size="16">' +
+      '<text x="44" y="108">' + esc(it.domain.name) + " · " + esc(it.chapter.name) + "</text></g>" +
+      '<g font-family="Georgia,serif" fill="#6a645c" font-size="14"><text x="44" y="392">半亩书阁 · banmu</text></g>' +
+      "</svg>";
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
   }
-  function slideHTML(it, i) {
+
+  function slideHTML(it, i, color) {
     var x = it.doc;
-    return '<div class="nh-slide' + (i === NH.i ? ' on' : '') + '">' +
-      '<p class="nh-k">' + esc(it.kind) + '<em> · ' + esc(it.domain.name) + '</em></p>' +
-      '<h2 class="nh-t"><a href="#/p/' + enc(x.path) + '">' + esc(x.title) + '</a></h2>' +
-      '<p class="nh-s">' + esc(x.summary || "这一篇没有写摘要。") + '</p>' +
-      '<div class="nh-b"><span>' + esc(x.updated || "未标日期") + ' · ' + esc(it.chapter.name) + '</span>' +
-      '<a class="nh-go" href="#/p/' + enc(x.path) + '">读这篇 →</a></div></div>';
+    var fall = plate(it, color);
+    var pic = x.cover ? url(x.cover) : fall;
+    var tags = (x.tags || []).slice(0, 3).map(function (t) {
+      return '<a class="nh-tgp" href="#/t/' + enc(t) + '">' + esc(t) + "</a>";
+    }).join("");
+    return '<div class="nh-slide' + (i === NH.i ? " on" : "") + '">' +
+      '<a class="nh-pic" href="#/p/' + enc(x.path) + '"' + (x.cover ? "" : ' style="background-image:url(' + esc(fall) + ')"') + '>' +
+      '<img src="' + esc(pic) + '" alt="' + esc(x.title) + '" loading="lazy"></a>' +
+      '<div class="nh-tx"><p class="nh-k">' + esc(it.kind) + '<em> · ' + esc(it.domain.name) + "</em></p>" +
+      '<h2 class="nh-t"><a href="#/p/' + enc(x.path) + '">' + esc(x.title) + "</a></h2>" +
+      '<p class="nh-s">' + esc(x.summary || "这一篇没有写摘要。") + "</p>" +
+      (tags ? '<div class="nh-tg">' + tags + "</div>" : "") +
+      '<div class="nh-b"><span>' + esc(x.updated || "未标日期") + " · " + esc(it.chapter.name) + "</span>" +
+      '<a class="nh-go" href="#/p/' + enc(x.path) + '">读这篇 →</a></div></div></div>';
   }
+
   function paint() {
     var box = document.getElementById("nhStage");
     if (!box) return;
-    box.innerHTML = NH.items.map(slideHTML).join("");
+    box.innerHTML = NH.items.map(function (it, i) {
+      return slideHTML(it, i, it.color || COLORS[0]);
+    }).join("");
     var dots = document.getElementById("nhDots");
     if (dots) dots.innerHTML = NH.items.map(function (it, i) {
       return '<button type="button" class="nh-dot' + (i === NH.i ? " on" : "") + '" data-i="' + i +
@@ -74,7 +109,7 @@
     NH.timer = setInterval(function () {
       if (NH.pause || document.hidden) return;
       if (NH.items.length > 1) go(NH.i + 1);
-    }, 6500);
+    }, 5000);
   }
   function stop() {
     if (NH.timer) clearInterval(NH.timer);
@@ -92,50 +127,78 @@
       MAN = res[0]; DEG = res[1];
       var all = flat(MAN);
       var done = all.filter(function (f) { return f.doc.status === "done"; });
+      var meta = /使用说明|关于|目录/;
+      var idx = {};
+      (MAN.domains || []).forEach(function (d, i) { idx[d.name] = i; });
+      var real = done.filter(function (f) { return !meta.test(f.domain.name || ""); });
+
       var latest = done.slice().sort(byDate).slice(0, 3).map(function (f) {
         return { doc: f.doc, domain: f.domain, chapter: f.chapter, kind: "最新" };
       });
       var deg = {};
       (DEG.nodes || []).forEach(function (n) { deg[n.id] = n.degree || 0; });
-      var meta = /使用说明|关于|目录/;
-      var hot = done.filter(function (f) { return !meta.test(f.domain.name || ""); })
-        .slice().sort(function (a, b) { return (deg[b.doc.path] || 0) - (deg[a.doc.path] || 0); })
-        .slice(0, 3);
+      var hot = real.slice().sort(function (a, b) {
+        return (deg[b.doc.path] || 0) - (deg[a.doc.path] || 0);
+      }).slice(0, 3).map(function (f) {
+        return { doc: f.doc, domain: f.domain, chapter: f.chapter, kind: "常被引用" };
+      });
 
-      NH.items = latest.slice();
-      var have = {};
-      NH.items.forEach(function (it) { have[it.doc.path] = 1; });
-      hot.forEach(function (f) {
-        if (have[f.doc.path]) return;
-        have[f.doc.path] = 1;
-        NH.items.push({ doc: f.doc, domain: f.domain, chapter: f.chapter, kind: "常被引用" });
+      /* 幻灯片随机抽：每次刷新都不一样，翻到哪篇读哪篇 */
+      var pool = shuffle(real.slice()).slice(0, SLIDES);
+      NH.items = pool.map(function (f) {
+        return { doc: f.doc, domain: f.domain, chapter: f.chapter, kind: "随手翻",
+                 color: COLORS[(idx[f.domain.name] || 0) % COLORS.length] };
       });
       NH.i = 0;
 
       function cnt(d) {
         var n = 0;
         (d.chapters || []).forEach(function (c) { n += (c.docs || []).length; });
-        return n + " 篇";
+        return n;
       }
-      var Nd = (MAN.domains || []).length;
-      var NdCn = "一二三四五六七八九十".charAt(Nd - 1) || String(Nd);
+      function chn(d) {
+        var n = 0;
+        (d.chapters || []).forEach(function (c) { if ((c.docs || []).length) n++; });
+        return n;
+      }
+      function row(f) {
+        return '<a class="nh-row" href="#/p/' + enc(f.doc.path) + '"><span class="nh-rt">' + esc(f.doc.title) +
+          '</span><span class="nh-rm">' + esc(f.doc.updated || "未标日期") + " · " + esc(f.domain.name) + "</span></a>";
+      }
+
       var h = "";
-      h += '<section class="nh-top"><p class="eyebrow">杨晓兵的书阁 · 一层一层写下来</p><h1>半亩书阁</h1>' +
-        '<p class="nh-lede">' + NdCn + '个领域，一章一章往下写。不按目录堆，按关系读：翻到哪一篇，它都连着别处。</p></section>';
-      h += '<section class="nh-box"><div class="nh-stage" id="nhStage"></div><div class="nh-ctl" id="nhCtl">' +
+      h += '<section class="nh-top"><h1>半亩书阁</h1>' +
+        '<p class="nh-lede">' + (MAN.stats.done || done.length) + " 篇定稿，从教材停下的地方接着写：术语、曲线、力、菜、房子。" +
+        "一屏看完，幻灯片每五秒换一篇。" +
+        '</p><p class="eyebrow">杨晓兵的书阁 · 一层一层写下来</p></section>';
+
+      h += '<section class="nh-main">';
+      h += '<div class="nh-box"><div id="nhStage"></div><div class="nh-ctl" id="nhCtl">' +
         '<button type="button" class="nh-ar" data-go="-1" aria-label="上一篇">‹</button>' +
         '<div class="nh-dots" id="nhDots"></div>' +
         '<button type="button" class="nh-ar" data-go="1" aria-label="下一篇">›</button>' +
-        '<span class="nh-idx" id="nhIdx"></span></div></section>';
+        '<span class="nh-tip">随手翻</span><span class="nh-idx" id="nhIdx"></span></div></div>';
+
+      h += '<aside class="nh-map"><div class="nh-maph"><h3>领域地图</h3>' +
+        '<a href="graph.html">看关系图 →</a></div><div class="nh-dmgrid">';
+      (MAN.domains || []).forEach(function (d, i) {
+        var c = COLORS[i % COLORS.length];
+        h += '<a class="nh-dm" href="#/d/' + enc(d.dir) + '"><div class="nh-dmtop">' +
+          '<i class="nh-di" style="background:' + c + '"></i><span class="nh-dn">' + esc(d.name) + "</span></div>" +
+          '<div class="nh-dmmeta"><strong>' + cnt(d) + " 篇</strong><span>" + chn(d) + " 章</span></div></a>";
+      });
+      h += "</div><p class=\"nh-mapf\">八块地：点一块，进这个领域。</p></aside></section>";
+
       h += '<section class="nh-mini">';
       h += '<div class="nh-col"><h3>最新三篇</h3>' + latest.map(row).join("") +
         '<a class="nh-more" href="#/a">按月归档 →</a></div>';
       h += '<div class="nh-col"><h3>常被引用</h3>' + (hot.length ? hot.map(row).join("") :
         '<p class="nh-wait">关系图没取到，稍后刷新。</p>') + '<a class="nh-more" href="graph.html">看关系图 →</a></div>';
-      h += '<div class="nh-col"><h3>按领域</h3><div class="nh-doms">' + (MAN.domains || []).map(function (d) {
-        return '<a class="nh-dom" href="#/d/' + enc(d.dir) + '">' + esc(d.name) + '<em>' + cnt(d) + '</em></a>';
-      }).join("") + '</div><a class="nh-more" href="#/t">全部标签 ' + (MAN.tags || []).length + ' 个 →</a></div>';
-      h += '</section>';
+      h += '<div class="nh-col"><h3>常翻的标签</h3><div class="nh-tags">' +
+        (MAN.tags || []).slice(0, 8).map(function (t) {
+          return '<a class="nh-tag" href="#/t/' + enc(t.name) + '">' + esc(t.name) + "</a>";
+        }).join("") + '</div><a class="nh-more" href="#/t">全部标签 ' + (MAN.tags || []).length + ' 个 →</a></div>';
+      h += "</section>";
 
       view.innerHTML = h;
       paint();
@@ -171,7 +234,7 @@
     var obs = new MutationObserver(function () {
       /* 老首页每次重渲染都会带回 .hero，见到就替换；非首页（文章、标签、归档）不动 */
       var hero = view.querySelector(".hero");
-      if (hero && !document.getElementById("nhStage")) { SIG = ""; build(); }
+      if (hero && !document.getElementById("nhStage")) build();
       if (!hero) stop();
     });
     obs.observe(view, { childList: true });
