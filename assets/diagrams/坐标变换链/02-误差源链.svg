@@ -1,0 +1,40 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='780' height='372' viewBox='0 0 780 372' font-family='system-ui,-apple-system,PingFang SC,Microsoft YaHei,sans-serif'>
+<rect width='780' height='372' fill='#fdfcf9'/>
+<text x='28' y='34' font-size='15' fill='#2f5540' font-weight='bold'>一条链，四类误差</text>
+<text x='28' y='56' font-size='12' fill='#9a938a'>从经纬度到桩位，误差不是均分的：前面定形状，后面定方向，最后一层只是继承</text>
+<rect x='32' y='82' width='172' height='176' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='44' y='106' font-size='13' fill='#2f5540' font-weight='bold'>① 基准</text>
+<text x='44' y='128' font-size='12' fill='#b06a3b'>椭球与历元</text>
+<text x='44' y='152' font-size='12' fill='#6b6660'>西安 80 与 CGCS2000</text>
+<text x='44' y='170' font-size='12' fill='#6b6660'>长半轴差 3 米</text>
+<text x='44' y='188' font-size='12' fill='#6b6660'>点位差百米级</text>
+<text x='44' y='240' font-size='11' fill='#9a938a'>换基准必须整片换</text>
+<line x1='205' y1='170' x2='216' y2='170' stroke='#b06a3b' stroke-width='1.5'/>
+<polyline points='212,166 217,170 212,174' fill='none' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='218' y='82' width='172' height='176' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='230' y='106' font-size='13' fill='#2f5540' font-weight='bold'>② 投影带</text>
+<text x='230' y='128' font-size='12' fill='#b06a3b'>y²/(2R²)</text>
+<text x='230' y='152' font-size='12' fill='#6b6660'>距带轴 45 km</text>
+<text x='230' y='170' font-size='12' fill='#6b6660'>每公里长 25 mm</text>
+<text x='230' y='240' font-size='11' fill='#9a938a'>超限改带或改面</text>
+<line x1='391' y1='170' x2='402' y2='170' stroke='#b06a3b' stroke-width='1.5'/>
+<polyline points='398,166 403,170 398,174' fill='none' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='404' y='82' width='172' height='176' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='416' y='106' font-size='13' fill='#2f5540' font-weight='bold'>③ 投影面</text>
+<text x='416' y='128' font-size='12' fill='#b06a3b'>−H/R</text>
+<text x='416' y='152' font-size='12' fill='#6b6660'>100 km 处要抬 784 m</text>
+<text x='416' y='170' font-size='12' fill='#6b6660'>海拔 2000 m 处降回来</text>
+<text x='416' y='240' font-size='11' fill='#9a938a'>抵偿不改高程</text>
+<line x1='577' y1='170' x2='588' y2='170' stroke='#b06a3b' stroke-width='1.5'/>
+<polyline points='584,166 589,170 584,174' fill='none' stroke='#b06a3b' stroke-width='1.5'/>
+<rect x='590' y='82' width='172' height='176' rx='6' fill='#ffffff' stroke='#e8e2d8'/>
+<text x='602' y='106' font-size='13' fill='#2f5540' font-weight='bold'>④ 方向</text>
+<text x='602' y='128' font-size='12' fill='#b06a3b'>γ=(L−L₀)sinB</text>
+<text x='602' y='152' font-size='12' fill='#6b6660'>广州 −0.267°</text>
+<text x='602' y='170' font-size='12' fill='#6b6660'>100 m 末端偏 0.466 m</text>
+<text x='602' y='240' font-size='11' fill='#9a938a'>方位角必须改正</text>
+<text x='32' y='292' font-size='12' fill='#6b6660'>读法：①②③管长度，④管方向。长度差是“每公里差几毫米”，方向差是“每 100 米差几厘米”，两者不能相加替代。</text>
+<text x='32' y='316' font-size='12' fill='#6b6660'>为什么强调顺序：基准错了，后面三层怎么算都在错地上；方向没改，长度再准也放偏。</text>
+<text x='32' y='340' font-size='11' fill='#9a938a'>示意图。数值取自 GB 50026-2020 与本科目第四、七节算例。</text>
+<text x='32' y='362' font-size='11' fill='#9a938a'>口径：长度变形按 R=6371 km 计，方向偏差按广州 3°带 38 带计。</text>
+</svg>
