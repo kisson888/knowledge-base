@@ -11,6 +11,22 @@
 <link rel="stylesheet" href="assets/polish.css?v=16">
 <link rel="stylesheet" href="assets/graphmap.css?v=28">
 <script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<script>
+/* 数据和图不跟着新文章更新，八成是浏览器把 json 锁在缓存里：这里把 force-cache 改成每次都向服务器核一下 */
+(function () {
+  var f = window.fetch;
+  if (!f) return;
+  window.fetch = function (u, o) {
+    var s = typeof u === "string" ? u : (u && u.url) || "";
+    if (/(manifest|graph)\.json/.test(s) && o && o.cache === "force-cache") {
+      var n = {}; for (var k in o) n[k] = o[k];
+      n.cache = "no-cache";
+      return f.call(this, u, n);
+    }
+    return arguments.length > 1 ? f.call(this, u, o) : f.call(this, u);
+  };
+})();
+</script>
 </head>
 <body>
 
